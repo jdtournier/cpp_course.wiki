@@ -57,18 +57,64 @@ Click on the 📝 icon to access the worksheet for each session.
 
 ## Module leads & lecturers
 
-| ![donald](.assets/donald.jpg) | ![michela](.assets/michela.jpg) | ![toby](.assets/toby.jpg) |
+| ![donald](assets/donald.jpg) | ![michela](assets/michela.jpg) | ![toby](assets/toby.jpg) |
 | :---: | :---: | :---: |
 | [J-Donald Tournier](mailto:jacques-donald.tournier@kcl.ac.uk) | [Michela Antonelli](mailto:michela.antonelli@kcl.ac.uk) | [Tobias Wood](mailto:tobias.wood@kcl.ac.uk) |
 
 ## Teaching assistants
 
-| ![nashira](.assets/nashira.jpg) | ![adriana](.assets/adriana.jpg) | ![hasara](.assets/hasara.jpg) | ![?](.assets/.jpg) |
+| ![nashira](assets/nashira.jpg) | ![adriana](assets/adriana.jpg) | ![hasara](assets/hasara.jpg) | ![?](assets/.jpg) |
 | :---: | :---: | :---: | :---: |
 | [Nashira Baena](mailto:paloma.rodriguez_baena@kcl.ac.uk) | [Adriana Namour](mailto:adriana.namour@kcl.ac.uk) | [Dewmini Hasara Wickremasinghe](mailto:dewmini.wickremasinghe@kcl.ac.uk) | |
-| ![abhijit](.assets/abhijit.jpg) | ![charel](.assets/charel.jpg) | ![yovin](.assets/yovin.jpg) | ![jakub](.assets/jakub.jpg) |
+| ![abhijit](assets/abhijit.jpg) | ![charel](assets/charel.jpg) | ![yovin](assets/yovin.jpg) | ![jakub](assets/jakub.jpg) |
 | [Abhijit Adhikary](mailto:abhijit.adhikary@kcl.ac.uk) | [Charel Mangama Sindzi](mailto:charel.mangama_sindzi@kcl.ac.uk) | [Yovin Yahathugoda](mailto:yovin.yahathugoda@kcl.ac.uk) | [Jakub Grzelak](mailto:jakub.grzelak@kcl.ac.uk) |
 
+
+# Course objectives
+
+This course is an introduction to object-oriented programming using C++.
+
+It will provide you with an understanding of:
+- the Unix command-line
+- how to handle and manage files and commands in a Unix environments
+- the basics of programming using C++
+- the basics of the object-oriented programming paradigm
+- how to manage and process complex data structures
+
+Where possible, the course aims to provide you with transferable skills that can be
+applied in other situations. For many of you, these skills will prove valuable
+for your final project &ndash; *even if you don't use C++!*
+
+We will initially cover a lot of topics quickly and superficially. The point is
+to rapidly get to the point where you can start writing your own code. Not
+everything will immediately make sense - but hang in there: with a bit of
+practice, it will all become clear!
+
+## Structure
+
+This is a 10 week course, with 2-hour hands-on practicals twice a week. For
+each session, you are expected to read the preliminary reading material
+provided, so that you can immediately start working on the worksheet within
+each hands-on session. 
+
+The intention is to maximise the amount of practice time, so that you can gain
+as much experience with programming as possible. **There is no substitute for
+practice:** this is the only way to become proficient in programming (C++ or
+otherwise).
+
+## Assessment
+
+There are two assessments on this module, both performed in-person in the
+Student Computer Rooms. You will be required to write and/or modify 
+C++ programs using the development environment introduced on this course. 
+We will go through practice versions of each of these in the sessions to make
+sure everyone is familiar with the procedure and requirements. You are all
+**strongly** advised to attend these sessions in particular!
+
+- Week 5: practice for first assessment
+- Week 6: first assessment (30%)
+- Week 9: practice for second assessment
+- Revision week: second assessment (70%)
 
 
 # 📢 Making the most of this course
@@ -180,75 +226,21 @@ more examples of C++ code, to appreciate different perspectives on programming,
 and maybe find alternative descriptions of aspects of C++ that you find
 difficult. 
 
-We recommend [learncpp.com](https://www.learncpp.com/) as a great
-free online resource, but there are many other resources and textbooks
-available! 
+There are many very good sources of information available to you, including
+tutorials, internet forums, and books (many of them available online). Be
+careful though, you will find many different opinions on various topics, and it
+can be difficult to work out what is good advice &ndash; you will need to
+exercise your judgement!
 
-# 💻 Accessing the development environment
+We recommend the following online resources:
 
-This module will rely on 
-[GitHub Codespaces](https://github.com/features/codespaces) to provide a
-consistent development environment for all students. To access this
-environment, you will first need to [create a personal GitHub
-account](https://github.com) (if you haven't already). 
+- [learncpp](https://www.learncpp.com/cpp-tutorial/introduction-to-cplusplus/): a great tutorial, accessible and up to date
+- [cppreference.com](http://en.cppreference.com/w/cpp): very thorough C++ reference, up to date and correct, but not easy for beginners
+- [C++ FAQ](https://isocpp.org/faq): great resource with answers to general or specific questions
 
-## Sign in
+Other online sources (not as authoritative as the above, but useful to get a
+quick overview of specific topics):
 
-You need to be signed in to GitHub before you can start your own workspace!
-
-
-## Select the relevant worksheet or assignment
-
-You can click on the links in the [full list shown
-above](#-worksheets-and-assignments), or use the drop-down selector as shown
-below:
-
-![worksheet selector](.assets/worksheet_selector.png)
-
-The best way to display these worksheets is via the GitHub site. You can
-navigate through the worksheet using the 'Outline' feature, accessible using
-the little 'table of contents' symbol, as shown below:
-
-![Accessing the document outline](.assets/outline.png).
-
-
-## Start or open a workspace
-
-To start a new workspace for the current worksheet, use the green `Code`
-drop-down button, as shown below:
-
-![codespace_button](.assets/codespace_button.png)
-
-If you've already started a codespace for this worksheet, you can carry on
-where you left off. Your codespaces will remain live for a few weeks after you
-last used them! If you already have a live codespace, you will see an entry
-listed under 'On current branch', as shown below (each codespace is assigned a
-random name). Just click on the name of the codespace to log back into it.
-
-![open existing codespace](.assets/open_existing_codespace.png)
-
-> 💡If you wish, you can rename your workspace to match the worksheet or
-> session. Click on the three dots next to the codespace, and select the rename
-> menu entry, as shown below:
->
-> ![rename codespace](.assets/rename_codespace.png)
-
-## Wait until the workspace is ready
-
-This can take a couple of minutes, depending on current usage, etc. You should
-eventually see a page similar to that shown below. This is a full-blown [Visual
-Studio Code](https://code.visualstudio.com/) (VSCode) environment, running on a
-virtual instance on the Cloud. When fully loaded, you should see the sidebar on
-the left, the panel at the bottom, and the worskheet's README displayed in the
-centre.
-
-![Codespace when ready](.assets/codespace_when_ready.png).
-
-
-## If necessary: delete and start a fresh codespace!
-
-If you need to restart from scratch, you can easily delete your current
-workspace (using the same 3 dots menu as for renaming above), and start a new
-one for any of the worksheets. 
-
+- [geeksforgeeks.org](https://www.geeksforgeeks.org/c-plus-plus/): great as a quick introduction to key concepts, but can often be too simplistic
+- [cplusplus.com](http://www.cplusplus.com/): C++ tutorial and reference, a little out of date
 
