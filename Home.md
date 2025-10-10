@@ -3,7 +3,7 @@
 This page provides access to the tasks and assignments that will give you the
 necessary practice and experience to get through the course. 
 
-## 📝 Worksheets and assignments
+# 📝 Worksheets and assignments
 
 Click on the 📝 icon to access the worksheet for each session.
 
@@ -53,15 +53,31 @@ Click on the 📝 icon to access the worksheet for each session.
 
 ---
 
+# Teaching team
+
+## Module leads & lecturers
+
+| ![donald](.assets/donald.jpg) | ![michela](.assets/michela.jpg) | ![toby](.assets/toby.jpg) |
+| :---: | :---: | :---: |
+| [J-Donald Tournier](mailto:jacques-donald.tournier@kcl.ac.uk) | [Michela Antonelli](mailto:michela.antonelli@kcl.ac.uk) | [Tobias Wood](mailto:tobias.wood@kcl.ac.uk) |
+
+## Teaching assistants
+
+| ![nashira](.assets/nashira.jpg) | ![adriana](.assets/adriana.jpg) | ![hasara](.assets/hasara.jpg) | ![?](.assets/.jpg) |
+| :---: | :---: | :---: | :---: |
+| [Nashira Baena](mailto:paloma.rodriguez_baena@kcl.ac.uk) | [Adriana Namour](mailto:adriana.namour@kcl.ac.uk) | [Dewmini Hasara Wickremasinghe](mailto:dewmini.wickremasinghe@kcl.ac.uk) | |
+| ![abhijit](.assets/abhijit.jpg) | ![charel](.assets/charel.jpg) | ![yovin](.assets/yovin.jpg) | ![jakub](.assets/jakub.jpg) |
+| [Abhijit Adhikary](mailto:abhijit.adhikary@kcl.ac.uk) | [Charel Mangama Sindzi](mailto:charel.mangama_sindzi@kcl.ac.uk) | [Yovin Yahathugoda](mailto:yovin.yahathugoda@kcl.ac.uk) | [Jakub Grzelak](mailto:jakub.grzelak@kcl.ac.uk) |
 
 
-## 📢 Making the most of this course
+
+# 📢 Making the most of this course
 
 This course is organised into worksheets, each designed to guide you through
 the material and exercises for a single session.  To make the most of this
 course, please follow this general advice:
 
-### 🙋 Attend *all* the sessions!
+## 🙋 Attend *all* the sessions!
 
 All sessions will be held in Student Computer Rooms, and are designed as
 practical, hands-on tutorials. These will provide you with regular blocks of
@@ -79,7 +95,7 @@ you through any difficulties you might have. But *we can't help if you don't
 show up!*
 
 
-### 🏋 Try *all* the exercises!
+## 🏋 Try *all* the exercises!
 
 The worksheets provide lots of exercises for you to try, all designed to build
 your experience with aspects of C++ that we consider important on this course.
@@ -94,7 +110,7 @@ below:
 
 <br>
 
-### 🔔 Hints, warnings and additional information
+## 🔔 Hints, warnings and additional information
 
 Every so often, the worksheets provide short snippets of extra information,
 formatted as follows:
@@ -110,7 +126,7 @@ formatted as follows:
 > complete the course, but should be of interest for motivated students.  
 
 
-### 🤖 Do NOT rely on generative AI!
+## 🤖 Do NOT rely on generative AI!
 
 The use of generative AI tools (chatGPT, Microsoft Copilot, Google Gemini,
 Claude Sonnet, ...) is **strictly forbidden** for *all* formative assessments
@@ -146,7 +162,7 @@ find yourself making fewer and fewer mistakes, writing better code, and
 completing tasks and assignments faster.
 
 
-### 🔗 Follow the links!
+## 🔗 Follow the links!
 
 The worksheets provide the basic information necessary to go through the
 exercises and build up your experience with programming in C++. But they cannot
@@ -155,7 +171,7 @@ every C++ feature! Where relevant, the worksheets contain links to external
 resources with more in-depth material on specific topics: please click on them
 to get a better handle on these topics.
 
-### 📚 Use external reference material
+## 📚 Use external reference material
 
 This course is a very basic introduction to C++, and many features are explained
 in just enough detail for you to make use of them. You are encouraged to refer
@@ -176,12 +192,12 @@ consistent development environment for all students. To access this
 environment, you will first need to [create a personal GitHub
 account](https://github.com) (if you haven't already). 
 
-### Sign in
+## Sign in
 
 You need to be signed in to GitHub before you can start your own workspace!
 
 
-### Select the relevant worksheet or assignment
+## Select the relevant worksheet or assignment
 
 You can click on the links in the [full list shown
 above](#-worksheets-and-assignments), or use the drop-down selector as shown
@@ -196,7 +212,7 @@ the little 'table of contents' symbol, as shown below:
 ![Accessing the document outline](.assets/outline.png).
 
 
-### Start or open a workspace
+## Start or open a workspace
 
 To start a new workspace for the current worksheet, use the green `Code`
 drop-down button, as shown below:
@@ -217,7 +233,7 @@ random name). Just click on the name of the codespace to log back into it.
 >
 > ![rename codespace](.assets/rename_codespace.png)
 
-### Wait until the workspace is ready
+## Wait until the workspace is ready
 
 This can take a couple of minutes, depending on current usage, etc. You should
 eventually see a page similar to that shown below. This is a full-blown [Visual
@@ -229,7 +245,7 @@ centre.
 ![Codespace when ready](.assets/codespace_when_ready.png).
 
 
-### If necessary: delete and start a fresh codespace!
+## If necessary: delete and start a fresh codespace!
 
 If you need to restart from scratch, you can easily delete your current
 workspace (using the same 3 dots menu as for renaming above), and start a new

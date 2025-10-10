@@ -1,22 +1,6 @@
 # Getting started to programming with C++
 ### Week 1, session 1
 
-# Teaching team
-
-## Module leads & lecturers
-
-| ![donald](.assets/donald.jpg) | ![michela](.assets/michela.jpg) | ![toby](.assets/toby.jpg) |
-| :---: | :---: | :---: |
-| [J-Donald Tournier](mailto:jacques-donald.tournier@kcl.ac.uk) | [Michela Antonelli](mailto:michela.antonelli@kcl.ac.uk) | [Tobias Wood](mailto:tobias.wood@kcl.ac.uk) |
-
-## Teaching assistants
-
-| ![nashira](.assets/nashira.jpg) | ![adriana](.assets/adriana.jpg) | ![hasara](.assets/hasara.jpg) | ![?](.assets/.jpg) |
-| :---: | :---: | :---: | :---: |
-| [Nashira Baena](mailto:paloma.rodriguez_baena@kcl.ac.uk) | [Adriana Namour](mailto:adriana.namour@kcl.ac.uk) | [Dewmini Hasara Wickremasinghe](mailto:dewmini.wickremasinghe@kcl.ac.uk) | |
-| ![abhijit](.assets/abhijit.jpg) | ![charel](.assets/charel.jpg) | ![yovin](.assets/yovin.jpg) | ![jakub](.assets/jakub.jpg) |
-| [Abhijit Adhikary](mailto:abhijit.adhikary@kcl.ac.uk) | [Charel Mangama Sindzi](mailto:charel.mangama_sindzi@kcl.ac.uk) | [Yovin Yahathugoda](mailto:yovin.yahathugoda@kcl.ac.uk) | [Jakub Grzelak](mailto:jakub.grzelak@kcl.ac.uk) |
-
 
 # Course overview
 
@@ -144,7 +128,7 @@ design patterns and other idiosyncracies of the language within a short 10 week
 course. This course will therefore only cover the basics of the language, and
 focus on the minimum required to write small but effective programs.
 
-Of the topics not covered on this course, the most notable is manual memory
+Of the topics *not* covered on this course, the most notable is manual memory
 management; this would be considered fundamental in many other courses.
 However, the general recommendation for modern C++ is to avoid manually
 managing your own memory if possible, given how easy it is to get it wrong and
