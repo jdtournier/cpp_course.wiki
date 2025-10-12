@@ -1,5 +1,3 @@
-**📝 Worksheets**
-
 > ⚠️ Note the links to the assessments will **not** work until the appropriate
 > time!
 
