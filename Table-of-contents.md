@@ -1,9 +1,7 @@
-# 📝 Worksheets and assignments
+**📝 Worksheets**
 
 > ⚠️ Note the links to the assessments will **not** work until the appropriate
 > time!
-
----
 
 - Week 1
   -  [📝 Getting started with programming with C++](Worksheet_1A)
@@ -21,7 +19,7 @@
   -  📝 Practice for first assessment (on KEATS)
   -  📝 Peer assessment of practice (on KEATS)
 
----
+*READING WEEK*
 
 - Week 6
   -  📝 **First assessment** (on KEATS)
