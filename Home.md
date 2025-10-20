@@ -1,75 +1,5 @@
 # 👋 Welcome to the C++ / OOP module!
 
-This page provides access to the tasks and assignments that will give you the
-necessary practice and experience to get through the course. 
-
-# 📝 Worksheets and assignments
-
-Click on the 📝 icon to access the worksheet for each session.
-
-> ⚠️ Note the links to the assessments will **not** work until the appropriate
-> time!
-
----
-
-- Week 1
-  -  [📝 Getting started with programming with C++](Worksheet_1A)
-  -  [📝 Variables, data types, and control flow](Worksheet_1B)
-- Week 2
-  -  [📝 Functions](Worksheet_2A)
-  -  [📝 Arrays and Standard Library containers](Worksheet_2B)
-- Week 3
-  -  [📝 Working with files](Worksheet_3A)
-  -  [📝 Multi-file projects](Worksheet_3B)
-- Week 4
-  -  [📝 User-defined data types](Worksheet_4A)
-  -  [📝 Basics of Object-Oriented Programming](Worksheet_4B)
-- Week 5A
-  -  📝 Practice for first assessment (on KEATS)
-  -  📝 Peer assessment of practice (on KEATS)
-
----
-
-- Week 6
-  -  📝 **First assessment** (on KEATS)
-  -  📝 Model answer for first assessment (on KEATS)
-- Week 7
-  -  [📝 Operator overloading 1](Worksheet_7A)
-  -  [📝 Operator overloading 2](Worksheet_7B)
-- Week 8
-  -  [📝 Template programming 1](Worksheet_8A)
-  -  [📝 Template programming 2](Worksheet_8B)
-- Week 9
-  -  📝 Practice for final assessment (on KEATS)
-  -  📝 Peer assessment of practice (on KEATS)
-- Week 10
-  -  [📝 Inheritance 1](Worksheet_10A)
-  -  [📝 Inheritance 2](Worksheet_10B)
-
----
-
-- Revision Week
-  -  📝 **Final assessment** (on KEATS)
-
----
-
-# Teaching team
-
-## Module leads & lecturers
-
-| ![donald](assets/donald.jpg) | ![michela](assets/michela.jpg) | ![toby](assets/toby.jpg) |
-| :---: | :---: | :---: |
-| [J-Donald Tournier](mailto:jacques-donald.tournier@kcl.ac.uk) | [Michela Antonelli](mailto:michela.antonelli@kcl.ac.uk) | [Tobias Wood](mailto:tobias.wood@kcl.ac.uk) |
-
-## Teaching assistants
-
-| ![nashira](assets/nashira.jpg) | ![adriana](assets/adriana.jpg) | ![hasara](assets/hasara.jpg) | ![?](assets/.jpg) |
-| :---: | :---: | :---: | :---: |
-| [Nashira Baena](mailto:paloma.rodriguez_baena@kcl.ac.uk) | [Adriana Namour](mailto:adriana.namour@kcl.ac.uk) | [Dewmini Hasara Wickremasinghe](mailto:dewmini.wickremasinghe@kcl.ac.uk) | |
-| ![abhijit](assets/abhijit.jpg) | ![charel](assets/charel.jpg) | ![yovin](assets/yovin.jpg) | ![jakub](assets/jakub.jpg) |
-| [Abhijit Adhikary](mailto:abhijit.adhikary@kcl.ac.uk) | [Charel Mangama Sindzi](mailto:charel.mangama_sindzi@kcl.ac.uk) | [Yovin Yahathugoda](mailto:yovin.yahathugoda@kcl.ac.uk) | [Jakub Grzelak](mailto:jakub.grzelak@kcl.ac.uk) |
-
-
 # Course objectives
 
 This course is an introduction to object-oriented programming using C++.
@@ -89,6 +19,23 @@ We will initially cover a lot of topics quickly and superficially. The point is
 to rapidly get to the point where you can start writing your own code. Not
 everything will immediately make sense - but hang in there: with a bit of
 practice, it will all become clear!
+
+## Teaching team
+
+### Module leads & lecturers
+
+| ![donald](assets/donald.jpg) | ![michela](assets/michela.jpg) | ![toby](assets/toby.jpg) |
+| :---: | :---: | :---: |
+| [J-Donald Tournier](mailto:jacques-donald.tournier@kcl.ac.uk) | [Michela Antonelli](mailto:michela.antonelli@kcl.ac.uk) | [Tobias Wood](mailto:tobias.wood@kcl.ac.uk) |
+
+### Teaching assistants
+
+| ![nashira](assets/nashira.jpg) | ![adriana](assets/adriana.jpg) | ![hasara](assets/hasara.jpg) | ![?](assets/.jpg) |
+| :---: | :---: | :---: | :---: |
+| [Nashira Baena](mailto:paloma.rodriguez_baena@kcl.ac.uk) | [Adriana Namour](mailto:adriana.namour@kcl.ac.uk) | [Dewmini Hasara Wickremasinghe](mailto:dewmini.wickremasinghe@kcl.ac.uk) | |
+| ![abhijit](assets/abhijit.jpg) | ![charel](assets/charel.jpg) | ![yovin](assets/yovin.jpg) | ![jakub](assets/jakub.jpg) |
+| [Abhijit Adhikary](mailto:abhijit.adhikary@kcl.ac.uk) | [Charel Mangama Sindzi](mailto:charel.mangama_sindzi@kcl.ac.uk) | [Yovin Yahathugoda](mailto:yovin.yahathugoda@kcl.ac.uk) | [Jakub Grzelak](mailto:jakub.grzelak@kcl.ac.uk) |
+
 
 ## Structure
 
