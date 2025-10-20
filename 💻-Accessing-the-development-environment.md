@@ -3,11 +3,17 @@ This module relies on
 consistent development environment for all students. To access this
 environment:
 
+---
+
 1. **Sign in to Github** (you will first need to [create a personal GitHub
 account](https://github.com) if you haven't already).
 
+---
+
 2. **Navigate to main CPP course repository** using the 'code' button on the top-left of this page<br>
    ![code_tab](assets/go_to_code.png)
+
+---
 
 3. **Use the green `code` drop-down button** to start or open the codespace<br>
    ![codespace_button](assets/codespace_button.png)<br>
@@ -18,7 +24,9 @@ account](https://github.com) if you haven't already).
    codespace to log back into it.
    ![open existing codespace](assets/open_existing_codespace.png)
 
-3. **Wait until the workspace is ready**<br>
+---
+
+4. **Wait until the workspace is ready**<br>
    This can take a couple of minutes, depending on current usage, etc. You should
    eventually see a page similar to that shown below. This is a full-blown [Visual
    Studio Code](https://code.visualstudio.com/) (VSCode) environment, running on a
