@@ -99,24 +99,9 @@ below:
 
 <br>
 
-▶️ This is an exercise. Please try it!
+> ▶️ This is an exercise. Please try it!
 
 <br>
-
-## 🔔 Hints, warnings and additional information
-
-Every so often, the worksheets provide short snippets of extra information,
-formatted as follows:
-
-> 💡 Hints are provided in small sections with a lightbulb. These provide
-> useful information that may prove useful, for example when attempting the exercises.
-
-> ⚠️ Warnings are shown using the standard icon, and may alert the reader to
-> various issues they may encounter, and what to do about them.
-
-> 🎓 Sometimes, more in-depth information is provided in a small section with a
-> scholar's cap. These contain information that is not considered essential to
-> complete the course, but should be of interest for motivated students.  
 
 
 ## 🤖 Do NOT rely on generative AI!
