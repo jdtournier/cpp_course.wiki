@@ -6,7 +6,10 @@ environment:
 1. **Sign in to Github** (you will first need to [create a personal GitHub
 account](https://github.com) if you haven't already).
 
-2. **Use the green `code` drop-down button** to start or open the codespace<br>
+2. **Navigate to main CPP course repository** using the 'code' button on the top-left of this page<br>
+   ![code_tab](assets/go_to_code.png)
+
+3. **Use the green `code` drop-down button** to start or open the codespace<br>
    ![codespace_button](assets/codespace_button.png)<br>
    If you've already started a codespace, you can carry on where you left off.
    Your codespace will remain live for a few weeks after you last used it! If
