@@ -92,7 +92,7 @@ show up!*
 
 The worksheets provide lots of exercises for you to try, all designed to build
 your experience with aspects of C++ that we consider important on this course.
-Please try to them all, and if you struggle with any of them, ask!
+Please try to do them all, and if you struggle with any of them, ask!
 
 Exercises are clearly labelled in the worksheet using the 'play' icon, as shown
 below:

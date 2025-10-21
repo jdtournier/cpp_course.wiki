@@ -9,8 +9,8 @@ data items of some type that have been given a name. For instance, we could
 have an *integer* variable named `some_integer`, set to the value 12. 
 
 What this means is that the information corresponding to our variable is stored
-somewhere in the *memory* of our computer. It will be stored using a number of
-binary *bits*, encoded according to its *data type*. For example, an integer
+somewhere in the *memory* of our computer. It will be stored in binary (using
+ones & zeros), encoded according to its *data type*. For example, an integer
 will typically take up 32 bits, stored using [two's
 complement](https://en.wikipedia.org/wiki/Two%27s_complement) representation.
 
@@ -21,9 +21,9 @@ Note that while we can talk in term of *bits*, it is common to talk in units of
 
 C++ is a [*statically-typed*
 language](https://www.geeksforgeeks.org/type-systemsdynamic-typing-static-typing-duck-typing/).
-This means that every variable needs to have its type defined before use.  Once
-defined, a variable cannot change its type.
-The compiler will check the validity of operations at *compile time*. 
+This means that every variable needs to have its type defined before use. Once
+defined, a variable cannot change its type.  The compiler will check the
+validity of operations at *compile time*. 
 
 This contrasts with *dynamically-typed* languages, where the validity of
 operations is determined at *run-time*, based on the type of the variables at
@@ -59,7 +59,7 @@ int`), are *signed* by default. This means that they can take on negative
 values. This is done by reserving one bit to store the *sign* of the value
 (though it's not quite a simple as this, since this is actually achieved using
 [two's complement](https://en.wikipedia.org/wiki/Two%27s_complement)). If we
-know our variable will never store negative values, and want to be able to use
+know our variable will never store negative values, and we want to be able to use
 the full range of positive values, we can declare *unsigned* versions of these
 variables. 
 
@@ -85,6 +85,64 @@ initialises it to the value 71.23:
 ```cpp
 float weight = 71.23;
 ```
+
+<br>
+
+> ▶️ Open your `hello_world` program from the last session, and modify it to
+> declare some variables, and print them on the terminal. For example:
+> ```cpp
+> #include <iostream>
+> 
+> int main()
+> {
+>   int x;
+>   std::cout << "x = " << x << "\n";
+>   return 0;
+> }
+> ```
+> In the above, note that we are using the *insertion operator* (`<<`) multiple
+> times in the same statement. This allows us to produce more complex output as
+> required. In this case, we can printing the text `x = `, followed by the
+> value contained in the variable `x`, followed by a newline. The compiler can
+> tell that we need to print a variable of type `int`, and will therefore
+> perform the necessary conversion from the 32-bit binary representation for an
+> `int` to its human-readable text equivalent. 
+>
+> Compile and run the program, [as shown in the last session](Worksheet-1A#compiling-the-code).
+
+> ▶️ Try running the program multiple times. Does the value of `x` remain the
+> same every time? 
+
+> [!NOTE]
+> In the example above, it is possible that the value of `x` remains zero no
+> matter how many times you run it. This is because we have essentially started
+> with a clean slate: the program has not used any memory so far, and all its
+> memory has been set to zero when it started. This can give you a false sense
+> of security. In general, uninitialised declarations at a later stage in the
+> program may very well lead to semi-random values for such variables, as the
+> program starts to re-use some of the memory that earlier parts of the code
+> were using. 
+
+> ▶️ Try modifying your program to assign a specific value to your variable.
+> Compile and run your program to verify that the variable has indeed been set
+> to that value.
+
+> ▶️ Try modifying your program to declare and print a variable of different type. 
+> Compile and run your program to verify that the variable has indeed been set
+> to that value.
+
+> ▶️ Try modifying your program to declare a variable of type `int`, but assign
+> a floating-point value to it (e.g. 29.234).
+> Compile and run your program: what value was the variable actually set to?
+
+> ▶️ Try modifying your program to declare a variable of type `unsigned int`,
+> but assign a negative value to it (e.g. -2).
+> Compile and run your program: what value was the variable actually set to?
+
+> ▶️ Try modifying your program to declare a variable of type `short int`,
+> but assign a larger value to it than can be repesented using 16 bits (e.g. 40000).
+> Compile and run your program: what value was the variable actually set to?
+
 
 ## Arithmetic operators
 
@@ -120,14 +178,44 @@ Some operations only work for certain types.
 - e.g. you can add an `int` and a `double`
 - you can't use the modulo operator on a `float` or `double`
 
+> ▶️ Modify your program to experiment with these operators. Declare several
+> variables and use them in expressions within your program, for example:
+>
+> ```cpp
+> #include <iostream>
+> 
+> int main()
+> {
+>   int x = 12, y = 23;
+>   int result = x+y;
+>   std::cout << "x = " << x << ", y = " << y << ", x+y = " << result << "\n";
+>   return 0;
+> }
+> ```
+
+> ▶️ Try using these expressions *inline* within other statements, for example
+> directly within the `std::cout` statement:
+>
+> ```cpp
+> #include <iostream>
+> 
+> int main()
+> {
+>   int x = 12, y = 23;
+>   std::cout << "x = " << x << ", y = " << y << ", 2*(x+y) = " << 2*(x+y) << "\n";
+>   return 0;
+> }
+> ```
+
+
 ### Operator precedence
 
 - First: increment, decrement
 - Second: multiply, divide, modulo
 - Third: addition, subtraction
 
-For example, what is output of `6 +  3 * 4 / 2 + 2` ?
-- Answer: 14
+> ▶️ According to these rules, what is the output of `6 +  3 * 4 / 2 + 2` ?
+> Modify your program to verify your answer.
 
 Don't hesitate to use brackets to clarify!
 
