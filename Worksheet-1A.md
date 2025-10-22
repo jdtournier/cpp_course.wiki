@@ -1213,6 +1213,17 @@ place these statements on separate lines to make it easier for us to read and
 understand the code, but it doesn't make any difference as far as the compiler
 is concerned. 
 
+Notice also how the lines within the definition of `main()` (within the curly
+braces) are *indented* by a few spaces relative to the enclosing code.
+[Indentation](https://www.geeksforgeeks.org/blogs/what-is-indentation-documentation-and-program-maintenance/)
+is a widely-used convention in programming &ndash; so common that it is
+regarded as a requirement. Indeed, some programming languages (Python in
+particular) *rely* on code indentation alone to group statements together,
+rather than braces or some other explicit delimiter! A decent code editor will
+include support for automatic indentation, which you are strongly encouraged to
+use: it can show up errors in how your code is organised that might not be easy
+to spot otherwise.
+
 
 ### Standard output and input/output streams
 

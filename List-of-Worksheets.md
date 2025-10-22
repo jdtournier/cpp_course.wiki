@@ -1,4 +1,5 @@
-> ⚠️ Note the links to the assessments will **not** work until the appropriate
+> [!NOTE]
+> The links to the assessments will **not** work until the appropriate
 > time!
 
 - Week 1

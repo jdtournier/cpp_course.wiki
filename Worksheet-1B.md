@@ -73,19 +73,6 @@ For example, this defines an integer called `x`:
 ```cpp
 int x;
 ```
-In this case, the variable is left *uninitialised*: its value is undefined, and
-could be different every time the program is run. 
-
-> ⚠️ Using undefined variables is a major source of errors and bugs. Be very
-> careful with uninitialised variables! If in doubt, always assign your
-> variables the value you were actually expecting (which will often be zero).
-
-As another example, this defines a floating-point value called `weight`, and
-initialises it to the value 71.23:
-```cpp
-float weight = 71.23;
-```
-
 <br>
 
 > ▶️ Open your `hello_world` program from the last session, and modify it to
@@ -100,6 +87,9 @@ float weight = 71.23;
 >   return 0;
 > }
 > ```
+> Compile and run the program, [as shown in the last session](Worksheet-1A#compiling-the-code).
+
+> [!NOTE]
 > In the above, note that we are using the *insertion operator* (`<<`) multiple
 > times in the same statement. This allows us to produce more complex output as
 > required. In this case, we can printing the text `x = `, followed by the
@@ -108,7 +98,8 @@ float weight = 71.23;
 > perform the necessary conversion from the 32-bit binary representation for an
 > `int` to its human-readable text equivalent. 
 >
-> Compile and run the program, [as shown in the last session](Worksheet-1A#compiling-the-code).
+
+<br>
 
 > ▶️ Try running the program multiple times. Does the value of `x` remain the
 > same every time? 
@@ -123,25 +114,55 @@ float weight = 71.23;
 > program starts to re-use some of the memory that earlier parts of the code
 > were using. 
 
+<br> 
+
+In the previous example, the variable is left *uninitialised*: its value is
+undefined, and could be different every time the program is run. 
+
+> [!CAUTION]
+> Using undefined variables is a major source of errors and bugs. Be very
+> careful with uninitialised variables! If in doubt, always initialise your
+> variables with the value you were actually expecting (which will often be
+> zero).
+
+<br>
+
 > ▶️ Try modifying your program to assign a specific value to your variable.
 > Compile and run your program to verify that the variable has indeed been set
 > to that value.
+
+<br>
+
+The previous example declared an `int`, but there are many other types. For
+example, this defines a floating-point value called `weight`, and initialises
+it to the value 71.23:
+```cpp
+float weight = 71.23;
+```
 
 > ▶️ Try modifying your program to declare and print a variable of different type. 
 > Compile and run your program to verify that the variable has indeed been set
 > to that value.
 
+<br>
+
 > ▶️ Try modifying your program to declare a variable of type `int`, but assign
-> a floating-point value to it (e.g. 29.234).
+> a floating-point value to it (e.g. 29.734 or -3.95).
 > Compile and run your program: what value was the variable actually set to?
+
+<br>
 
 > ▶️ Try modifying your program to declare a variable of type `unsigned int`,
 > but assign a negative value to it (e.g. -2).
 > Compile and run your program: what value was the variable actually set to?
 
+<br>
+
 > ▶️ Try modifying your program to declare a variable of type `short int`,
 > but assign a larger value to it than can be repesented using 16 bits (e.g. 40000).
 > Compile and run your program: what value was the variable actually set to?
+
+<br>
 
 
 ## Arithmetic operators
@@ -178,6 +199,8 @@ Some operations only work for certain types.
 - e.g. you can add an `int` and a `double`
 - you can't use the modulo operator on a `float` or `double`
 
+<br>
+
 > ▶️ Modify your program to experiment with these operators. Declare several
 > variables and use them in expressions within your program, for example:
 >
@@ -193,6 +216,8 @@ Some operations only work for certain types.
 > }
 > ```
 
+<br>
+
 > ▶️ Try using these expressions *inline* within other statements, for example
 > directly within the `std::cout` statement:
 >
@@ -207,6 +232,8 @@ Some operations only work for certain types.
 > }
 > ```
 
+<br>
+
 
 ### Operator precedence
 
@@ -214,10 +241,24 @@ Some operations only work for certain types.
 - Second: multiply, divide, modulo
 - Third: addition, subtraction
 
+<br>
+
 > ▶️ According to these rules, what is the output of `6 +  3 * 4 / 2 + 2` ?
 > Modify your program to verify your answer.
 
 Don't hesitate to use brackets to clarify!
+
+<br>
+
+> ▶️ Look at the code below. What do you expect this to produce?
+> Modify your program to verify your answer.
+>
+> ```cpp
+> int x = 5, y = 12;
+> std::cout << y - x++ / 3 * --y << "\n";
+> ```
+
+<br>
 
 
 ## Implicit type conversion
@@ -234,7 +275,22 @@ of implicit type conversion:
 The exact [rules for type
 conversion](https://en.cppreference.com/w/c/language/conversion) are fairly
 complex, but the general principle is that the compiler will use the type with
-greatest range and/or precision
+greatest range and/or precision.
+
+<br>
+
+> ▶️ Modify your code declare variables of different types, and perform
+> operations on them to see how the compiler handles this. For example:
+>
+> ```cpp
+> int x = 12;
+> float y = 1.34;
+> std::cout << x+y << endl;
+> ```
+>
+> Try other operators, and different types for `x` & `y`.
+
+<br>
 
 ## Integer vs. Floating-point arithmetic
 
@@ -248,17 +304,20 @@ For example:
 
 This can leads to problems especially when computing values from hard-coded
 constants, since the compiler will represent a value written as an integer as
-an `int` by default. Using the above example, this statement assigns the value
-zero to our variable `f`:
-```cpp
-float f = 1/3;   // <== f is assigned the value 0!
-```
-because both `1` and `3` are written as integers, forcing the use of integer
-arithmetic in the division. This can be avoided by writing instead:
-```cpp
-float f = 1.0/3.0;   // <== f now contains the expected value
-```
-which forces the compiler to interpret both numbers as floating-point values.
+an `int` by default. 
+
+<br>
+
+> ▶️ Modify your code to perform the following assignment, then print out the
+> value of `f`:
+> ```cpp
+> float f = 2/5;
+> ```
+>
+> Modify your code to make sure `f` is given the expected value of 0.4,
+> and test to verify your changes.
+
+<br>
 
 
 ## The `const` keyword
@@ -281,13 +340,33 @@ safely be used anywhere else and will have the expected value. But it also
 allows potential mistakes to be caught by the compiler, *before* your code is
 actually executed, rather than at some random time when your code is running.
 
+<br>
+
+> ▶️ Modify your code with the constant `pi` as above, then try to modify it
+> (e.g. multiply it by 2). How does the compiler handle this case? 
+
+> [!TIP]
+> Make a note of the language used by the compiler for these types of errors:
+> you may very well encounter such error messages later on in the course, and
+> it's much easier to understand them when you've seen them before.
+
+<br>
+
 Using the `const` keyword means that the corresponding variable needs to be
-*initialised* immediately within its declaration. For example, the following
-would not be allowed:
-```cpp
-const double pi;
-pi = 3.141592653589793115997963468544185161590576171875;
-```
+initialised immediately *within its declaration*. 
+
+<br>
+
+> ▶️ Modify your code to declate the constant `pi`, but initialise it to the
+> correct value in the next statement, as shown below:
+>
+> ```cpp
+> const double pi;
+> pi = 3.141592653589793115997963468544185161590576171875;
+> ```
+> How does the compiler handle this?
+
+<br>
 
 The `const` keyword makes good sense when declaring constants, like the example
 above. But it also makes sense in other contexts, which we'll encounter later
@@ -303,14 +382,14 @@ component of any program (whether in C++ or any other programming language).
 
 ## Standard output: `std::cout`
 
-We have already seen the use of `std::cout` to stream output to the terminal.
-This is typically done using the *stream insertion* operator: `<<`:
+We have already seen the use of `std::cout` to stream output to the terminal
+using the *stream insertion* operator: `<<`:
 ```cpp
 std::cout << "some text\n";
 ```
-While we can trivially output a text string, other variables can also be fed
-into the standard output stream, and will automatically be converted to an
-appropriate text representation:
+We can trivially output a text string, but as we have already seen, other
+variables can also be fed into the standard output stream, and will
+automatically be converted to an appropriate text representation:
 ```cpp
 int x = 10;
 float f = 3.14159;
@@ -324,285 +403,78 @@ x = 10
 f = 3.14159
 ```
 
-In the above, you'll note that the stream insertion operator can be used
-multiple times on the same line, one after the other, to allow more complex
+We've also already seen that the stream insertion operator can be used multiple
+times on the same line, one after the other, to allow more complex
 output to be produced.
 
-Note the use of the newline character (`\n`) at the end of each line: without
-this, the text would keep flowing along the same line!
+Finally, we will typically want to add a newline character (`\n`) at the end of
+each line to ensure any subsequent output (or the terminal prompt) does not
+keep flowing along the same line.
 
 
 ## Standard input: `std::cin`
 
 We can also read input from the terminal using `std::cin`, which works
 similarly to `std::cout`, but this time we need to use the *stream extraction*
-operator to wait for the user to type the text, and then set the corresponding
-variable in our program to the expected value, converted to the data type of
-that variable. For example:
-```cpp
-int x;
+operator (`>>`), which waits for the user to type the text, and then sets the
+corresponding variable in our program to the expected value, converted to the
+data type of that variable. 
 
-std::cin >> x;
-```
+<br>
+
+> ▶️ Modify your code to read an integer value from the terminal, and store it
+> in a variable `x`. For example:
+> 
+> ```cpp
+> int x;
+> std::cin >> x;
+> std::cout << "We read the integer value " << x << "\n";
+> ```
+> 
+> Compile and run your code. What does it do? 
+
+<br>
+
 If we run this code, the program will wait for us to type a number (for
 example, `165`), and once we have pressed the `enter` key (⏎), will convert the
 text "165" to the `int` binary representation of the number 165 and store it in
 the variable `x`.
 
-As with `std::cout`, the stream extraction operator can be used multiple times
-as required:
-```cpp
-int x;
-float y;
+<br>
 
-std::cin >> x >> y;
-```
-If we run this code, the program will wait for us to type the two numbers (for
-example, `165 56.3`), and once we have pressed the `enter` key (⏎), will convert the
-text "165" to the `int` binary representation of the number 165 and store it in
-the variable `x`, and convert the text "56.3" to the `float` binary
-representation for the number 56.3 and store it in the variable `y`.
-
-In practice, it is a good idea to *prompt* the user to enter the required
-variable, using `std::cout` first. For example:
-```cpp
-int x;
-float y;
-
-std::cout << "Please enter an integer and a floating-point value: ";
-std::cin >> x >> y;
-
-std::cout << "You entered the values " << x << " and " << y << "\n";
-```
-
-# More complex data types
-
-C++ provides many more data types than the basics ones introduced above. Two of
-these are extremely useful and very widely used, and it's a good idea to become
-familiar with them early on. These include:
-
-- `std::string`: a *class* to hold an array of characters, used to represent
-  *text*
-
-- `std::vector<...>`: a *template class* used to hold an array of any other
-  type
-
-We will cover *classes* and *templates* in more detail later in the course.
-For now, we will simply look at how to use them.
-
-
-## The `std::string` class
-
-To use this class, we need to *include* the `<string>` *header*:
-```cpp
-#include <string>
-```
-We can then declare a string called `mesg`:
-```cpp
-std::string mesg;
-```
-or declare a string called `mesg`, initialised with the content "hello":
-```cpp
-std::string mesg = "some text";
-// or equivalently:
-std::string mesg ("some text");
-```
-We can retrieve the length of the string (as an integer), or check whether
-it is empty (zero-length):
-```cpp
-mesg.size();
-// or equivalently:
-mesg.length();
-// check if empty:
-if (mesg.empty()) ...
-```
-> 💡 You will learn about the `if` statement further down.
-
-> **The dot operator**
+> ▶️ Modify your code to *prompt* the user to type in an integer, to avoid them
+> wondering why your program appears to have stalled. You can do this by
+> adding a statement like this one:
 >
-> In the previous example, you will have noticed the use of syntax of this form:
 > ```cpp
-> mesg.size();
+> std::cout << "Please enter an integer value: ";
 > ```
+> before the call to `std::cin`. Compile and run your code. Does this help to
+> avoid unnecessary confusion?
 >
-> We are using the [*dot
-> operator*](https://www.geeksforgeeks.org/dot-operator-in-cpp/), which provides
-> direct access to members of an *object*. It takes this general form:
-> ```
-> variable.member
-> ```
-> - `variable` is an *instance* of an object (a *class* or *struct* &ndash; we'll cover these later)
-> - `member` is a variable or function that is a member of that object
->
-> We will cover this in detail in future sessions. For now, it is sufficient to
-> think of the dot operator as a kind of possessive: `variable`'s `member` (or
-> the `member` of `variable`)
-> - for example, `mesg.size()` is equivalent to: `mesg`'s `size()`
+> Note that in the above, the prompt string does not end with a newline: this
+> is deliberate, and means the user's input will appear *after* the prompt, on
+> the same line. Try adding a newline at the end of the prompt. Whether you
+> prefer the user's typed input to appear at the end of the line or on its own
+> on the next line is a matter of personal preference!
+
+<br>
 
 
-We can retrieve a single character at index `n`:
-```cpp
-mesg[n];
-```
-> **Array indexing**
->
-> Note that the first character in the string is at index `0`
-> - this differs from Matlab, where the first element is at index `1`.
-> - starting at zero is how arrays are indexed in many (if not most) programming languages.
->
-> For a vector `vec` of size `N`:
-> - the first element is at `vec[0]`
-> - the last element is at `vec[N-1]` (or alternatively: `vec[vec.size()-1]`)
->
-> What happens if you use an index less than zero, or greater than `N-1`?
-> - there is [no bounds checking](https://www.geeksforgeeks.org/accessing-array-bounds-ccpp/) (by default) in C++!
-> - an *out-of-bounds access* leads to so-called [undefined behaviour](https://en.wikipedia.org/wiki/Undefined_behavior):
->   - the program may run fine with no visible side-effects
->   - the program may crash
->   - the program may run fine at that point, but crash later
->
-> ⚠️ An out-of-bounds access can be exploited by hackers, and is [the biggest
-> security risk in software](https://www.theregister.com/2023/06/29/cwe_top_25_2023/)!
+As with `std::cout`, the stream extraction operator can be used multiple times
+on the same line, as required. This can be used to read values into multiple
+variables, which do not need to be of the same type.
 
-We can set the character at index `n` to the letter `a`:
-```cpp
-mesg[n] = 'a';
-```
-We can det the string to a different set of text, discarding previous contents:
-```cpp
-mesg = "Hello";
-```
+<br>
 
-> ⚠️ Note the use of *single* inverted commas (`'`) to enclose single
-> characters, and *double* inverted commas (`"`) for full strings. 
-> This is important: single characters are of type `char`, while full strings are
-> *arrays* of `char`: they are fundamentally different types.
+> ▶️ Modify your code to read two floating-point values, `x` & `y`, from the
+> terminal, then print out their values and the result of their multiplication.
+> Make sure to *prompt* the user so they know they're expected to enter 2
+> numbers. Use a single use of `std::cin` to read both values. When reporting
+> the values back to the user, make it clear which variable is which, and what
+> computation was performed to get the final result. 
 
-
-We can append text to a string:
-```cpp
-mesg += " World!"    // mesg now contain "Hello World!"
-```
-or concatenate two strings together (this returns a new `std::string`):
-```cpp
-mesg + " How are you?";
-
-// typical use case:
-std::cout << mesg + " How are you?\n";
-```
-We can clear the string (empty it):
-```cpp
-mesg.clear();
-```
-
-
-To check whether two strings are identical:
-```cpp
-if (mesg == "some string") ...
-// or assuming there is another std::string called 'other':
-if (mesg == other) ...
-```
-
-We can also check whether the string starts with (or ends with) a certain prefix or suffix:
-```cpp
-if (mesg.starts_with ("prefix")) ...
-if (mesg.ends_with ("suffix")) ...
-```
-
-To find the index of the first occurence of a given sub-string:
-```cpp
-auto n = mesg.find ("World");
-// note: this returns the special value 'std::string::npos' if no match found
-```
-
-The `std::string` class offers a lot more functionality than presented here.
-However, the information above should already provide you with the necessary
-tools to tackle most tasks. For full details, have a look online
-([cppreference](https://en.cppreference.com/w/cpp/string/basic_string),
-[cplusplus](https://cplusplus.com/reference/string/string/),
-[GeeksForGeeks](https://www.geeksforgeeks.org/strings-in-cpp/), ...)
-
-
-## The `std::vector` class
-
-The `std::vector` class is used to store a *dymically-sized* array of items of
-some data type. Here, dynamically-sized means the size of the vector can be
-modified while the program is running (in contrast to *fixed-sized arrays*,
-whose size is set at compile time, and cannot be changed later while the
-program is running). It can be used in a similar way to the `std::string`
-class. 
-
-The `std::vector` class is part of the [C++ Standard Template
-Library](https://www.geeksforgeeks.org/the-c-standard-template-library-stl/)
-(STL), and is an example of a *template* class: it is a *generic* container,
-which can be used to contain other data types. 
-
-To use it, we need to *include* the `<vector>` header file:
-```cpp
-#include <vector>
-```
-The other main difference is the way the class is *declared*. In particular, we
-need to specify the *type* of the elements to be stored in the vector within
-angled brackets (`<>`):
-
-| code | description |
-|----|----|
-| `std::vector<int> ivec;` | Declare an empty vector of `int` |
-| `std::vector<float> fvec;` | Declare an empty vector of `float` |
-| `std::vector<std::string> svec (10);` | Declare a vector of `std::string`, with 10 elements |
-| `std::vector<int> ivec (20, 0);` | Declare a vector of `int` of size 20, all initialised to zero |
-
-The *contained* data type is part of the type of a `std::vector`:
-- `std::vector` itself is not a type &ndash; you cannot create a variable of type
-  `std::vector`
-- `std::vector<float>` is a proper data type
-
-We will learn more about templates (much) later in the course.
-
-
-Usage is otherwise similar to the `std::string` class:
-```cpp
-std::vector<float> vec (10, 0.0);
-int n = vec.size();
-if (vec.empty()) ...
-float val = vec[3];
-vec[2] = val;
-vec.clear();
-```
-
-The `std::vector` class does however have a few other methods that are
-important to know about:
-
-- The `push_back()` method *appends* the value provided to the end of the
-  vector, making the vector *grow* in size by one element as a consequence:
-  ```cpp
-  std::vector<int> vec;
-
-  vec.push_back (1);
-  vec.push_back (6);
-  vec.push_back (10);
-
-  // vec now has size 3:
-  std::cout << "vec now has size " << vec.size() << "\n";
-  ```
-- The `pop_back()` method removes the last element, shrinking the
-  vector by one.
-- The `resize()` method can be used to grow or shrink the vector to the desired
-  size, optionally setting any newly-added elements to the value specified:
-  ```cpp
-  std::vector<int> vec = { 3, 6, 9, 12, 15 };
-
-  vec.resize (3);
-  // vec now contains { 3, 6, 9 }
-
-  vec.resize (6, 4);
-  // vec now contains { 3, 6, 9, 4, 4, 4 }
-  ```
-
-Look online for further details about the `std::vector` class
-([cppreference](https://en.cppreference.com/w/cpp/container/vector),
-[cplusplus](https://cplusplus.com/reference/vector/vector/),
-[GeeksForGeeks](https://www.geeksforgeeks.org/vector-in-cpp-stl/), ...)
+<br>
 
 
 
@@ -630,7 +502,7 @@ In the above:
 - `statement` is the section of code to run if `condition` is `true`
 
 It's also possible to provide an `else` clause, to provide *different* code to
-be executed if `condition` evaluates to false. This looks like this:
+be executed if `condition` evaluates to `false`. This looks like this:
 ```cpp
 if (condition)
   statement_if_true;
@@ -638,7 +510,7 @@ else
   statement_if_false;
 ```
 
-If statements can also be *nested* or *chained*, for example:
+If statements can also be *nested*:
 ```cpp
 if (condition) {
   if (some_additional_condition)
@@ -647,7 +519,7 @@ if (condition) {
    statement_2;
 }
 ```
-or:
+or *chained*:
 ```cpp
 if (condition)
   statement_1;
@@ -671,6 +543,36 @@ a > b         // true if a is greater than b
 a <= b        // true if a is less than or equal to b
 a >= b        // true if a is greater than or equal to b
 ```
+
+<br>
+
+> ▶️ Modify your program to prompt the user to enter a floating-point value,
+> read it from `std::cin`, then report to the user whether the square of the
+> value entered exceeds a threshold of 50
+
+<br>
+
+> ▶️ Modify the program you wrote in the previous example to report an error to
+> the user if the value they entered is less than or equal to zero, and if not
+> perform the same check as above.
+
+<br>
+
+> ▶️ Modify your code to prompt the user to enter two floating-point values,
+> corresponding to weight (in kg) and height (in m). Read these values from
+> `std::cin`, and check that they fall within a reasonable range (20 → 300 for
+> weight, 0.50 → 2.5 for height), and produce an error message if the values
+> fall outside that range.  Otherwise, if the values are reasonable, compute
+> the BMI as weight divided by height squared, and report that value to the
+> user.  Then report to the user which catergory the computed BMI falls into: 
+> - bmi < 18.5: *underweight*
+> - 18.5 ≤ bmi < 25: *healthy*
+> - 25 ≤ bmi < 30: *overweight*
+> - bmi ≥ 30: *obese*
+
+<br>
+
+
 
 These can also be combined using *logical operators* to form compound expressions:
 ```cpp
