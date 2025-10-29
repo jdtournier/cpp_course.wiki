@@ -263,10 +263,11 @@ important to know about:
   // vec now has size 3:
   std::cout << "vec now has size " << vec.size() << "\n";
   ```
-- The `pop_back()` method removes the last element, shrinking the
-  vector by one.
-- The `resize()` method can be used to grow or shrink the vector to the desired
-  size, optionally setting any newly-added elements to the value specified:
+- [The `pop_back()` method](https://www.geeksforgeeks.org/cpp/vector-pop-back-in-cpp-stl/)
+  removes the last element, shrinking the vector by one.
+- [The `resize()` method](https://www.geeksforgeeks.org/cpp/vector-resize-c-stl/)
+  can be used to grow or shrink the vector to the desired size, optionally
+  setting any newly-added elements to the value specified:
   ```cpp
   std::vector<int> vec = { 3, 6, 9, 12, 15 };
 
