@@ -51,8 +51,6 @@ mesg.length();
 // check if empty:
 if (mesg.empty()) ...
 ```
-> [!TIP]
-> You will learn about the `if` statement further down.
 
 > [!NOTE]
 > **The dot operator**

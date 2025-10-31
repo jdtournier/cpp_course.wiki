@@ -558,28 +558,29 @@ a >= b        // true if a is greater than or equal to b
 
 <br>
 
-> ▶️ Modify your code to prompt the user to enter two floating-point values,
-> corresponding to weight (in kg) and height (in m). Read these values from
-> `std::cin`, and check that they fall within a reasonable range (20 → 300 for
-> weight, 0.50 → 2.5 for height), and produce an error message if the values
-> fall outside that range.  Otherwise, if the values are reasonable, compute
-> the BMI as weight divided by height squared, and report that value to the
-> user.  Then report to the user which catergory the computed BMI falls into: 
-> - bmi < 18.5: *underweight*
-> - 18.5 ≤ bmi < 25: *healthy*
-> - 25 ≤ bmi < 30: *overweight*
-> - bmi ≥ 30: *obese*
-
-<br>
-
-
-
 These can also be combined using *logical operators* to form compound expressions:
 ```cpp
 cond1 && cond2        // true if cond1 and cond2 are both true
 cond1 || cond2        // true if either cond1 or cond2 are true
 !condition            // true is condition is false
 ```
+
+<br>
+
+> ▶️ Modify your code to prompt the user to enter two floating-point values,
+> corresponding to weight (in kg) and height (in m). Read these values from
+> `std::cin`, and check that they fall within a reasonable range (20 → 300 for
+> weight, 0.50 → 2.5 for height), and produce an error message if the values
+> fall outside that range.  Otherwise, if the values are reasonable, compute
+> the BMI as weight divided by height squared, and report that value to the
+> user.  Then report to the user which category the computed BMI falls into: 
+> - BMI < 18.5: *underweight*
+> - 18.5 ≤ BMI < 25: *healthy*
+> - 25 ≤ BMI < 30: *overweight*
+> - BMI ≥ 30: *obese*
+
+<br>
+
 
 ### Compound statements
 
@@ -601,6 +602,18 @@ if (condition) {
 }
 ```
 
+<br>
+
+> ▶️ Modify the BMI computation code you produced above so that the initial
+> check for the values performs the following actions:
+> - notify the user that their values are out of the expected range (ideally
+>   telling them exactly which one)
+> - return immediately from `main()` with a non-zero exit code (i.e. `return
+>   1;`)
+
+<br>
+
+
 ### The `switch` statement
 
 The `if` statement is by far the most common structure for conditional
@@ -608,7 +621,7 @@ execution, but other forms exist. The `switch` statement allows you to execute
 different sections of code depending on the *value* of a variable. It takes this
 general form:
 ```cpp
-switch (variable) {
+switch (var) {
   case value1:
     statement;
     ...
@@ -623,14 +636,18 @@ switch (variable) {
 }
 ```
 The `switch` keyword denotes the start of our conditional section of code, and 
-`variable` is the variable whose value will determine the block of code to run.
-For each value of `variable` that we want to handle (e.g `value1`), we use the
+`var` is the variable whose value will determine the block of code to run.
+For each value of `var` that we want to handle (e.g `value1`), we use the
 `case` keyword to label the matching section of code,  followed by the value to
-match and a colon (`:`).
+match and a colon (`:`). Note that we can only match single values &ndash; not
+a *range* of values: the variable `var` is matched against each `case` by
+value, as it is.
+
 The code to be run in this case is then inserted immediately after that . This
 can consist of multiple lines &ndash; no need for braces here &ndash; but we do
 need to close off the last statement of the code for that case with the `break`
-keyword (more on the `break` statement shortly)!
+keyword (more on the `break` statement shortly)! Without the `break`, execution
+will continue straight into the following `case` statement!
 
 We can also have a catch-all `default` label at the end, which will be executed
 in case none of the other labels matched.
