@@ -432,6 +432,8 @@ data type of that variable.
 > ```
 > 
 > Compile and run your code. What does it do? 
+>
+> *[🔍 check your answer](solutions-1B#-standard-input)*
 
 <br>
 
@@ -457,6 +459,8 @@ the variable `x`.
 > the same line. Try adding a newline at the end of the prompt. Whether you
 > prefer the user's typed input to appear at the end of the line or on its own
 > on the next line is a matter of personal preference!
+>
+> *[🔍 check your answer](solutions-1B#-standard-input)*
 
 <br>
 
@@ -617,9 +621,10 @@ if (condition) {
 ### The `switch` statement
 
 The `if` statement is by far the most common structure for conditional
-execution, but other forms exist. The `switch` statement allows you to execute
-different sections of code depending on the *value* of a variable. It takes this
-general form:
+execution, but other forms exist. [The `switch`
+statement](https://www.geeksforgeeks.org/cpp/switch-statement-in-cpp/) allows
+you to execute different sections of code by matching the *value* of a
+variable or expression. It takes this general form:
 ```cpp
 switch (var) {
   case value1:
@@ -652,6 +657,14 @@ will continue straight into the following `case` statement!
 We can also have a catch-all `default` label at the end, which will be executed
 in case none of the other labels matched.
 
+<br>
+
+> ▶️ Write a C++ program to prompt the user for an integer corresponding to the
+> day of the week, with 1 → Monday, 2 → Tuesday, etc, then print out the
+> *name* of the corresponding day of the week (i.e. 'monday', 'tuesday', etc.).
+
+<br>
+
 ## Looping statements
 
 ### The `for` loop
@@ -665,103 +678,80 @@ for (init-statement ; condition ; expression)
 - `condition`: a test to determine whether to perform the next iteration. If `false`, the loop will terminate.
 - `expression`: an action to perform after completion of each iteration
 
-To illustrate, a very common use case it to *iterate* over each element in a
-vector or array. For example:
+To illustrate, a very common use case it to *iterate* over a section of code
+multiple times. For example:
 
 ```cpp
 #include <iostream>
-#include <vector>
+#include <cmath>
 
 int main ()
 {
-  std::vector<int> vec = { 8, -2, 31 };
-
-  for (int n = 0; n < vec.size(); n++)
-    std::cout << "element " << n << ": " << vec[n] << "\n";
+  for (int n = 0; n < 10; n++)
+    std::cout << "2^" << n << " = " << std::pow (2, n) << "\n";
 
   return 0;
 }
 ```
-
-> 💡 Note the use of *list initialisation* to set up the vector `vec`. [See
-> here](https://www.geeksforgeeks.org/cpp/initialize-a-vector-in-cpp-different-ways/)
-> for a list of all the different ways you can initialise a `std::vector`.
 
 - For the `init-statement`: declare a variable of type `int` (an integer) and
   initialise it to zero; this will serve as our *counter* for the loop.
-- For the `condition`: keep iterating while the counter is less than the size
-  of our container
+- For the `condition`: keep iterating while the counter is less than 10
 - For the `expression`: increment the counter by one. Note the use of the
   *postfix increment operator*: this is equivalent to `n = n + 1`, or `n += 1`
   (see above).
-- For the `statement`, we display the value of that element along with its
-  position (`n`) on the terminal (the [standard 
-  output](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_%28stdout%29), `std::cout`).
+- For the `statement`, we display the value of that element along with the
+  result of raising 2 to that power on the terminal (the [standard
+  output](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_%28stdout%29),
+  `std::cout`).
 
 This little program will produce the output:
 ```
-element 0: 8
-element 1: -2
-element 2: 31
+2^0 = 1
+2^1 = 2
+2^2 = 4
+2^3 = 8
+2^4 = 16
+2^5 = 32
+2^6 = 64
+2^7 = 128
+2^8 = 256
+2^9 = 512
 ```
 
-### The range-based `for` loop
+<br>
 
-Iterating over *containers* (such as a `std::vector`) is such a common
-operation that modern C++ introduced a simpler and safer way to do this: the
-[range-based for loop](https://www.geeksforgeeks.org/range-based-loop-c/),
-which looks something like this:
+> ▶️ Write a C++ program to print out all factors of the number 462.
+>
+> Remember that a *factor* is a number that multiplies into the number exactly,
+> without leaving a remainder.
 
+<br>
+
+It is also common to write *nested* `for` loops: for each interation of the
+*outer* loop, the program will run all iterations of the *inner* loop. For
+example, the following will print all numbers from 0 to 100 as a 10×10 grid:
 ```cpp
-for (auto item : vec)
-  statement;
-```
-
-- the `for` keyword declares the start of the loop
-- `vec` is the *container* (e.g. a `std::vector`) whose elements we wish to iterate over
-- `item` is the variable that will contain a *copy* of each element for processing within the loop
-- `auto` is a special keyword, requesting that the compiler *deduce* the type
-  of `item` from the context. 
-  > 🎓 Technically, what we need to specify here is the
-  > *type* of `item`, but the `auto` keyword means we can leave it up to the
-  > compiler to work this out, based on the type of element stored in `vec`.
-- `statement` is the code to execute for each iteration (for each element in `vec`)
-
-In the example below, we iterate over the contents of `vec`, and print out each
-element on its own line:
-```cpp
-#include <iostream>
-#include <vector>
-
-int main ()
-{
-  std::vector<int> vec = { 8, -2, 31 };
-
-  for (auto x : vec)
-    std::cout << x << "\n";
-
-  return 0;
+int n = 0;
+for (int row = 0; row < 10; row++) {
+  for (int col = 0; col < 10; col++)
+    std::cout << n++ << " ";
+  std::cout << "\n";
 }
 ```
 
-This little program will produce the output:
-```
-8
--2
-31
-```
+<br>
 
-This form of looping is not only cleaner, it is also more *expressive* (it's
-more obvious that we are iterating over the container) and *safer* (less
-chance of us making mistakes with the bounds checks, etc). The recommendation
-is to always use a range-based `for` loop where appropriate, and only use a
-standard `for` loop in the (rare) cases where a range-based `for` loop can't be
-used (for example, if you need access to the *index* of each element within the
-loop, as we did in the previous example).
+> ▶️ Write a C++ program to print out all prime numbers up to 100
+>
+> Remember that a prime number is a number that cannot be factorised: it cannot
+> be divided by any other integer without leaving a remainder.
 
+<br>
 
 The `for` loop is by far the most commonly-used looping structure, but others
 exist and are sometimes more appropriate. 
+
 
 ### The `while` loop
 

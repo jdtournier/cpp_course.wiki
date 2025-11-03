@@ -1,7 +1,61 @@
 # Arrays and Standard Library containers
 ### Week 2, session 2
 
-# Containers
+
+# C-style arrays
+
+- What is an Array? Explain that arrays are contiguous blocks of memory used to
+  store a fixed-size sequence of elements of the same data type.
+- Declaration Syntax: Introduce the basic syntax: `dataType arrayName[arraySize];`
+- Array Size (Bounds): Emphasize that the size must be a constant value known
+  at compile time (a fundamental limitation of C-style arrays).
+- Zero-Based Indexing: Stress that arrays in C++ use zero-based indexing,
+  meaning the first element is at index 0 and the last element is at index size
+
+## Initialization and Access
+
+- Accessing Elements: Demonstrate using the subscript operator `[]` to read
+  from and write to specific elements (e.g., `myArray[0] = 10;`).
+- Initialization Methods:
+  - Initialization at declaration: `int primes[5] = {2, 3, 5, 7, 11};`
+  - Partial initialization (remaining elements default to zero/null): `int data[5] = {1, 2};`
+  - Omitting size during initialization: `int primes[] = {3, 3, 5, 7, 11};`
+- Iterating Over Arrays: Use loops (specifically the for loop) to access all
+  elements. Introduce the modern range-based for loop as the preferred, safer
+  C++ style.
+
+## Arrays and Pointers (The Crucial Link)
+
+- Arrays are Pointers (Decay): Explain the fundamental concept that the name of
+  an array variable acts as a pointer to its first element.
+- Pointer Arithmetic: Introduce basic pointer arithmetic as it relates to
+  arrays (e.g., `*(arrayName + i)` is the same as `arrayName[i])`.
+- Passing Arrays to Functions: 
+  - Explain how passing an array to a function actually just passes the address
+    of its first element (pass-by-pointer/reference behaviour).
+  - Discuss why you must also pass the size of the array to the function
+    separately, as functions cannot determine the size of a C-style array
+    automatically. 
+
+## Limitations and Modern Alternatives (Best Practices)
+
+- Fixed Size Limitation: Reiterate that the size cannot be changed after declaration.
+- Bounds Checking (Lack Thereof): This is critical: highlight that C-style
+  arrays offer no automatic boundary checks. Accessing `myArray[100]` for a
+  10-element array is possible and leads to undefined behavior/crashes (a major
+  security vulnerability).
+- Modern C++ Alternatives:
+  - std::vector: Introduce std::vector as the dynamic, resizable, safer container for general use.
+  - std::array: Introduce std::array as the modern, safer alternative for fixed-size arrays that provides bounds checking and modern interface features. 
+
+## Multidimensional Arrays
+
+- 2D Arrays: Introduce 2D arrays as arrays of arrays (e.g., matrices).
+- Syntax: int matrix[3][4];
+- Access: Accessing elements with two indices: matrix[row][col].
+- Passing 2D Arrays: Explain the complexities of passing 2D arrays to functions, which usually requires specifying the column size
+
+# STL Containers
 
 C++ provides many more data types than the basic ones introduced above. Two of
 these are extremely useful and very widely used, and it's a good idea to become
@@ -293,3 +347,119 @@ Look online for further details about the `std::vector` class
 [GeeksForGeeks](https://www.geeksforgeeks.org/vector-in-cpp-stl/), ...)
 
 
+### The range-based `for` loop
+
+Iterating over *containers* (such as a `std::vector`) is such a common
+operation that modern C++ introduced a simpler and safer way to do this: the
+[range-based for loop](https://www.geeksforgeeks.org/range-based-loop-c/),
+which looks something like this:
+
+```cpp
+for (auto item : vec)
+  statement;
+```
+
+- the `for` keyword declares the start of the loop
+- `vec` is the *container* (e.g. a `std::vector`) whose elements we wish to iterate over
+- `item` is the variable that will contain a *copy* of each element for processing within the loop
+- `auto` is a special keyword, requesting that the compiler *deduce* the type
+  of `item` from the context. 
+  > 🎓 Technically, what we need to specify here is the
+  > *type* of `item`, but the `auto` keyword means we can leave it up to the
+  > compiler to work this out, based on the type of element stored in `vec`.
+- `statement` is the code to execute for each iteration (for each element in `vec`)
+
+In the example below, we iterate over the contents of `vec`, and print out each
+element on its own line:
+```cpp
+#include <iostream>
+#include <vector>
+
+int main ()
+{
+  std::vector<int> vec = { 8, -2, 31 };
+
+  for (auto x : vec)
+    std::cout << x << "\n";
+
+  return 0;
+}
+```
+
+This little program will produce the output:
+```
+8
+-2
+31
+```
+
+This form of looping is not only cleaner, it is also more *expressive* (it's
+more obvious that we are iterating over the container) and *safer* (less
+chance of us making mistakes with the bounds checks, etc). The recommendation
+is to always use a range-based `for` loop where appropriate, and only use a
+standard `for` loop in the (rare) cases where a range-based `for` loop can't be
+used (for example, if you need access to the *index* of each element within the
+loop, as we did in the previous example).
+
+
+
+## Passing containers as arguments to a function
+
+- pass by const reference revisited
+
+
+# Introducing Basic STL Algorithms
+
+## The Philosophy of the STL
+
+- Separation of Concerns: Explain the core STL philosophy: containers store
+  data, algorithms operate on data, and iterators connect the two.
+- Generic Programming: Introduce the concept that algorithms are generic
+  (templates) and work on any container type that provides the required
+  interface (iterators).
+- Efficiency and Reliability: Discuss that STL algorithms are highly optimized
+  and battle-tested, making them safer and more efficient than writing custom
+  loops for common tasks.
+
+## Iterators: The Bridge Between Containers and Algorithms
+
+Iterators are crucial for the STL. They are the "interface" used by algorithms
+to access container elements.
+
+- Concept of an Iterator: Explain iterators as smart pointers that can traverse
+  a container.
+- Common Iterator Functions: Introduce `begin()` and `end()` member functions
+  provided by containers like `std::vector`.
+  - `begin()`: Points to the first element.
+  - `end()`: Points to one past the last element (the end sentinel).
+- Range-Based Loops (Review/Reinforcement): Connect iterators back to
+  range-based for loops (for (auto element : container)) as a simple syntax
+  that uses iterators internally.
+- `cbegin()` and `cend()`: Introduce constant iterators for read-only access.
+
+## Basic Non-Modifying Algorithms
+
+Start with algorithms that read data but do not change the container's contents
+or size.
+
+- `std::for_each`: A simple algorithm to apply a function or lambda to every
+  element in a range.
+- `std::count` / `std::count_if`: Counting occurrences of a specific value or
+  elements matching a specific condition (predicate).
+- `std::find` / `std::find_if`: Locating the first occurrence of a value or an
+  element matching a condition, returning an iterator to that element or
+  `end()` if not found.
+- `std::all_of` / `std::any_of` / `std::none_of`: Checking if all, any, or none
+  of the elements in a range meet a certain condition.
+
+## Basic Modifying Algorithms
+
+Next, introduce algorithms that change the order or values of the elements
+within the container.
+
+- `std::sort`: The foundational sorting algorithm for efficient ordering of
+  elements.
+- `std::reverse`: Reversing the order of elements in a range.
+- `std::transform`: Applying a function to every element and storing the result
+  elsewhere (often in a different vector).
+- `std::replace`: Replacing all occurrences of one value with another.
