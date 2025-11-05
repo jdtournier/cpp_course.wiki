@@ -433,7 +433,7 @@ data type of that variable.
 > 
 > Compile and run your code. What does it do? 
 >
-> *[🔍 check your answer](solutions-1B#-standard-input)*
+> *[🔍 check your answer](_solutions-1B#reading-from-standard-input)*
 
 <br>
 
@@ -460,7 +460,7 @@ the variable `x`.
 > prefer the user's typed input to appear at the end of the line or on its own
 > on the next line is a matter of personal preference!
 >
-> *[🔍 check your answer](solutions-1B#-standard-input)*
+> *[🔍 check your answer](_solutions-1B#reading-from-standard-input-with-prompt)*
 
 <br>
 
@@ -477,6 +477,8 @@ variables, which do not need to be of the same type.
 > numbers. Use a single use of `std::cin` to read both values. When reporting
 > the values back to the user, make it clear which variable is which, and what
 > computation was performed to get the final result. 
+>
+> *[🔍 check your answer](_solutions-1B#reading-two-values-from-standard-input)*
 
 <br>
 
@@ -553,12 +555,16 @@ a >= b        // true if a is greater than or equal to b
 > ▶️ Modify your program to prompt the user to enter a floating-point value,
 > read it from `std::cin`, then report to the user whether the square of the
 > value entered exceeds a threshold of 50
+>
+> *[🔍 check your answer](_solutions-1B#conditional-operator-1)*
 
 <br>
 
 > ▶️ Modify the program you wrote in the previous example to report an error to
 > the user if the value they entered is less than or equal to zero, and if not
 > perform the same check as above.
+>
+> *[🔍 check your answer](_solutions-1B#conditional-operator-2)*
 
 <br>
 
@@ -573,15 +579,17 @@ cond1 || cond2        // true if either cond1 or cond2 are true
 
 > ▶️ Modify your code to prompt the user to enter two floating-point values,
 > corresponding to weight (in kg) and height (in m). Read these values from
-> `std::cin`, and check that they fall within a reasonable range (20 → 300 for
-> weight, 0.50 → 2.5 for height), and produce an error message if the values
-> fall outside that range.  Otherwise, if the values are reasonable, compute
-> the BMI as weight divided by height squared, and report that value to the
-> user.  Then report to the user which category the computed BMI falls into: 
+> `std::cin`. Check that they fall within a reasonable range (20 → 300 for
+> weight, 0.50 → 2.5 for height), and produce a warning if the values fall
+> outside that range. Compute the BMI as weight divided by height squared, and
+> report that value to the user.  Then report to the user which category the
+> computed BMI falls into:
 > - BMI < 18.5: *underweight*
 > - 18.5 ≤ BMI < 25: *healthy*
 > - 25 ≤ BMI < 30: *overweight*
 > - BMI ≥ 30: *obese*
+>
+> *[🔍 check your answer](_solutions-1B#bmi-calculator)*
 
 <br>
 
@@ -614,6 +622,8 @@ if (condition) {
 >   telling them exactly which one)
 > - return immediately from `main()` with a non-zero exit code (i.e. `return
 >   1;`)
+>
+> *[🔍 check your answer](_solutions-1B#bmi-calculator-with-check)*
 
 <br>
 
@@ -662,6 +672,8 @@ in case none of the other labels matched.
 > ▶️ Write a C++ program to prompt the user for an integer corresponding to the
 > day of the week, with 1 → Monday, 2 → Tuesday, etc, then print out the
 > *name* of the corresponding day of the week (i.e. 'monday', 'tuesday', etc.).
+>
+> *[🔍 check your answer](_solutions-1B#weekday)*
 
 <br>
 
@@ -723,8 +735,10 @@ This little program will produce the output:
 
 > ▶️ Write a C++ program to print out all factors of the number 462.
 >
-> Remember that a *factor* is a number that multiplies into the number exactly,
-> without leaving a remainder.
+> Remember that a *factor* is a number (greater than 1) that divides the number
+> exactly, without leaving a remainder.
+>
+> *[🔍 check your answer](_solutions-1B#factors-of-462)*
 
 <br>
 
@@ -745,7 +759,9 @@ for (int row = 0; row < 10; row++) {
 > ▶️ Write a C++ program to print out all prime numbers up to 100
 >
 > Remember that a prime number is a number that cannot be factorised: it cannot
-> be divided by any other integer without leaving a remainder.
+> be divided by any other integer (greater than 1) without leaving a remainder.
+>
+> *[🔍 check your answer](_solutions-1B#primes-to-100)*
 
 <br>
 
@@ -762,6 +778,27 @@ while (condition)
 ```
 This will keep running `statement` as long as `condition` is true.
 
+<br> 
+
+> ▶️ Write a C++ program to approximate the value of π using the infinite
+> series:
+>
+> $$
+> \frac{\pi ^2}{6} = \sum_{n=1}^\infty \frac{1}{n^2} = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} - \ldots
+> $$
+>
+> Use a `while` loop, until the size of the next term to be added falls below a
+> tolerance value of $10^{-15}$.
+>
+> *[🔍 check your answer](_solutions-1B#approximate-pi)*
+
+> [!TIP]
+> To compute the square root of a number, you can use [the `std::sqrt()`
+> function](https://en.cppreference.com/w/cpp/numeric/math/sqrt.html). To use
+> it, you will need to include the `<cmath>` header.
+
+<br> 
+
 ### The `do-while` loop
 
 The `do ... while` loop takes this form:
@@ -772,7 +809,37 @@ while (condition);
 ```
 This will also run `statement` as long as `condition` is true. The difference
 with the regular `while` loop is that `condition` is tested *after* running
-`statement`.
+`statement`. This is useful in situations where the body of the loop needs to
+run at least once. 
+
+<br> 
+
+> ▶️ Write a C++ program to find the approximate solution to the equation:
+>
+> $$
+> x^2 - 7x + 1 = 0
+> $$
+>
+> using the iteration:
+>
+> $$
+> x_{n+1} = \sqrt{7x_n-1}
+> $$
+>
+> Use a `do`-`while` loop, until $|x_{n+1}-x_n| < 10^{-12}$. 
+> Verify your answer does indeed (approximately) solve the problem by
+> substituting the value you obtained back into the original quadratic.
+>
+> *[🔍 check your answer](_solutions-1B#solve-quadratic-by-iteration)*
+
+> [!TIP]
+> To compute the absolute value of a number, you can use [the `std::abs()`
+> function](https://en.cppreference.com/w/cpp/numeric/math/abs.html). To use
+> it, you will need to include the `<cmath>` header.
+
+<br> 
+
+
 
 ## Jump statements
 
@@ -793,7 +860,17 @@ for (int n = 0; n < 100; ++n) {
 }
 ```
 
-### the `continue` statement
+<br>
+
+> ▶️ Modify the code you wrote to print out all prime numbers up to 100, using
+> the `break` statement to avoid needlessly checking all remaining factors if
+> the number is already known not to be a prime.
+>
+> *[🔍 check your answer](_solutions-1B#primes-to-100-with-break)*
+
+<br>
+
+### The `continue` statement
 
 The `continue` statement can also be used with loops. It also stops the current
 iteration, but in this case it immediately moves onto the next one.
@@ -807,7 +884,7 @@ for (int n = 0; n < data.size(); ++n) {
 }
 ```
 
-### the `return` statement
+### The `return` statement
 
 The `return` statement is used to exit the current function, potentially
 returning a value to the caller of the function. We'll see more about this when

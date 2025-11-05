@@ -9,7 +9,7 @@
   -  [📝 Functions](Worksheet-2A)
   -  [📝 Arrays and Standard Library containers](Worksheet-2B)
 - Week 3
-  -  [📝 Working with files](Worksheet-3A)
+  -  [📝 Working with files, command-line arguments, and error handling](Worksheet-3A)
   -  [📝 Multi-file projects](Worksheet-3B)
 - Week 4
   -  [📝 User-defined data types](Worksheet-4A)
