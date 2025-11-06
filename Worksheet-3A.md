@@ -25,8 +25,9 @@ This section focuses on reading from and writing to files using the standard C++
   - ~~Reading and writing raw blocks of binary data (`read()` and `write()`).~~
 
 - Error Handling in I/O:
-  - Checking stream state flags: `fail()`, `bad()`, `eof()`, and `good()`.
-  - Clearing stream errors (`clear()`).
+  - using `operator!` or `operator bool` methods
+  - **extra info:** Checking stream state flags: `fail()`, `bad()`, `eof()`, and `good()`.
+  - **extra info:** Clearing stream errors (`clear()`).
 
 # Command-Line Arguments
 
