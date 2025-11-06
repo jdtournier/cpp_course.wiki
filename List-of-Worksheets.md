@@ -2,6 +2,8 @@
 > The links to the assessments will **not** work until the appropriate
 > time!
 
+# Worksheets
+
 - Week 1
   -  [📝 Getting started with programming with C++](Worksheet-1A)
   -  [📝 Variables, data types, and control flow](Worksheet-1B)
@@ -40,3 +42,20 @@
 
 - Revision Week
   -  📝 **Final assessment** (on KEATS)
+
+
+<br>
+<br>
+
+---
+
+# Solutions
+
+- [Solutions for worksheet 1A](_solutions-1B)
+- [Solutions for worksheet 2B](_solutions-2B)
+- [Solutions for worksheet 2A](_solutions-2B)
+- [Solutions for worksheet 3B](_solutions-3B)
+- [Solutions for worksheet 4A](_solutions-4B)
+- [Solutions for worksheet 4B](_solutions-4B)
+
+
