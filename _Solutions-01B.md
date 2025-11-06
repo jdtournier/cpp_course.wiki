@@ -314,5 +314,5 @@ int main()
 > [!NOTE]
 > We used a `long int` to store the value of *n*. What happens if we use a
 > regular `int` instead? Can you understand why this happens? Refer to [the
-> section about data types](Worksheet-1B#data-types), particularly their range. 
+> section about data types](Worksheet-01B#data-types), particularly their range. 
 
