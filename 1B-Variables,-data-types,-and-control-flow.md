@@ -433,7 +433,7 @@ data type of that variable.
 > 
 > Compile and run your code. What does it do? 
 >
-> *[🔍 check your answer](_solutions-01B#reading-from-standard-input)*
+> *[🔍 check your answer](_Solutions-1B-Variables,-data-types,-and-control-flow#reading-from-standard-input)*
 
 <br>
 
@@ -460,7 +460,7 @@ the variable `x`.
 > prefer the user's typed input to appear at the end of the line or on its own
 > on the next line is a matter of personal preference!
 >
-> *[🔍 check your answer](_solutions-01B#reading-from-standard-input-with-prompt)*
+> *[🔍 check your answer](_Solutions-1B-Variables,-data-types,-and-control-flow#reading-from-standard-input-with-prompt)*
 
 <br>
 
@@ -478,7 +478,8 @@ variables, which do not need to be of the same type.
 > the values back to the user, make it clear which variable is which, and what
 > computation was performed to get the final result. 
 >
-> *[🔍 check your answer](_solutions-01B#reading-two-values-from-standard-input)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#reading-two-values-from-standard-input)*
 
 <br>
 
@@ -556,7 +557,8 @@ a >= b        // true if a is greater than or equal to b
 > read it from `std::cin`, then report to the user whether the square of the
 > value entered exceeds a threshold of 50
 >
-> *[🔍 check your answer](_solutions-01B#conditional-operator-1)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#conditional-operator-1)*
 
 <br>
 
@@ -564,7 +566,8 @@ a >= b        // true if a is greater than or equal to b
 > the user if the value they entered is less than or equal to zero, and if not
 > perform the same check as above.
 >
-> *[🔍 check your answer](_solutions-01B#conditional-operator-2)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#conditional-operator-2)*
 
 <br>
 
@@ -589,7 +592,8 @@ cond1 || cond2        // true if either cond1 or cond2 are true
 > - 25 ≤ BMI < 30: *overweight*
 > - BMI ≥ 30: *obese*
 >
-> *[🔍 check your answer](_solutions-01B#bmi-calculator)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#bmi-calculator)*
 
 <br>
 
@@ -623,7 +627,8 @@ if (condition) {
 > - return immediately from `main()` with a non-zero exit code (i.e. `return
 >   1;`)
 >
-> *[🔍 check your answer](_solutions-01B#bmi-calculator-with-check)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#bmi-calculator-with-check)*
 
 <br>
 
@@ -673,7 +678,8 @@ in case none of the other labels matched.
 > day of the week, with 1 → Monday, 2 → Tuesday, etc, then print out the
 > *name* of the corresponding day of the week (i.e. 'monday', 'tuesday', etc.).
 >
-> *[🔍 check your answer](_solutions-01B#weekday)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#weekday)*
 
 <br>
 
@@ -738,13 +744,15 @@ This little program will produce the output:
 > Remember that a *factor* is a number (greater than 1) that divides the number
 > exactly, without leaving a remainder.
 >
-> *[🔍 check your answer](_solutions-01B#factors-of-462)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#factors-of-462)*
 
 <br>
 
 It is also common to write *nested* `for` loops: for each interation of the
 *outer* loop, the program will run all iterations of the *inner* loop. For
-example, the following will print all numbers from 0 to 100 as a 10×10 grid:
+example, the following will print all numbers from 0 to 100 as a 10×10 grid, by
+looping over all rows, and for each row, printing all entries for each column:
 ```cpp
 int n = 0;
 for (int row = 0; row < 10; row++) {
@@ -761,7 +769,8 @@ for (int row = 0; row < 10; row++) {
 > Remember that a prime number is a number that cannot be factorised: it cannot
 > be divided by any other integer (greater than 1) without leaving a remainder.
 >
-> *[🔍 check your answer](_solutions-01B#primes-to-100)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#primes-to-100)*
 
 <br>
 
@@ -790,7 +799,8 @@ This will keep running `statement` as long as `condition` is true.
 > Use a `while` loop, until the size of the next term to be added falls below a
 > tolerance value of $10^{-15}$.
 >
-> *[🔍 check your answer](_solutions-01B#approximate-pi)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#approximate-pi)*
 
 > [!TIP]
 > To compute the square root of a number, you can use [the `std::sqrt()`
@@ -830,7 +840,8 @@ run at least once.
 > Verify your answer does indeed (approximately) solve the problem by
 > substituting the value you obtained back into the original quadratic.
 >
-> *[🔍 check your answer](_solutions-01B#solve-quadratic-by-iteration)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#solve-quadratic-by-iteration)*
 
 > [!TIP]
 > To compute the absolute value of a number, you can use [the `std::abs()`
@@ -866,7 +877,8 @@ for (int n = 0; n < 100; ++n) {
 > the `break` statement to avoid needlessly checking all remaining factors if
 > the number is already known not to be a prime.
 >
-> *[🔍 check your answer](_solutions-01B#primes-to-100-with-break)*
+> *[🔍 check your
+> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#primes-to-100-with-break)*
 
 <br>
 

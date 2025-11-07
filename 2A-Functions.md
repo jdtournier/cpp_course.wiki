@@ -9,20 +9,45 @@
 - brief example
 - `main()` as the entry point
 
-One way to organise our code is via *functions*. They provide a way to:
-- **break up the code** into smaller sections that are easier to manage and reason
-  about
-- **reuse code** in different places
-- **reduce maintenance** by ensuring any changes are made only once in the relevant
-  function
-- **make the code more readable** by using descriptive names for our functions
+A function (sometimes also referred to a *routines* or *procedures*) is a
+fundamental concept in programming and mathematics. It is essentially a named,
+self-contained block of code or a mathematical rule with well-defined *inputs*
+and *outputs* that performs a specific, defined task.
 
-We can use functions to break up the functionality in our program into distinct responsibilities, for example:
-- load the data
-- compute and provide statistics
-- identify longest fragment
-- write out the data
+We can use functions to break up the different tasks that our program needs to
+perform into distinct blocks of code, for example:
+- load some data
+- perform some computation
+- display results on the terminal
+- save the output to file
+- ...
 
+Functions provide many advantages, including:
+- **breaking up the code** into smaller sections that are easier to organise,
+  manage and reason about.
+- **allowing code reuse** in different places.
+- **reducing maintenance** by ensuring any changes are made only once in the relevant
+  function.
+- **making the code more readable** by using descriptive names for our functions.
+
+For example, we could write a small function to compute the BMI (as we did [in a
+previous example](1B-Variables,-data-types,-and-control-flow#compound-statements)),
+defined as follows:
+
+```cpp
+float compute_BMI (float weight, float height) 
+{
+  return weight/(height*height);
+}
+```
+
+which we can then call as:
+```cpp
+float bmi = compute_BMI (w,h);
+```
+in our own code.
+
+Let's see how this works in more detail.
 
 ## Calling a function
 

@@ -64,6 +64,51 @@ sure everyone is familiar with the procedure and requirements. You are all
 - Revision week: second assessment (70%)
 
 
+# Schedule and worksheets
+
+- Week 1
+  -  [📝 Getting started with programming with C++](1A-Getting-started-with-programming-with-C++)
+  -  [📝 Variables, data types, and control flow](1B-Variables,-data-types,-and-control-flow)
+- Week 2
+  -  [📝 Functions](2A-Functions)
+  -  [📝 Arrays and Standard Library containers](2B-Arrays-and-Standard-Library-containers)
+- Week 3
+  -  [📝 Working with files, command-line arguments, and error handling](3A-Working-with-files,-command-line-arguments,-and-error-handling)
+  -  [📝 Multi-file projects](3B-Multi-file-projects)
+- Week 4
+  -  [📝 User-defined data types: struct, enum, type aliases](4A-User-defined-data-types%3A-struct,-enum,-type-aliases)
+  -  [📝 Basics of Object-Oriented Programming: classes](4B-Basics-of-Object-Oriented-Programming%3A-classes)
+- Week 5A
+  -  📝 Practice for first assessment (on KEATS)
+  -  📝 Peer assessment of practice (on KEATS)
+
+*READING WEEK*
+
+- Week 6
+  -  📝 **First assessment** (on KEATS)
+  -  📝 Model answer for first assessment (on KEATS)
+- Week 7
+  -  [📝 Operator overloading 1](5A-Operator-overloading)
+  -  [📝 Operator overloading 2](5B-Operator-overloading-2)
+- Week 8
+  -  [📝 Template programming: function templates](6A-Template-programming%3A-function-templates)
+  -  [📝 Template programming: class templates](6B-Template-programming%3A-class-templates)
+- Week 9
+  -  📝 Practice for final assessment (on KEATS)
+  -  📝 Peer assessment of practice (on KEATS)
+- Week 10
+  -  [📝 Inheritance 1](7A-Inheritance-1)
+  -  [📝 Inheritance 2](7B-Inheritance-2)
+
+<br>
+
+- Revision Week
+  -  📝 **Final assessment** (on KEATS)
+
+<br>
+
+
+
 # 📢 Making the most of this course
 
 This course is organised into worksheets, each designed to guide you through

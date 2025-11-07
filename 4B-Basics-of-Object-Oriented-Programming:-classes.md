@@ -1,4 +1,4 @@
-# Basics of Object-Oriented Programming and classes
+# Basics of Object-Oriented Programming: classes
 ### Week 4, session 2
 
 This section introduces the foundational principles of Object-Oriented
