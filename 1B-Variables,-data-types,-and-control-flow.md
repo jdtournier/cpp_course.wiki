@@ -792,9 +792,7 @@ This will keep running `statement` as long as `condition` is true.
 > ▶️ Write a C++ program to approximate the value of π using the infinite
 > series:
 >
-> $$
-> \frac{\pi ^2}{6} = \sum_{n=1}^\infty \frac{1}{n^2} = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} - \ldots
-> $$
+> $$ \frac{\pi ^2}{6} = \sum_{n=1}^\infty \frac{1}{n^2} = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} - \ldots $$
 >
 > Use a `while` loop, until the size of the next term to be added falls below a
 > tolerance value of $10^{-15}$.
@@ -826,15 +824,11 @@ run at least once.
 
 > ▶️ Write a C++ program to find the approximate solution to the equation:
 >
-> $$
-> x^2 - 7x + 1 = 0
-> $$
+> $$ x^2 - 7x + 1 = 0 $$
 >
 > using the iteration:
 >
-> $$
-> x_{n+1} = \sqrt{7x_n-1}
-> $$
+> $$ x_{n+1} = \sqrt{7x_n-1} $$
 >
 > Use a `do`-`while` loop, until $|x_{n+1}-x_n| < 10^{-12}$. 
 > Verify your answer does indeed (approximately) solve the problem by
