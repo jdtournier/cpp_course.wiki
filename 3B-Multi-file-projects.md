@@ -63,3 +63,12 @@ organization, reusability, and efficient compilation.
 - the `build` script provided on this course
 
 
+# Debugging functions
+
+```cpp
+#define VAR(x) std::cerr << __FILE__ << ", in " << __func__ << "(), line " << __LINE__  << ": " << #x << " = " << x << "\n"
+```
+
+
+
+# Inline functions & variables

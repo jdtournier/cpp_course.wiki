@@ -34,3 +34,226 @@ int main()
   Much better: this clearly states this is intended to perform an action, and
   is much more specific as to what area is being computed!
 
+
+### Pass by reference
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+void get_values_from_user (float& a, float &b, float& c)
+{
+  std::cout << "Please enter the lengths of the three sides of the triangle: ";
+  std::cin >> a >> b >> c;
+}
+
+float compute_area_of_triangle (const float a, const float b, const float c)
+{
+  const float s = 0.5 * (a + b + c);
+  return std::sqrt (s * (s-a) * (s-b) * (s-c));
+}
+
+int main ()
+{
+  float a, b, c;
+  get_values_from_user(a, b, c);
+  std::cout << "area = " << compute_area_of_triangle (a, b, c) << "\n";
+
+  return 0;
+}
+```
+
+
+### Function overloading
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+double log_one_plus_x (const double x)
+{
+  double value = 0.0;
+  for (int n = 1; n <= 10; n++)
+    value += std::pow (-1, n+1) * std::pow (x, n) / n;
+  return value;
+}
+
+
+double log_one_plus_x (const double x, const int nelem)
+{
+  double value = 0.0;
+  for (int n = 1; n <= nelem; n++)
+    value += std::pow (-1, n+1) * std::pow (x, n) / n;
+  return value;
+}
+
+
+int main ()
+{
+  const double x = 0.1;
+  std::cout << "log (1+" << x << ") = " << log_one_plus_x(x) << "\n";
+
+  std::cout << "------------------------\n";
+  std::cout << "log (1+" << x << ") for different numbers of elements:\n";
+  for (int n = 1; n < 10; n++)
+    std::cout << n << " elements: value = " << log_one_plus_x(x, n) << "\n";
+
+  return 0;
+}
+```
+
+### Default arguments
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+double log_one_plus_x (const double x, const int nelem = 10)
+{
+  double value = 0.0;
+  for (int n = 1; n <= nelem; n++)
+    value += std::pow (-1, n+1) * std::pow (x, n) / n;
+  return value;
+}
+
+
+int main ()
+{
+  const double x = 0.1;
+  std::cout << "log (1+" << x << ") = " << log_one_plus_x(x) << "\n";
+
+  std::cout << "------------------------\n";
+  std::cout << "log (1+" << x << ") for different numbers of elements:\n";
+  for (int n = 1; n < 10; n++)
+    std::cout << n << " elements: value = " << log_one_plus_x(x, n) << "\n";
+
+  return 0;
+}
+```
+
+
+### Factorial using recursion
+
+```cpp
+#include <iostream>
+
+int factorial (int n)
+{
+  if (n > 1)
+    return n*factorial(n-1);
+  else
+    return n;
+}
+
+// alternatively, using the ternary operator:
+// int factorial (int n) { return n>1 ? n*factorial(n-1) : n; }
+
+int main ()
+{
+  int n;
+  std::cout << "Enter an integer: ";
+  std::cin >> n;
+
+  std::cout << "n! = " << factorial (n) << "\n";
+
+  return 0;
+}
+```
+
+### Fibonacci using recursion
+
+```cpp
+#include <iostream>
+
+int fibonacci (int n)
+{
+  if (n > 1)
+    return fibonacci(n-1) + fibonacci(n-2);
+  else
+    return n;
+}
+
+// Alernatively, using the ternary operator:
+// int fibonacci (int n) { return n>1 ? fibonacci(n-1)+fibonacci(n-2) : n; }
+
+int main ()
+{
+  int nmax;
+  std::cout << "Enter the number of elements to display: ";
+  std::cin >> nmax;
+
+  for (int n = 0; n < nmax; n++)
+    std::cout << fibonacci (n) << " ";
+  std::cout << "\n";
+
+  return 0;
+}
+```
+
+
+### Factorial without recursion
+
+```cpp
+#include <iostream>
+
+int factorial (int n)
+{
+  int out = 1;
+  for (int m=2; m <= n; m++)
+    out *= m;
+  return out;
+}
+
+int main ()
+{
+  int n;
+  std::cout << "Enter an integer: ";
+  std::cin >> n;
+
+  std::cout << "n! = " << factorial (n) << "\n";
+
+  return 0;
+}
+```
+
+
+### Fibonacci without recursion
+
+```cpp
+#include <iostream>
+
+int fibonacci (int n)
+{
+  if (n < 1)
+    return n;
+
+  int fn;
+  int f1 = 1;
+  int f2 = 0;
+
+  // we keep a record of the last two numbers in the sequence
+  // along with the current result:
+  for (int i = 1; i < n; i++) {
+    fn = f1+f2;
+    f2 = f1;
+    f1 = fn;
+  }
+
+  return fn;
+}
+
+int main ()
+{
+  int nmax;
+  std::cout << "Enter the number of elements to display: ";
+  std::cin >> nmax;
+
+  for (int n = 0; n < nmax; n++)
+    std::cout << fibonacci (n) << " ";
+  std::cout << "\n";
+
+  return 0;
+}
+```
+
+

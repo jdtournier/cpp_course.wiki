@@ -158,12 +158,85 @@ float weight = 71.23;
 
 <br>
 
-> ▶️ Try modifying your program to declare a variable of type `short int`,
-> but assign a larger value to it than can be repesented using 16 bits (e.g. 40000).
-> Compile and run your program: what value was the variable actually set to?
+> ▶️ Try modifying your program to declare a variable of type `short int`, but
+> assign a larger value to it than can be repesented using 16 bits (e.g.
+> 40000).  Compile and run your program: what value was the variable actually
+> set to?
 
 <br>
 
+## Making sense of compiler errors
+
+Consider the code snippet below. There are some bugs (errors) in the code below, some of which you may be able to spot simply by looking at the code. But let's use the opportunity to practice inspecting compiler errors.
+
+```cpp
+#include <iostream>
+
+int main ()
+{
+    int a;
+    floaty;
+    int z;
+    long int p = 1000;
+    const max = 100;
+    const float e;
+    char c
+    short z;
+
+    return 0;
+}
+```
+
+<br>
+
+> ▶️ Try to compile this program without modifying it. Can you understand the
+> output of the compiler?
+
+If you tried to compile the code above, you should have seen quite a few errors
+appear on the terminal. Compiler errors can be really daunting, especially when
+they run over several pages &ndash; but they are very informative once you get
+used to them.
+
+When trying to fix compiler errors, it's always best to **scroll up to the very
+first error**: in many cases, subsequent errors are due to knock-on effects of the
+first error, and fixing that one often fixes many others at the same time.
+Looking at the example above, the first error shown should be similar to this:
+```
+main.cpp: In function ‘int main()’:
+main.cpp:6:5: error: ‘floaty’ was not declared in this scope; did you mean ‘float’?
+    6 |     floaty;
+      |     ^~~~~~
+      |     float
+...
+```
+There is a lot of information shown, but this is what to look out for:
+- **The *file* and *line number* where the error was found:**
+  ```
+  main.cpp:6:
+  ```
+  If you go straight there and take a closer look, you'll often figure out the
+  issue without even having to decipher the main error message.
+- **A description of the error:**
+  ```
+  error: ‘floaty’ was not declared in this scope; did you mean ‘float’?
+  ```
+  This can often seem very cryptic as a good error message relies on
+  understanding what you had *intended* to do, and the compiler is not very good
+  at figuring this out...  But the compiler is rarely wrong about the nature of
+  the error!
+- **Preview of the affected line, showing the exact location of the error:**<br>
+  ```
+     6 |     floaty;
+       |     ^~~~~~
+       |     float
+  ```
+  Here, the compiler pinpoints the exact part of the line where it found the
+  issue. This can be useful when you have a long and complicated line of code,
+  and knowing the exact location is often really helpful to figure out the issue.
+
+Take time to inspect the compiler's error messages: you will see a *lot* of
+them, and it really is worthwhile spending some time to familiarise yourself
+with them!
 
 ## Arithmetic operators
 
@@ -597,6 +670,45 @@ cond1 || cond2        // true if either cond1 or cond2 are true
 
 <br>
 
+#### The ternary operator
+
+For *very* simple cases, we can use the [ternary or conditional
+operator](https://www.geeksforgeeks.org/cpp/cpp-ternary-or-conditional-operator/)
+instead a full-blown `if-else` statement. For example, we can use an `if-else`
+statement to take the absolute value of a variable:
+```cpp
+float val = -2.34;
+
+...
+
+float abs_val; 
+if (val >= 0) 
+  abs_val = val;
+else
+  abs_val = -val;
+```
+But we can also express the same idea much more concisely using the ternary
+(`?:`) operator:
+```cpp
+float val = -2.34;
+
+...
+
+float abs_val = val >= 0 ? val : -val;
+```
+
+The syntax for this operator is a little different from other operators in that
+it expects *three* operands (hence the name *ternary*), but it is otherwise
+relatively simple:
+```cpp
+return_value = condition ? value_if_true : value_if_false;
+```
+The ternary operator can sometimes be used to good effect to keep code clean
+and concise. However, it is also very easy to abuse its use in more complex
+situations, which typically ends up obscuring the *intent* of the code. When
+considering whether to use the ternary operator or an `if-else` statement,
+consider how easy it is for someone not familiar with your code to understand
+it &ndash; bearing in mind that often, that will include your future self!
 
 ### Compound statements
 
