@@ -4,6 +4,8 @@
 #include <iostream>
 #include <cmath>
 
+const double pi = 3.141592653589793238462643;
+
 int main() 
 {
   float x;
@@ -33,6 +35,140 @@ int main()
 - `compute_area_of_triangle()`<br>
   Much better: this clearly states this is intended to perform an action, and
   is much more specific as to what area is being computed!
+
+
+### Function to get value from user
+
+
+```cpp
+#include <iostream>
+
+float get_valid_value_from_user ()
+{
+  while (true) {
+    std::cout << "Please enter a value between 5 & 100: ";
+    float value;
+    std::cin >> value;
+    if (value >= 5.0 && value <= 100.0)
+      return value;
+    std::cout << "ERROR: value is not within bounds\n";
+  }
+}
+
+int main ()
+{
+  float value = get_valid_value_from_user();
+  std::cout << "Value = " << value;
+
+  return 0;
+}
+```
+
+
+### Function to square input
+
+```cpp
+#include <iostream>
+
+double pow2 (double in)
+{
+  return in*in;
+}
+
+int main ()
+{
+  double in = 12.34;
+  std::cout << "pow2(" << in << ") = " << pow2(in) << "\n";
+
+  return 0;
+}
+```
+
+
+### Function to check for prime
+
+```cpp
+#include <iostream>
+
+bool is_prime (int in)
+{
+  for (int n = 2; n < in/2; n++)
+    if (in%n == 0)
+      return false;
+  return true;
+}
+
+int main ()
+{
+  int num_found = 0;
+  int n = 2;
+
+  while (num_found <= 50) {
+    if (is_prime(n)) {
+      num_found++;
+      std::cout << n << " ";
+    }
+    n++;
+  }
+  std::cout << "\n";
+
+  return 0;
+}
+```
+
+
+### Function to compute sinc
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+const double pi = 3.141592653589793238462643;
+
+double sinc (double x, double a)
+{
+  if (x == 0)
+    return 1.0;
+  float t = pi*x/a;
+  return std::sin (t)/t;
+}
+
+int main ()
+{
+  double x = 0.1, a = 2.0;
+  std::cout << "sinc (" << x << ") of width " << a << " = " << sinc (x,a) << "\n";
+
+  return 0;
+}
+```
+
+
+### Function to report heart rate
+
+```cpp
+#include <iostream>
+
+void report_heart_rate (double heart_rate, double threshold)
+{
+  std::cout << "measured heart rate: " << heart_rate << " - ";
+  if (heart_rate > threshold)
+    std::cout << "EXCEEDS";
+  else
+    std::cout << "does not exceed";
+  std::cout << " user-specified threshold of " << threshold << "\n";
+}
+
+int main ()
+{
+  double rate = 72.0, critical_threshold = 120.0;
+
+  report_heart_rate (rate, critical_threshold);
+
+  return 0;
+}
+```
+
+
 
 
 ### Pass by reference

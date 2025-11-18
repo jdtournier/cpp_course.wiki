@@ -1,5 +1,4 @@
-# Functions
-### Week 2, session 1
+***Week 2, session 1***
 
 
 # Introduction
@@ -345,26 +344,77 @@ declaration.
 
 # Exercises
 
-<br>
+Have a go at the following exercises. Pay special attention to your *function
+declaration*: 
+- Does the function return a value of an appropriate type?
+- Is the function name appropriate? Does it convey sufficient meaning to make
+  sense in the context where it might be used? If the name formatted according
+  to the expected conventions?
+- Are the arguments right? Have you used the correct types? Do you have the right
+  number of arguments?
 
-> ▶️ function with no argument - e.g. `get_from_user()`
-
-<br>
-
-> ▶️ function with a single argument - e.g. `pow2`
-
-<br>
-
-> ▶️ function with a single argument - e.g. `is_prime()`
-
-<br>
-
-> ▶️ function with two arguments - e.g. `normal_distribution()`
+Also check that your function returns the expected value in all cases. Don't
+hesitate to code to your `main()` function to verify everything works as
+expected!
 
 <br>
 
-> ▶️ function with void return type - e.g. `report_value()`
+> ▶️ Write a C++ function to prompt the user for a floating-point value between
+> 5 and 100, read this value from the terminal, validate it, and return the
+> value if within the bounds specified. If out of bounds, the user should be
+> prompted again using a suitable value is entered. 
+> returning the value with no argument - e.g. `get_from_user()`
+>
+> Add a `main()` function to test and demonstrate your function.
+>
+> *[🔍 check your answer](_Solutions-2A#function-to-get-value-from-user)*
 
+<br>
+
+> ▶️ Write a small C++ function called `pow2()` to compute the square of its
+> input, assumed to be of type `double`. 
+>
+> Add a `main()` function to test and demonstrate your function.
+>
+> *[🔍 check your answer](_Solutions-2A#function-to-square-input)*
+
+<br>
+
+> ▶️ Write a small C++ function to check whether its single integer argument is
+> a prime number.
+>
+> Add a `main()` function to identify and print out the first 50 prime numbers.
+> 
+> *[🔍 check your answer](_Solutions-2A#function-to-check-for-prime)*
+
+<br>
+
+> ▶️ Write a small C++ function to compute the sinc function of width *a*,
+> evaluated at *x*:
+>
+> $$ \text{sinc}_a (x) = \begin{cases}
+> \frac{\sin(\pi x/a)}{\pi x/a} & \text{if  } x \neq 0 \\
+> 1 & \text{otherwise} 
+> \end{cases}
+> $$
+>
+> Add a `main()` function to test and demonstrate your function.
+> 
+> *[🔍 check your answer](_Solutions-2A#function-to-compute-sinc)*
+
+<br>
+
+> ▶️ Write a small C++ function to report the final result of a heart rate
+> computation to the terminal. Your function should report the measured heart
+> rate, the threshold against which it is being compared (a user-supplied
+> parameter, which should be passed to the function as an argument) and note
+> whether the heart rate exceeds that threshold.
+>
+> Add a `main()` function to test and demonstrate your function.
+> 
+> *[🔍 check your answer](_Solutions-2A#function-to-report-heart-rate)*
+
+<br>
 
 
 # Variable scope

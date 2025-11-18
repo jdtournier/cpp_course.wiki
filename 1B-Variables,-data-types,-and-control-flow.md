@@ -1,5 +1,4 @@
-# Variables, data types, and control flow
-### Week 1, session 2
+***Week 1, session 2***
 
 
 # Variables and data types

@@ -1,5 +1,4 @@
-# Arrays and Standard Library containers
-### Week 2, session 2
+***Week 2, session 2***
 
 
 # C-style arrays

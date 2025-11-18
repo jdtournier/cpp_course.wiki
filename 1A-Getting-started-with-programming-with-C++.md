@@ -1,5 +1,4 @@
-# Getting started to programming with C++
-### Week 1, session 1
+***Week 1, session 1***
 
 # What is C++?
 

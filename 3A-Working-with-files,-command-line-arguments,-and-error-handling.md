@@ -3,6 +3,184 @@
 
 # File Input/Output (I/O)
 
+An essential aspect of any program is the ability to handle *data*, and data
+are typically stored in *files*. For our programs to become genuinely useful,
+we need to be able to load data from file and write data back to file. In C++,
+file input and output is done through [C++
+streams](https://www.geeksforgeeks.org/cpp/file-handling-c-classes/).
+
+C++ provides several such streams, which all share many aspects of their
+interface. We have already been using two such streams extensively: `std::cout`
+and `std::cin`. To interact with files, we can use:
+- `std::ifstream`: an object representing an *input file* stream.
+- `std::ofstream`: an object representing an *output file* stream.
+- `std::fstream`: an object representing a more general *file* stream (rarely
+  used in practice).
+
+To illustrate the use of C++ streams, we are going to write a small program to
+load a vector of values from a file with the following content:
+```
+87 79 83 103 72 109 102 106 96 83 109 102 105 95 94 85 77 89 86 95 90 109 80 95 77 74 105
+```
+
+> ▶️ Create an empty file, and copy the sequence of numbers above into it. Save
+> it under a suitable name, such as `data.txt`. 
+>
+> Verify that you have created the file successfully using the `cat` command in
+> the terminal. For example, if your file was called `data.txt`, type:
+> ```sh
+> cat data.txt
+> ```
+
+To make use of C++ *file* streams, we need to `#include` the `<fstream>` header
+file:
+```cpp
+#include <fstream>
+```
+
+## Opening a file for reading
+
+The first step when interacting with files is *open* the file. This
+essentially asks the operating system to locate the file based on the filename
+provided, and assuming the file exists and we have permissions to access it,
+set things up for us to start reading the data in the file, starting from the
+beginning of the file.
+
+The code below illustrates how to do this:
+```cpp
+std::ifstream infile;
+infile.open ("data.txt");
+```
+In the above, the first line creates an *instance* of an input file stream.
+The second line asks the stream to open the file "data.txt". 
+
+> [!NOTE]
+> This can be done in a single statement, using the [`std::ifstream` class
+> constructor]() (we will see more about class constructors in later sessions):
+> ```cpp
+> std::ifstream infile ("data.txt");
+> ```
+> This form is very widely used in practice.
+
+However, whenever we interact with files, there is always scope for [runtime
+errors](https://www.geeksforgeeks.org/dsa/runtime-errors/) to occur: the file
+may not exist, or maybe we mistyped the name. Maybe we don't have the right
+permissions to open it. Or maybe it's in a different folder from our current
+working directory. However we look at it, it's always a good idea to check
+whether the file was successfully opened before trying to do anything further!
+
+### Checking for errors
+
+C++ streams provide a lot of functionality to check for errors. However, in
+practice it is generally sufficient to use the stream as a *condition* in an
+`if` statement, like so:
+```cpp
+if (!infile) {
+  // an error occurred!
+}
+
+if (infile) {
+  // everything is OK, we can proceed
+}
+```
+
+> [!NOTE]
+> For the *very* motivated reader: this is achieved through overloading the
+> [NOT `!` logical
+> operator](https://www.geeksforgeeks.org/cpp/cpp-logical-operator-overloading/)
+> and the [`bool` conversion
+> operator](https://www.learncpp.com/cpp-tutorial/overloading-typecasts/)
+> &ndash; both of which are beyond the scope of this course!
+
+It an error did occur, there is no point in proceeding with the subsequent
+steps! The error needs to be handled gracefully. At the very least, the program
+needs to report the failure to the user, providing as much information as is
+reasonable to allow the user to find the mistake and rectify it. After that, in
+most cases, the only sensible course of action is to abort the program, and let
+the user try again with (for example) a different filename.
+
+> ▶️ Create a C++ program with the following content:
+> ```cpp
+> #include <iostream>
+> #include <fstream>
+> #include <string>
+>
+> int main()
+> {
+>   std::string filename = "data.txt";
+>
+>   std::ifstream infile (filename);
+>   if (!infile) {
+>     std::cerr << "ERROR: failed to open file \"" << filename << "\" for reading - aborting\n";
+>     return 1;
+>   }
+>
+>   std::cout << "File \"" << filename << "\" opened successfully\n";
+>
+>   return 0;
+> }
+> ```
+> Compile your program, and verify that you are able to load the file. Note
+> that you may need to amend the filename to match the one you used for your
+> data. 
+>
+> Try changing the name of the file, and running the program again: does
+> your program correctly identify the error? What if you move the file to a
+> different folder?
+
+
+## Reading data
+
+Once the file stream is open, we can use it in much the same way we have been
+using `std::cin` so far: using the stream extraction operator (`>>`):
+```cpp
+int n;
+infile >> n;
+```
+As before, we can use this to read several values one after the other:
+```cpp
+int a, b, c;
+infile >> a >> b >> c;
+```
+
+> ▶️ Modify your C++ program to read the first three values, and print them out
+> to the terminal to verify.
+
+After every operation, we can check for errors in the same way as before.
+Genuine errors are rare in this context, but one very common reason for the
+stream to report a `false` status is that we have reached the end of the file:
+there is no data left to read from the file. We can use this to keep reading all
+the values one after the other until the end of file. The code snippet below
+reads each value from the file and prints it out on the terminal, one at a
+time:
+```cpp
+int n;
+while (true) {
+  infile >> n;
+  if (!infile)
+    break;
+  std::cout << n << "\n";
+}
+```
+In fact, we can write this in an even more compact way:
+```cpp
+int n;
+while (infile >> n)
+  std::cout << n << "\n";
+```
+
+> [!NOTE]
+> For the interested reader: as we'll see in later sessions when we cover [operator
+> overloading](5A-operator-overloading), this works because `infile >> n`
+> returns (a reference to) the `infile` stream, so that it can be used again
+> for the next operation. This allows us to test whether the stream is still
+> error-free immediately *after* the attempt to read the next value, which is
+> exactly what we need for this to work!
+
+
+---
+
+
 This section focuses on reading from and writing to files using the standard C++ libraries.
 
 - Streams Overview:
