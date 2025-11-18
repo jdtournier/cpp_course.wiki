@@ -110,7 +110,7 @@ value `1.1571`.
 >
 > $$ r = \sqrt{ \frac{2\pi}{|x|} } \exp{\left( 2 \sin^2{(0.1 x)}\right) }$$
 >
-> *[🔍 check your answer](_Solutions-2A-Functions#using-functions)*
+> *[🔍 check your answer](_Solutions-2A#using-functions)*
 
 <br>
 
@@ -241,7 +241,7 @@ In addition, there are several *conventions* that are widely followed:
 > - `get_area()`
 > - `compute_area_of_triangle()`
 >
-> *[🔍 check your answer](_Solutions-2A-Functions#function-names)*
+> *[🔍 check your answer](_Solutions-2A#function-names)*
 
 <br>
 
@@ -959,7 +959,7 @@ int main ()
 > - write a `main()` that makes use of both functions to request these 3 values
 >   from the user and print the area of the corresponding triangle
 > 
-> *[🔍 check your answer](_Solutions-2A-Functions#pass-by-reference)*
+> *[🔍 check your answer](_Solutions-2A#pass-by-reference)*
 
 As you can see, passing an argument by reference provides a way for the
 function to modify the original argument, and effectively allows a function to
@@ -1132,7 +1132,7 @@ worrying about exactly which types are being used at which point.
 > the user to control the level of precision. Verify that your function works
 > as expected using different numbers of elements. 
 >
-> *[🔍 check your answer](_Solutions-2A-Functions#function-overloading)*
+> *[🔍 check your answer](_Solutions-2A#function-overloading)*
 
 <br>
 
@@ -1234,7 +1234,7 @@ values for these arguments when we need to use non-default values.
 > achieve the same outcome. You should be able to achieve this without
 > modifying the code in your `main()` function. 
 >
-> *[🔍 check your answer](_Solutions-2A-Functions#default-arguments)*
+> *[🔍 check your answer](_Solutions-2A#default-arguments)*
 
 <br>
 
@@ -1470,7 +1470,7 @@ You will also note that there are a few requirements for recursion to work:
 > Use this function within `main()` to prompt the user for a number and display
 > its factorial on the terminal.
 >
-> *[🔍 check your answer](_Solutions-2A-Functions#factorial-using-recursion)*
+> *[🔍 check your answer](_Solutions-2A#factorial-using-recursion)*
 
 <br>
 
@@ -1488,7 +1488,7 @@ You will also note that there are a few requirements for recursion to work:
 > elements to display, and print out the corresponding sequence on the
 > terminal.
 >
-> *[🔍 check your answer](_Solutions-2A-Functions#fibonacci-using-recursion)*
+> *[🔍 check your answer](_Solutions-2A#fibonacci-using-recursion)*
 
 <br>
 
@@ -1511,14 +1511,14 @@ You will also note that there are a few requirements for recursion to work:
 > ▶️ Modify the code you wrote to compute the factorial of the number *n*
 > so that it works *without recursion*.
 > 
-> *[🔍 check your answer](_Solutions-2A-Functions#factorial-without-recursion)*
+> *[🔍 check your answer](_Solutions-2A#factorial-without-recursion)*
 
 <br>
 
 > ▶️ Modify the code you wrote to compute the Fibonacci sequence so that it
 > works *without recursion*.
 > 
-> *[🔍 check your answer](_Solutions-2A-Functions#fibonacci-without-recursion)*
+> *[🔍 check your answer](_Solutions-2A#fibonacci-without-recursion)*
 
 <br>
 

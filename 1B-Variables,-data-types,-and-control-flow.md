@@ -506,7 +506,7 @@ data type of that variable.
 > 
 > Compile and run your code. What does it do? 
 >
-> *[🔍 check your answer](_Solutions-1B-Variables,-data-types,-and-control-flow#reading-from-standard-input)*
+> *[🔍 check your answer](_Solutions-1B#reading-from-standard-input)*
 
 <br>
 
@@ -533,7 +533,7 @@ the variable `x`.
 > prefer the user's typed input to appear at the end of the line or on its own
 > on the next line is a matter of personal preference!
 >
-> *[🔍 check your answer](_Solutions-1B-Variables,-data-types,-and-control-flow#reading-from-standard-input-with-prompt)*
+> *[🔍 check your answer](_Solutions-1B#reading-from-standard-input-with-prompt)*
 
 <br>
 
@@ -552,7 +552,7 @@ variables, which do not need to be of the same type.
 > computation was performed to get the final result. 
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#reading-two-values-from-standard-input)*
+> answer](_Solutions-1B#reading-two-values-from-standard-input)*
 
 <br>
 
@@ -631,7 +631,7 @@ a >= b        // true if a is greater than or equal to b
 > value entered exceeds a threshold of 50
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#conditional-operator-1)*
+> answer](_Solutions-1B#conditional-operator-1)*
 
 <br>
 
@@ -640,7 +640,7 @@ a >= b        // true if a is greater than or equal to b
 > perform the same check as above.
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#conditional-operator-2)*
+> answer](_Solutions-1B#conditional-operator-2)*
 
 <br>
 
@@ -666,7 +666,7 @@ cond1 || cond2        // true if either cond1 or cond2 are true
 > - BMI ≥ 30: *obese*
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#bmi-calculator)*
+> answer](_Solutions-1B#bmi-calculator)*
 
 <br>
 
@@ -740,7 +740,7 @@ if (condition) {
 >   1;`)
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#bmi-calculator-with-check)*
+> answer](_Solutions-1B#bmi-calculator-with-check)*
 
 <br>
 
@@ -791,7 +791,7 @@ in case none of the other labels matched.
 > *name* of the corresponding day of the week (i.e. 'monday', 'tuesday', etc.).
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#weekday)*
+> answer](_Solutions-1B#weekday)*
 
 <br>
 
@@ -857,7 +857,7 @@ This little program will produce the output:
 > exactly, without leaving a remainder.
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#factors-of-462)*
+> answer](_Solutions-1B#factors-of-462)*
 
 <br>
 
@@ -882,7 +882,7 @@ for (int row = 0; row < 10; row++) {
 > be divided by any other integer (greater than 1) without leaving a remainder.
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#primes-to-100)*
+> answer](_Solutions-1B#primes-to-100)*
 
 <br>
 
@@ -910,7 +910,7 @@ This will keep running `statement` as long as `condition` is true.
 > tolerance value of $10^{-15}$.
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#approximate-pi)*
+> answer](_Solutions-1B#approximate-pi)*
 
 > [!TIP]
 > To compute the square root of a number, you can use [the `std::sqrt()`
@@ -947,7 +947,7 @@ run at least once.
 > substituting the value you obtained back into the original quadratic.
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#solve-quadratic-by-iteration)*
+> answer](_Solutions-1B#solve-quadratic-by-iteration)*
 
 > [!TIP]
 > To compute the absolute value of a number, you can use [the `std::abs()`
@@ -984,7 +984,7 @@ for (int n = 0; n < 100; ++n) {
 > the number is already known not to be a prime.
 >
 > *[🔍 check your
-> answer](_Solutions-1B-Variables,-data-types,-and-control-flow#primes-to-100-with-break)*
+> answer](_Solutions-1B#primes-to-100-with-break)*
 
 <br>
 
