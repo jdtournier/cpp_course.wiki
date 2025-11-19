@@ -187,13 +187,12 @@ the `std::cerr` *standard error* stream. To understand this, we need to
 explain a bit more about [standard
 streams](https://en.wikipedia.org/wiki/Standard_streams).
 
-On Unix-like systems, all programs will be default start with three standard
-streams: standard input, standard output and standard error. In C++, these are
-made available for use within our program via the `std::cin`, `std::cout` and
-`std::cerr` C++ stream objects. Note however that any program will have these
-standard streams, regardless of which programming language is used: this
-applies equally to programs written in C, Java, Fortran, Python, or BASH
-scripts!
+On Unix-like systems, all programs start with three standard streams: standard
+input, standard output and standard error. In C++, these are made available for
+use within our program via the `std::cin`, `std::cout` and `std::cerr` C++
+stream objects. Note however that *any* program will have these standard
+streams, regardless of which programming language is used: this applies equally
+to programs written in C, Java, Fortran, Python, or BASH scripts!
 
 By default:
 - Standard input is connected to the terminal, and allows programs to
@@ -202,22 +201,19 @@ read input typed in by the user, as we have seen in earlier examples.
   direction, and allows programs to display their output in text form. Again,
   we have seen plenty of examples of this already.
 - Standard error is *also* connected to the terminal, similarly to standard
-  output. Consequently, anything we print on the standard error stream will (be
+  output. Consequently, anything we print on the standard error stream will (by
   default) also appear on the terminal. 
 
 There are subtle differences in the way that the standard output and standard
-error streams work (in terms of how the information is *buffered*, which
-affects when the text actually gets sent to the terminal), but the main
-difference lies in their *intended purpose*
+error streams work¹, but the main difference lies in their *intended purpose*:
+standard output is intended to be used for the 
 
+> ¹The main different lies in how the information is *buffered*, which determines
+> *when* the text fed into the stream actually gets sent to the terminal. See
+> e.g. [this
+> page](https://learn.microsoft.com/en-us/cpp/standard-library/effects-of-buffering)
+> for further details.
 
-¹The main different lies in how the information is *buffered*, which determines
-*when* the text fed into the stream actually gets sent to the terminal. See
-e.g. [this
-page](https://learn.microsoft.com/en-us/cpp/standard-library/effects-of-buffering)
-for further details.
-
-  the 
 ## Reading data
 
 Once the file stream is open, we can use it in much the same way we have been
