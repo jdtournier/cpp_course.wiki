@@ -467,7 +467,7 @@ while (std::getline (infile, line)) {
 
 <br>
 
-> ▶️ Modify your code using the code snippet above, and extent it to count the number of measurements for each patient (the number of integers on the same line *after* the patient ID). Compile it and verify that it works as expected.
+> ▶️ Modify your code using the code snippet above, and extend it to count the number of measurements for each patient (the number of integers on the same line *after* the patient ID). Compile it and verify that it works as expected.
 >
 > *[🔍 check your answer](_Solutions-3A#read-data-line-by-line)*
 
@@ -486,7 +486,7 @@ Hopefully, by now you can see how we can use the combination of `std::getline()`
 
 # Command-Line Arguments
 
-So far, our programs have assumed that the name of the file to be processed is known: we have *hard-coded* the filename into our program. This is obviously not realistic: our program will hopefully be used to process lots of files provided in this format! We cannot ask the users of our program to change the name of the file to be processed within the program's source code and recompile it every time they process a file with a different name. We need to allow the user to provide the filename to our program *at runtime*. 
+So far, our programs have assumed that the name of the file to be processed is known: we have *hard-coded* the filename into our program. This is obviously not realistic: our program will hopefully be used to process lots of different files! We cannot ask the users of our program to change the name of the file to be processed within the program's source code and recompile it every time they process a file with a different name. We need to allow the user to provide the filename to our program *at runtime*. 
 
 There are several ways to do this: we could for example *prompt* the user to enter the filename and read it from `std::cin`. However, there is a better way: via *command-line arguments*.
 
@@ -494,7 +494,7 @@ You should already know about [command-line arguments from the first session]((1
 
 ## The `main()` declaration
 
-To have access to the command-line arguments, we need to modify the arguments of our `main()` function as follows:
+To have access to the command-line arguments, we first need to modify the arguments of our `main()` function as follows:
 ```cpp
 int main (int argv, char* argv[])
 ```
@@ -535,7 +535,7 @@ As you can see, this allows us to provide information such as the filename of th
 
 > ▶️ Modify your earlier program to read the patient data file, so that you can provide the filename via the commmand-line. Compile it and test it by providing it with the name of the patient data file as a command-line argument.
 >
-> What happens if you run your program *without* an argument? For your program to be *robust*, it should be able to gracefully handle this case, which means it needs to check that it has at least the number of arguments required (you may also wish to ensure it has *exactly* the number of arguments expected, this depends on exactly what the program is intended to do). Modify your code to check this before trying to open the file. 
+> What happens if you run your program *without* an argument? For your program to be *robust*, it should be able to gracefully handle this case, which means it needs to check that it has *at least* the number of arguments required (you may also wish to ensure it has *exactly* the number of arguments expected, this depends on exactly what the program is intended to do). Modify your code to check this before trying to open the file. 
 > 
 > *[🔍 check your answer](_Solutions-3A#using-command-line-arguments-to-read-file)*
  
@@ -543,7 +543,7 @@ As you can see, this allows us to provide information such as the filename of th
 
 
 > [!TIP]
-> When the wrong number of arguments are provided to the command, it's always helpful to also display not just an error message, but also a brief summary of how your command expects to be invoked: this message is often referred to as the [command usage](https://en.wikipedia.org/wiki/Usage_message). This might look like this:
+> When the wrong number of arguments are provided to the command, it's always helpful to display not just an error message, but also a brief summary of how your command expects to be invoked: this message is often referred to as the [command usage](https://en.wikipedia.org/wiki/Usage_message). For example, this could look something like this:
 > ```
 > ERROR: expected name of data file to be provided as first argument
 >
@@ -557,42 +557,48 @@ As you can see, this allows us to provide information such as the filename of th
 > This can be as informative as you wish, and will be appreciated by anyone using your program (including your future self!) &ndash; but it's best to keep it short and to the point.
 
 
----
+## Handling non-string arguments
 
-# TO BE REPLACED:
+In many cases, we will be providing arguments such as filenames that can immediately be represented as *strings* within our program. But we will also often wish to provide numeric parameters: for example, the ID of the patient to be processed, or some threshold value or other parameter. How do we convert the corresponding argument (a string) into the requisite data type representation (an `int`, `float`, etc.)?
 
----
+C++ provides a handful of convenience functions to handle this:
+- `std::stoi()`: convert its argument (a `std::string`) and return the corresponding integer value as an `int`.
+- `std::stod()`: convert its argument (a `std::string`) and return the corresponding floating-point value as a `double`.
+
+These are declared in the `<string>` header file.
+
+For example:
+```cpp
+#include <iostream>
+#include <string>
+
+int main (int argc, char* argv[])
+{
+  if (argc < 2) {
+    std::cout << "ERROR: expected floating-point parameter\n";
+    return 1;
+  }
+
+  double value = std::stod (argv[1]);
+  std::cout << "value provided in argument: " << value << "\n"; 
+
+  return 0;
+}
+```
+
+<br>
+
+> ▶️ Create a C++ program and copy the code above into it. Compile it and try it with different arguments. What happens if the argument you provide can't be converted to a floating-point value? 
+
+<br>
+
+> ▶️ Modify your program to read an integer rather than a floating-point value, and test it.
+
+<br>
 
 
+# Dealing with error: exception handling
 
-
-# Command-Line Arguments
-
-This topic teaches students how to make their C++ programs interact with the
-execution environment by processing arguments passed on the command line.
-
-- The `main()` function Signature:
-  - Understanding the standard C++ `main()` function signature with arguments:
-    `int main(int argc, char* argv[])`.
-- Argument Count (`argc`):
-  - Learning what `argc` represents (the number of arguments).
-- Argument Values (`argv`):
-  - Learning what `argv` represents (an array of C-style strings, or `char*`,
-    holding the arguments).
-  - Accessing and interpreting the arguments, including the program name
-    (`argv[0]`).
-- Converting Arguments:
-  - Techniques for converting argument strings (e.g., from `char*` or
-    `std::string`) into numerical types (e.g., using `std::stoi`, `std::stod`,
-    or `std::stringstream`).
-- Basic Argument Validation:
-  - Checking for the correct number of arguments.
-  - Providing helpful usage messages when arguments are missing or incorrect.
-
-# Exception Handling
-
-This section introduces a robust way to manage runtime errors and unexpected
-conditions gracefully.
 
 - Motivation and Alternatives:
   - The problem with traditional error handling (e.g., returning magic numbers,
@@ -600,10 +606,52 @@ conditions gracefully.
   - Introduction to exceptions as a mechanism for separating error detection
     from error handling.
 
-- The `try`, `catch`, and `throw` Keywords:
-  - Defining the code block where exceptions might occur (`try`).
-  - Defining the code block to handle a specific type of exception (`catch`).
-  - Explicitly generating an exception (`throw`).
+# Error handling in C++: exceptions
+
+We have already seen some simple error handling &ndash; but there were issues
+with it:
+- We can use the return value of each function to indicate success or failure 
+  - but then the return code of every function call needs to be checked for errors at the point of use
+  - we can't use the return value to return any other useful information
+- We can simply terminate the program via e.g. `std::exit()`
+  - but this does not allow our code to handle the error more gracefully
+  - it may also prevent our program for performing any tidying up operations
+    that it might need to do upon exit
+
+
+C++ does however provide a framework for error handling using
+[*exceptions*](https://www.geeksforgeeks.org/exception-handling-c/)
+
+
+## Throwing exceptions
+
+```cpp
+#include <stdexcept>
+
+...
+
+if (some_error) 
+  throw std::runtime_error ("something horrible happened!");
+
+...
+```
+
+If an error is detected, the code may *throw* an exception
+- this is done using the `throw` keyword
+- followed by an instance of the exception we wish to throw
+  - technically this can be any variable of any type
+  - in practice, it is best to use the dedicated classes provided for this
+    purpose by the standard, such as `std::runtime_error`
+  - the standard exceptions are declared in the `<stdexcept>` header, which
+    needs to be `#include`d
+  - standard exceptions allow a message to be provided, which will then be
+    accessible to the error handling code
+
+
+To handle the exception:
+- we need to enclose the code that might throw an exception within a `try`
+  block
+
 
 - The Standard Exception Hierarchy:
   - Understanding the base class `std::exception`.
@@ -615,150 +663,164 @@ conditions gracefully.
   - Defining simple custom exception classes that inherit from `std::exception`
     (or a derived class).
 
+
+## Handling exceptions
+
+```cpp
+#include <stdexcept>
+
+try {
+...
+  if (some_error) 
+    throw std::runtime_error ("something horrible happened!");
+...
+}
+catch (std::exception& except) {
+  // handle the error here
+}
+```
+
+To handle the exception:
+- we need to enclose the code that might throw an exception within a `try`
+  block
+- if an exception is thrown, control passes to the matching `catch` block
+- by *matching*, we mean that the *type* of the exception thrown matches the
+  argument type stated in the `catch()` call
+  - note that `std::runtime_error` is *derived* from the more generic `std::exception`
+    class, and is therefore itself a type of `std::exception` (we will learn
+    about this later when we cover *inheritance*)
+
+```cpp
+#include <stdexcept>
+
+try {
+...
+  if (some_error) 
+    throw std::runtime_error ("something horrible happened!");
+...
+}
+catch (std::exception& except) {
+  // handle the error here
+}
+catch (...) {
+ // unexpected exception type! 
+}
+```
+
+We can specify multiple `catch` blocks to handle different types of exceptions
+- the special notation `...` is used to denote the catch-all block:
+  an exception that doesn't match any of the previous blocks will be handled
+  here
+
+
+## Unhandled exceptions
+
 - Stack Unwinding and RAII:
   - Understanding the process of stack unwinding when an exception is thrown.
   - The importance of RAII (Resource Acquisition Is Initialization) and
     destructors for resource cleanup when exceptions occur.
   - The use of smart pointers (brief mention) in an exception-safe context.
 
+
+What happens if we throw an exception in one of our functions *outside* of a
+`try`/`catch` block?
+- or if the exception we threw doesn't match any of our `catch` blocks?
+
+In this case, control returns to the parent function
+- importantly, all the local variables in our current function will be properly
+  *destroyed* (we will cover exactly what this means later on)
+
+If the parent function catches the exception, it will handle it there
+
+If the parent function *doesn't* catch the expection, control returns to *its*
+parent function, and so on
+- this is called [*stack
+  unwinding*](https://www.geeksforgeeks.org/stack-unwinding-in-c/) &ndash; we will see why later in the course
+  when we cover the [*call stack*](https://en.wikipedia.org/wiki/Call_stack)
+
+If the exception reaches our `main()` function and still isn't handled there,
+the *default handler* will be invoked
+- this typically terminates the program and prints out the message contained in
+  the exception 
+  - assuming it was of a standard type
+- For some reason, this isn't the case on our MSYS2 installs...
+
+
+## How to handle exceptions once caught?
+
+
+```cpp
+...
+}
+catch (std::exception& except) {
+  // what to do?!?
+}
+```
+
+What do you put in a `catch` block?
+
+This depends on what the error is, and whether there is anything that *can*
+be done 
+
+If the error is a failure to interpret some user input, it may be appropriate
+to report this to the user and ask them to try again 
+
+Often however, there isn't much that the program can do to recover
+- in this case, the best course of action is to provide the most informative
+  error message possible so the user can understand what the problem is
+- and terminate the program cleanly...
+
+
+## Adding exception handling to our programs
+
+Let's use exceptions in our `load_fragments()` function (in `fragments.cpp`):
+```cpp
+#include <fstream>
+#include <vector>
+#include <string>
+*#include <stdexcept>
+
+...
+  std::cerr << "reading fragments from file \"" << filename << "\"...\n";
+
+  std::ifstream infile (filename);
+  if (!infile)
+    throw std::runtime_error ("failed to open file \"" + filename + "\"");
+
+  ...
+}
+```
+
+We then need to handle these exceptions (in `shotgun.cpp`):
+```cpp
+  ...
+  try {
+    if (args.size() < 3)
+      throw std::runtime_error ("expected 2 arguments: fragments_in sequence_out");
+    ...
+    write_sequence (args[2], sequence);
+  }
+  catch (std::exception& excp) {
+    std::cerr << "ERROR: " << excp.what() << " - aborting\n";
+    return 1;
+  }
+  catch (...) {
+    std::cerr << "ERROR: unknown exception thrown - aborting\n";
+    return 1;
+  }
+  return 0;
+}
+```
+
+All of our code is concentrated together within the `try` block, without any error handling getting in the way &ndash; the logic of the program can be kept clear and easily understood
+
+For any standard exceptions, report the error message, formatted appropriately, and return with a non-zero exit code to indicate failure
+
 - Catch-All Handlers:
   - Using the ellipsis (`catch (...)`) to catch any unhandled exception (with
     warnings about its general use).
 
-
-
-
-## C++ namespaces
-
-[Name collisions](https://en.wikipedia.org/wiki/Name_collision) are a general
-problem in computing. Many projects will rely on functionality provided by
-other projects, and even within a single project, one part of the code will
-rely on functionality provided by some other part of the code. This makes it
-difficult to avoid using the same names across different projects!
-
-We can minimise the problem by avoiding global variables. But this doesn't help
-with *functions*: regular functions are all declared at global scope! How do we
-avoid naming collisions for large projects, especially when they rely on
-functions included from other projects? This is where [C++
-namespaces](https://www.geeksforgeeks.org/cpp/namespace-in-c/) can help. 
-
-A namespace is essentially a named scope for your function and variable
-declarations. We have already been using a namespace from the start: the `std`
-namespace. This namespace is where all the functionality provided by the C++
-standard is declared. For example, these are both declared within the `std` namespace:
-- **`std::vector`:** the `vector` class (a type) declared within the `std` namespace
-- **`std::cout`:** a variable (actually of type `std::ostream`) called `cout` declared within the `std` namespace
-
-Accessing members of a namespace is done with the [*scope resolution
-  operator*](https://www.geeksforgeeks.org/scope-resolution-operator-in-c/)
-(`::`). This operator signifies that the element on the right-hand side is part of
-the element on the left-hand side: `std::vector` can be read as "the `vector`
-type within the `std` namespace.
-
-
-The main purpose of C++ namespace is to avoid name collisions, but more
-importantly to organise your code into logical units. For example, we may very
-well want to declare a variable or function called `count` &ndash; but there is
-already a [C++ STL `count()`
-algorithm](https://www.geeksforgeeks.org/std-count-cpp-stl/)! Thankfully, it is
-declared within the `std` namespace: we can declare our variable or function
-`count` without the risk of name collisions with `std::count()`!
-
-### Declaring namespaces
-
-Declaring variables or functions within a namespace is simply a matter of
-declaring them *within the scope of our namespace*. For example:
-```cpp
-namespace debug {
-
-  bool verbose = false;
-
-}
-```
-
-This declares a variable `verbose` to be within the `debug` namespace. This
-also implicitly declares the `debug` namespace if it hadn't already been
-encountered.
-
-
-### Working with namespaces
-
-Any code also declared within our `debug` namespace can already access our
-`verbose` variable directly. When accessing our variable outside of the
-`debug` namespace, we can refer to it using its *fully qualified name*:
-```cpp
-if (debug::verbose)
-  ...
-```
-Alternatively, we can selectively bring one identifier (variable or function)
-into the current scope with the `using` declaration:
-```cpp
-using debug::verbose;
-
-...
-
-if (verbose)
-  ...
-```
-
-We can also bring *all* identifiers declared in a namespace into the current
-scope with the `using namespace` directive: 
-```cpp
-using namespace debug;
-
-...
-
-if (verbose)
-  ...
-```
-
-> [!WARNING]
-> In practice, the `using namespace` directive is **strongly discouraged**: it
-> bring *everything* from that namespace into the current scope, *including*
-> variables or functions you might not have known about! This negates the name
-> collision benefits that C++ namespaces were meant to address!
->
-> It is particularly bad practice to make use of `using namespace` directives
-> at *global scope* within *header files*. It is acceptable to use `using
-> namespace` within your own `cpp` files, but it would still not be considered
-> good practice! 
-> 
-> However, header files are supposed to be used by other code!  Any such global
-> declaration will *pollute* the namespace of any code that `#include`s your
-> header. This will affect the entire *translation unit* from the point your
-> header is `#include`d, and this can lead to problems due to unexpected naming
-> conflicts.
-
-
-The general recommendation is therefore to avoid the `using namespace`
-directive &ndash; especially at *global scope*.  It is much better to use the
-fully qualified name, or if it really helps code readability, use the selective
-`using` declaration for the specific identifiers you need. However, if you
-really must use it, make sure to only use at *function* or *block* scope, where
-it can't leak into the global scope of your program.
-
-> [!NOTE]
-> In spite of the general recommendation to avoid blanket `using namespace`
-> directives, you will find that many (if not most) C++ tutorials make use of
-> this directive from the very beginning, starting at 'hello world':
-> ```cpp
-> #include <iostream>
->
-> *using namespace std;
->
-> int main() {
->   cout << "Hello World!\n";
->   return 0;
-> }
-> ```
->
-> This brings *everything* declared within the `std` namespace into the
-> *global* scope. This does help to keep the code cleaner by avoiding the need
-> for `std::` as a prefix for `std::cerr`, `std::vector`, `std::string`, etc.
-> This makes it a bit easier when getting started with C++, but given that [its
-> use is considered bad
-> practice](https://www.geeksforgeeks.org/using-namespace-std-considered-bad-practice/),
-> we have decided not to use it on this course to avoid picking up bad habits.
-
-
+For any other exception of unknown type, there is no specific error message to
+report, but we should nonetheless report that something has gone wrong!
+As before, we return with a non-zero exit code to indicate failure
 
