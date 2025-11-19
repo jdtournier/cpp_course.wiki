@@ -184,7 +184,7 @@ things to point out here:
 In the above example, you may also have noticed that rather than printing out
 to terminal using the `std::cout` standard output stream, we have instead used
 the `std::cerr` *standard error* stream. To understand this, we need to
-explain a bit more about [standard
+explain a bit more about the [standard
 streams](https://en.wikipedia.org/wiki/Standard_streams).
 
 On Unix-like systems, all programs start with three standard streams: standard
@@ -205,19 +205,15 @@ read input typed in by the user, as we have seen in earlier examples.
   default) also appear on the terminal. 
 
 There are subtle differences in the way that the standard output and standard
-error streams work¹, but the main difference lies in their *intended purpose*:
-standard output is intended to be used for the 
+error streams work, but the main difference lies in their *intended purpose*:
+standard output is intended to be used for the *expected output* of the program (e.g. the result of some computation), while standard error is intended to be used for error and progress reporting. 
 
-> ¹The main different lies in how the information is *buffered*, which determines
-> *when* the text fed into the stream actually gets sent to the terminal. See
-> e.g. [this
-> page](https://learn.microsoft.com/en-us/cpp/standard-library/effects-of-buffering)
-> for further details.
+It may seem odd to separate these into two distinct streams when both end up being printed on the terminal. The rationale behind that choice is that any of the standard streams can be *redirected* to or from a file, or to or from some other program, etc. (you can read about it online if you're *really* interested, e.g. [on this page](https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-i-o-redirection)). While this is beyond the scope of this course, **it is nonetheless good practice to use `std::cerr` to report errors, and `std::cout` to print out the expected output**.
 
 ## Reading data
 
 Once the file stream is open, we can use it in much the same way we have been
-using `std::cin` so far: using the stream extraction operator (`>>`):
+using `std::cin` so far: with the stream extraction operator (`>>`):
 ```cpp
 int n;
 infile >> n;
@@ -227,13 +223,16 @@ As before, we can use this to read several values one after the other:
 int a, b, c;
 infile >> a >> b >> c;
 ```
+<br>
 
 > ▶️ Modify your C++ program to read the first three values, and print them out
 > to the terminal to verify.
 
+<br>
+
 After every operation, we can check for errors in the same way as before.
 Genuine errors are rare in this context, but one very common reason for the
-stream to report a `false` status is that we have reached the end of the file:
+stream to report a `false` status here is that we have reached the end of the file:
 there is no data left to read from the file. We can use this to keep reading all
 the values one after the other until the end of file. The code snippet below
 reads each value from the file and prints it out on the terminal, one at a
@@ -261,6 +260,70 @@ while (infile >> n)
 > for the next operation. This allows us to test whether the stream is still
 > error-free immediately *after* the attempt to read the next value, which is
 > exactly what we need for this to work!
+
+
+## Closing the stream
+
+Once we are done reading from the file, we can use the stream object's `close()` method to explicitly close the file:
+```cpp
+infile.close();
+```
+It is good practice to close any open files as soon as we are done reading from them, since our program can only hold a limited number of files open at the same time. Holding too many files open means we may encounter an error such as "Too many open files".
+
+However, note that any stream left open will automatically be closed when the stream object is destroyed: this happens when it goes out of scope, and its lifetime is over (this happens in the [class destructor]((4B)-Basics-of-Object-Oriented-Programming:-classes.md), which we'll cover in more detail later in the course). This is an example of the [Resource Acquisition Is Initialization (RAII)](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization) programming idiom to ensure resources are freed when no longer required (again, we will cover this in more detail later in the course).
+
+For our program, this happens at the end of the enclosing function or code block. It is therefore rarely necessary for us to explicitly close the file, as long as the stream object we used to read from the file is about to be destroyed anyway. To illustrate using our code so far:
+```cpp
+#include <iostream>
+#include <fstream>
+#include <string>
+
+int main()
+{
+  std::string filename = "data.txt";
+
+  std::ifstream infile (filename);
+  if (!infile) {
+    std::cerr << "ERROR: failed to open file \"" << filename << "\" for reading - aborting\n";
+    return 1;    // <- we return from main() with a non-zero exit code
+  }
+
+  std::cout << "File \"" << filename << "\" opened successfully\n";
+
+  int n;
+  while (infile >> n)
+    std::cout << n << "\n";
+
+  infile.close(); // <- unnecessary: infile is about to be destroyed when main returns
+
+  return 0;
+}
+```
+In the code above, we invoked the `close()` method explicitly, but there is no need to do this since we are about to return, implying that the `infile` variable is about to be destroyed anyway, which we know will close the file (if it was left open). There are cases where you may wish to explicitly close and re-open the file (or some other file) at a later point, but in most cases, it is sufficient to rely on this behaviour.
+
+<br>
+
+> ▶️ Modify the code above to compute and display the mean value of the data in the file.
+> 
+> *[🔍 check your answer](_Solutions-3A#compute-mean-of-data-in-file)*
+
+<br>
+
+
+## Loading data into a vector
+
+So far, we have seen how to read the data one (or a few) variable(s) at a time, and in some cases this may be sufficient (as shown in the previous example). However, typically we will want to load the data into a suitable data structure for further processing. The data file we have been looking at is very simple, and in this case we can load all the values into a `std::vector`. 
+
+<br>
+
+> ▶️ Modify the code above to load the data into a vector, and report the size of the vector on the terminal.
+> 
+> *[🔍 check your answer](_Solutions-3A#load-data-from-file)*
+
+<br>
+
+> ▶️ Modify the code above to load the data into a vector, and report the size of the vector on the terminal.
+
 
 
 ---
