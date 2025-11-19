@@ -1,6 +1,3 @@
-***Week 2, session 2***
-
-
 # C-style arrays
 
 - What is an Array? Explain that arrays are contiguous blocks of memory used to

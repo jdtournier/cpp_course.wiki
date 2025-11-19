@@ -1,6 +1,3 @@
-***Week 2, session 1***
-
-
 # Introduction
 
 A function (sometimes also referred to as a *routine* or *procedure*) is a
@@ -24,8 +21,8 @@ Functions provide many advantages, including:
   function.
 - **making the code more readable** by using descriptive names for our functions.
 
-For example, we could write a small function to compute the BMI (as we did [in a
-previous example](1B-Variables,-data-types,-and-control-flow#compound-statements)),
+For example, we could write a small function to compute the BMI (see [our previous
+example]((1B)-Variables,-data-types,-and-control-flow#bmi-example)),
 defined as follows:
 
 ```cpp
@@ -1468,7 +1465,7 @@ int sum_up_to (int n)
 
 > [!TIP]
 > This is in fact a good candidate for the [ternary
-> operator](1B-Variables,-data-types,-and-control-flow#the-ternary-operator):
+> operator]((1B)-Variables,-data-types,-and-control-flow#the-ternary-operator):
 > ```cpp
 > int sum_up_to (int n) { return n > 1 : n+sum_up_to (n-1) : n; }
 > ```

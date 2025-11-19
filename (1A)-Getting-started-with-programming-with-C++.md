@@ -1,5 +1,3 @@
-***Week 1, session 1***
-
 # What is C++?
 
 C++ is a widely-used general-purpose programming language, ranked second on the

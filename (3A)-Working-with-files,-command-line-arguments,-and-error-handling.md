@@ -1,6 +1,3 @@
-# Working with files, command-line arguments, and error handling
-### Week 3, session 1
-
 # File Input/Output (I/O)
 
 An essential aspect of any program is the ability to handle *data*, and data
@@ -54,7 +51,7 @@ infile.open ("data.txt");
 In the above, the first line creates an *instance* of an input file stream.
 The second line asks the stream to open the file "data.txt". 
 
-> [!NOTE]
+> [!TIP]
 > This can be done in a single statement, using the [`std::ifstream` class
 > constructor]() (we will see more about class constructors in later sessions):
 > ```cpp
@@ -84,7 +81,7 @@ if (infile) {
 }
 ```
 
-> [!NOTE]
+> [!TIP]
 > For the *very* motivated reader: this is achieved through overloading the
 > [NOT `!` logical
 > operator](https://www.geeksforgeeks.org/cpp/cpp-logical-operator-overloading/)
@@ -92,12 +89,12 @@ if (infile) {
 > operator](https://www.learncpp.com/cpp-tutorial/overloading-typecasts/)
 > &ndash; both of which are beyond the scope of this course!
 
-It an error did occur, there is no point in proceeding with the subsequent
+If an error did occur, there is no point in proceeding with the subsequent
 steps! The error needs to be handled gracefully. At the very least, the program
 needs to report the failure to the user, providing as much information as is
-reasonable to allow the user to find the mistake and rectify it. After that, in
-most cases, the only sensible course of action is to abort the program, and let
-the user try again with (for example) a different filename.
+reasonable to allow the user to understand the mistake and rectify it. After
+that, in most cases, the only sensible course of action is to abort the
+program, and let the user try again with (for example) a different filename.
 
 > ▶️ Create a C++ program with the following content:
 > ```cpp
@@ -112,7 +109,7 @@ the user try again with (for example) a different filename.
 >   std::ifstream infile (filename);
 >   if (!infile) {
 >     std::cerr << "ERROR: failed to open file \"" << filename << "\" for reading - aborting\n";
->     return 1;
+>     return 1;    // <- we return from main() with a non-zero exit code
 >   }
 >
 >   std::cout << "File \"" << filename << "\" opened successfully\n";
@@ -128,7 +125,99 @@ the user try again with (for example) a different filename.
 > your program correctly identify the error? What if you move the file to a
 > different folder?
 
+### A note about the exit code
 
+In the above example, you will have noticed that when an error occurred, we
+halt the execution of the program by returning a non-zero value. There are two
+things to point out here:
+- Returning from the `main()` function is how our program finishes its
+  execution normally (i.e. without crashing or some other uncontrolled exit).
+  This only applies to `main()`: returning from any other function will
+  obviously not have the same effect (it simply returns control to the caller of
+  our function).
+- The value that we return (an `int`) is used to signal success or failure to
+  the operating system. By convention, a status of zero indicates successful
+  completion. Any other value indicates failure of some nature. There are no
+  fixed conventions regarding the *meaning* of non-zero exit codes, though some
+  programs do use different exit codes to signal different types of failures.
+  In general, it is sufficient to return with an exit code of one to indicate
+  failure (you are welcome to use other exit codes if you find you have a need
+  for them!). 
+
+> [!TIP]
+> We can [query the exit code of the last
+> command](https://www.geeksforgeeks.org/linux-unix/how-to-use-exit-code-to-read-from-terminal-from-script-and-with-logical-operators/)
+> that we ran on the terminal by requesting the value of the special shell
+> variable `$?` using the [echo
+> command](https://www.geeksforgeeks.org/linux-unix/bash-scripting-bash-echo-command/).
+> For example:
+> ```sh
+> @user ➜ /workspaces/oop_codespace (codespace) $ ./main
+> ERROR: failed to open file "wrong_file.txt" for reading - aborting
+> @user ➜ /workspaces/oop_codespace (codespace) $ echo $?
+> 1
+> ```
+
+> [!TIP]
+> For readers interested in becoming command-line power users: the shell
+> provides constructs that allow us to execute one command based on whether
+> the previous command completed successfully. This can be used to compile and
+> run our code *if it compiled successfully* all on a single line, for example:
+> ```sh
+> @user ➜ /workspaces/oop_codespace (codespace) $ g++ main.cpp -o main && ./main
+> ```
+> You are encouraged to get familiar with and make use of this construct in
+> this course, as it mean you can recompile and run your code after making some
+> modifications to it simply by pressing the up ⬆ arrow in the terminal (to
+> recall the previous command) and pressing return ↵. 
+>
+> The use of the `&&` [chaining
+> operator](https://www.geeksforgeeks.org/linux-unix/chaining-commands-in-linux/)
+> means that the first command (before the `&&` operator) is run, and *if its
+> exit code is zero*, the second command (after the `&&` operator) is invoked.
+> There are other operators available, which you can look up online if
+> interested.
+
+
+### A note about standard output and standard error
+
+In the above example, you may also have noticed that rather than printing out
+to terminal using the `std::cout` standard output stream, we have instead used
+the `std::cerr` *standard error* stream. To understand this, we need to
+explain a bit more about [standard
+streams](https://en.wikipedia.org/wiki/Standard_streams).
+
+On Unix-like systems, all programs will be default start with three standard
+streams: standard input, standard output and standard error. In C++, these are
+made available for use within our program via the `std::cin`, `std::cout` and
+`std::cerr` C++ stream objects. Note however that any program will have these
+standard streams, regardless of which programming language is used: this
+applies equally to programs written in C, Java, Fortran, Python, or BASH
+scripts!
+
+By default:
+- Standard input is connected to the terminal, and allows programs to
+read input typed in by the user, as we have seen in earlier examples. 
+- Standard output is also connected to the terminal, but in the other
+  direction, and allows programs to display their output in text form. Again,
+  we have seen plenty of examples of this already.
+- Standard error is *also* connected to the terminal, similarly to standard
+  output. Consequently, anything we print on the standard error stream will (be
+  default) also appear on the terminal. 
+
+There are subtle differences in the way that the standard output and standard
+error streams work (in terms of how the information is *buffered*, which
+affects when the text actually gets sent to the terminal), but the main
+difference lies in their *intended purpose*
+
+
+¹The main different lies in how the information is *buffered*, which determines
+*when* the text fed into the stream actually gets sent to the terminal. See
+e.g. [this
+page](https://learn.microsoft.com/en-us/cpp/standard-library/effects-of-buffering)
+for further details.
+
+  the 
 ## Reading data
 
 Once the file stream is open, we can use it in much the same way we have been

@@ -1,6 +1,3 @@
-***Week 1, session 2***
-
-
 # Variables and data types
 
 In all programming languages, information is stored in *variables*, which are
@@ -652,13 +649,13 @@ cond1 || cond2        // true if either cond1 or cond2 are true
 
 <br>
 
-> ▶️ Modify your code to prompt the user to enter two floating-point values,
-> corresponding to weight (in kg) and height (in m). Read these values from
-> `std::cin`. Check that they fall within a reasonable range (20 → 300 for
-> weight, 0.50 → 2.5 for height), and produce a warning if the values fall
-> outside that range. Compute the BMI as weight divided by height squared, and
-> report that value to the user.  Then report to the user which category the
-> computed BMI falls into:
+> ▶️ <a name=bmi-example>BMI calculator:</a> modify your code to prompt the user to enter two
+> floating-point values, corresponding to weight (in kg) and height (in m).
+> Read these values from `std::cin`. Check that they fall within a reasonable
+> range (20 → 300 for weight, 0.50 → 2.5 for height), and produce a warning if
+> the values fall outside that range. Compute the BMI as weight divided by
+> height squared, and report that value to the user.  Then report to the user
+> which category the computed BMI falls into:
 > - BMI < 18.5: *underweight*
 > - 18.5 ≤ BMI < 25: *healthy*
 > - 25 ≤ BMI < 30: *overweight*

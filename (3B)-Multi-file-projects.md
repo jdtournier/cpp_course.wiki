@@ -1,6 +1,3 @@
-# Multi-file projects
-### Week 3, session 2
-
 This section teaches the principles of separating code into different files for
 organization, reusability, and efficient compilation.
 

@@ -1,6 +1,3 @@
-# Operator overloading
-### Week 7, session 1
-
 Operator Overloading is a powerful feature of classes and a key part of making user-defined types behave like built-in types.
 This section focuses on enabling user-defined classes to use standard C++ operators (like +, -, <<, >>) in an intuitive and familiar way.
 

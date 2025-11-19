@@ -1,6 +1,3 @@
-# Basics of Object-Oriented Programming: classes
-### Week 4, session 2
-
 This section introduces the foundational principles of Object-Oriented
 Programming and how to implement them using C++ class types.
 

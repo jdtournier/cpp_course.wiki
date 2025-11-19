@@ -1,6 +1,3 @@
-# User-defined data types: struct, enum, type aliases
-### Week 4, session 1
-
 This section introduces fundamental C++ tools for creating custom, meaningful
 data structures beyond basic built-in types.
 

@@ -1,6 +1,3 @@
-# Template programming: function templates
-### Week 7, session 1
-
 This section teaches the concept of generic programming, enabling the creation of functions and classes that operate on data of any type.
 
 # Function Templates
