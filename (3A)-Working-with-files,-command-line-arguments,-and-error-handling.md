@@ -340,7 +340,7 @@ When doing the previous exercise, you may have wondered how to handle any errors
 
 ## Writing data to file
 
-The steps involved in writing data to file follow a similar pattern to that used for reading from file. The main difference is that we use a `std::ofstream` object to hold the output file stream, and use the stream insertion operator (`<<`) to push the data into the stream. 
+The steps involved in writing data to file follow a similar pattern to that used for reading from file. The main difference is that we use a `std::ofstream` object to represent the output file stream, and use the stream insertion operator (`<<`) to push the data into the stream, just like we did with `std::cout`. 
 
 Let's illustrate this with a simple example:
 ```cpp
@@ -355,6 +355,9 @@ int main()
   // Note we are using a std::ofstream here:
   std::ofstream outfile (filename);
   if (!outfile) {	
+    std::cerr << "ERROR: failed to open file \"" << filename << "\" for writing - aborting\n";
+    return 1;
+  }
 
   // Now the file has successfully been opened for writing, 
   // we can use it with the stream insertion operator,
@@ -381,7 +384,7 @@ In practice, we will want to write more complex data than just a line of text: w
  
 <br>
 
-As before, this kind of operation is likely one that we will perform many times: it makes sense to write a function for it, for the same reason as for loading the data. 
+As before, this kind of operation is likely one that we will perform many times: it makes sense to write a function for it, for the same reasons. 
 
 <br>
 
@@ -393,6 +396,43 @@ As before, this kind of operation is likely one that we will perform many times:
 
 <br>
 
+
+## Reading data line by line
+
+Sometimes we need to read data one line at a time. For example, we may be loading a table of data, where each row represents the data for a different patient. Here is an example data file of this type:
+```
+PAT1    88.463    92.266    92.755    92.256    90.148    88.972    95.185    89.761    89.280    91.188
+PAT2   117.401   115.977   118.270   119.454   118.628   116.652   116.568   117.018   114.156   118.012
+PAT3   127.005   123.632   126.519   123.053   122.599   126.559   126.635   126.526   126.515   121.434
+PAT4   107.296   106.539   108.591   105.687   105.466   105.288   107.952   104.837   107.051   108.256
+PAT5    97.993   100.600    99.548    98.776    99.823   103.925   100.073   102.335   100.686   100.190
+```
+
+<br>
+
+> ▶️ Create a data file called `patient_data.txt`, and copy the contents above into it.
+>
+> Now write a C++ program to load this data file using your data loading function. Compile it and run it. Does it work as expected?
+
+<br>
+
+There are two issues with the data shown above:
+- There are text identifiers for each patient, which can't be interpreted as numbers. Yet our code expects integers for all values.
+- Our code keeps reading values until the end of the file, loosing any sense of the original *tabular* nature of the data. 
+
+To be able to load this kind of data, we need to be able to read the data *one line at a time*: this is where the `std::getline()` function comes in handy. This is what the function looks like, at its most basic (have a look at [the online documentation](https://en.cppreference.com/w/cpp/string/basic_string/getline.html) for further details):
+```cpp
+std::stream& std::getline (std::stream& input, std::string& line);
+```
+
+We can use it in a similar as before, within a while loop. For example, assuming we have opened the file using the `infile` stream:
+```cpp
+int n = 0;
+std::string line;
+while (std::getline (infile, line)) {
+  std::cout << "line " << n++ << ": \"" << line << "\"\n";
+}
+```
 
 
 ---
