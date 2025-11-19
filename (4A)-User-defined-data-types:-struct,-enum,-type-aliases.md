@@ -27,6 +27,8 @@ data structures beyond basic built-in types.
   C++, the only difference is the default access specifier (public for struct,
   private for class).
 
+Make use of the patient data loading problem from session 3A
+(Using a string as a stream).
 
 # Enumerations (`enum` and `enum class`)
 

@@ -434,35 +434,137 @@ while (std::getline (infile, line)) {
 }
 ```
 
+<br>
+
+> ▶️ Modify your code to use the code snippet above, then compile it and run it. Verify that it works as expected.
+
+<br>
+
+This works better, but how do we extract the data from each line, now that we have each line as a `std::string`? For this, we can use another type of C++ stream: the *string* stream.
+
+## Using a string as a stream
+
+C++ provides a set of objects that we can use to treat a *string* as if it were a *stream*. This may seem odd, but if you think about it, a file really is just a sequence of bytes, and a string is just a sequence of characters &ndash; and characters are also bytes! 
+
+Just as for the file streams, [C++ provides three string streams](https://www.geeksforgeeks.org/cpp/stringstream-c-applications/):
+- `std::istringstream`: to treat a string as an *input* stream
+- `std::ostringstream`: to treat a string an an *output* stream
+- `std::stringstream`: for the rare cases where we might want to both read from and write to the string as a stream
+
+These are all declared in the `<sstream>` header file.
+
+Let's use this to handle our data file:
+```cpp
+int n = 0;
+std::string line;
+while (std::getline (infile, line)) {
+  std::istringstream linestream (line);
+  std::string patient_ID;
+  linestream >> patient_ID;
+  std::cout << "line " << n++ << ": patient ID \"" << patient_ID << "\"\n";
+}
+```
+
+<br>
+
+> ▶️ Modify your code using the code snippet above, and extent it to count the number of measurements for each patient (the number of integers on the same line *after* the patient ID). Compile it and verify that it works as expected.
+>
+> *[🔍 check your answer](_Solutions-3A#read-data-line-by-line)*
+
+<br>
+
+> ▶️ Modify your code by moving all the code to read from the file into a dedicated function, which takes the name of the file to load as an argument, and returns the data in a suitable data structure. Your code can discard the patient IDs (we will see how to handle them in later sessions).
+> 
+> Now modify your `main()` function to make use of this function to compute and display the mean value of the measurements for each patient.
+>
+> *[🔍 check your answer](_Solutions-3A#read-data-line-by-line-using-a-function)*
+
+<br>
+
+Hopefully, by now you can see how we can use the combination of `std::getline()` and C++ string streams to handle data stored in different ways. 
+
+
+# Command-Line Arguments
+
+So far, our programs have assumed that the name of the file to be processed is known: we have *hard-coded* the filename into our program. This is obviously not realistic: our program will hopefully be used to process lots of files provided in this format! We cannot ask the users of our program to change the name of the file to be processed within the program's source code and recompile it every time they process a file with a different name. We need to allow the user to provide the filename to our program *at runtime*. 
+
+There are several ways to do this: we could for example *prompt* the user to enter the filename and read it from `std::cin`. However, there is a better way: via *command-line arguments*.
+
+You should already know about [command-line arguments from the first session]((1A)-Getting-started-with-programming-with-C++#more-about-commands): you have already been using them routinely to [compile your code]((1A)-Getting-started-with-programming-with-C++#compiling-the-code)! This time, we are going to learn how to pass command-line arguments to your program. 
+
+## The `main()` declaration
+
+To have access to the command-line arguments, we need to modify the arguments of our `main()` function as follows:
+```cpp
+int main (int argv, char* argv[])
+```
+We have two new arguments:
+- `argc` is an integer that will be set to the number of arguments passed to your program.
+- `argv` is a C-style array of C-style strings ([see previous session]((2B)-Arrays-and-Standard-Library-containers.md)).
+
+The `argv` is referred to as the *argument vector*, and is provided to our `main()` using a syntax and format inherited from C, which can be difficult to get to grips with. Thankfully, it is relatively easy to use: it is just an array of strings, which we can index using the subscript operator (`[]`). It is however important to ensure we only ever try to access arguments within valid bounds: from zero up to (but not including) `argc`. 
+
+For example:
+```cpp
+#include <iostream>
+
+int main (int argc, char* argv[])
+{
+  std::cout << "Number of arguments: " << argc << "\n";
+  for (int n = 0; n < argc; n++)
+    std::cout << "  argument " << n << ": \"" << argv[n] << "\"\n";
+  return 0;
+}
+```
+
+<br>
+
+> ▶️ Create a C++ program with the code shown above. Compile it and run it. Try providing different numbers of arguments to it. 
+
+<br>
+
+> [!NOTE]
+> The first argument is always the *name of the command*, as invoked on the command-line. The arguments you will typically want to use start from index 1.
+
+
+## Accessing the command-line arguments
+
+As you can see, this allows us to provide information such as the filename of the input file, the filename of the output file, and/or any other parameter that the program needs via the command-line, without needing to recompile. 
+
+<br>
+
+> ▶️ Modify your earlier program to read the patient data file, so that you can provide the filename via the commmand-line. Compile it and test it by providing it with the name of the patient data file as a command-line argument.
+>
+> What happens if you run your program *without* an argument? For your program to be *robust*, it should be able to gracefully handle this case, which means it needs to check that it has at least the number of arguments required (you may also wish to ensure it has *exactly* the number of arguments expected, this depends on exactly what the program is intended to do). Modify your code to check this before trying to open the file. 
+> 
+> *[🔍 check your answer](_Solutions-3A#using-command-line-arguments-to-read-file)*
+ 
+<br>
+
+
+> [!TIP]
+> When the wrong number of arguments are provided to the command, it's always helpful to also display not just an error message, but also a brief summary of how your command expects to be invoked: this message is often referred to as the [command usage](https://en.wikipedia.org/wiki/Usage_message). This might look like this:
+> ```
+> ERROR: expected name of data file to be provided as first argument
+>
+> Command usage:
+>   mycommand input threshold output
+>
+>   - input:      name of input file to be processed
+>   - threshold:  cutoff value used in processing
+>   - output:     name of output file where results will be stored
+> ```
+> This can be as informative as you wish, and will be appreciated by anyone using your program (including your future self!) &ndash; but it's best to keep it short and to the point.
+
+
+---
+
+# TO BE REPLACED:
 
 ---
 
 
-This section focuses on reading from and writing to files using the standard C++ libraries.
 
-- Streams Overview:
-  - Introduction to C++ streams (iostream) and the concept of input and output.
-  - The `fstream` library: `std::ifstream` (input file stream), `std::ofstream`
-    (output file stream), and `std::fstream` (input/output file stream).
-
-- Opening and Closing Files:
-  - Different ways to open files (constructor, `open()` method).
-  - Understanding file modes (e.g., `std::ios::in`, `std::ios::out`,
-    `std::ios::app`, `std::ios::binary`).
-  - Checking if a file was opened successfully (is_open()).
-  - Closing files (`close()`) and RAII (Resource Acquisition Is Initialization)
-    with stream destructors.
-
-- Sequential I/O:
-  - Reading and writing data using the extraction operator (`>>`) and insertion
-    operator (`<<`).
-  - Reading text line by line using `std::getline()`.
-  - ~~Reading and writing raw blocks of binary data (`read()` and `write()`).~~
-
-- Error Handling in I/O:
-  - using `operator!` or `operator bool` methods
-  - **extra info:** Checking stream state flags: `fail()`, `bad()`, `eof()`, and `good()`.
-  - **extra info:** Clearing stream errors (`clear()`).
 
 # Command-Line Arguments
 
