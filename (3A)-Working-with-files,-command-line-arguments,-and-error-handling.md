@@ -35,7 +35,9 @@ file:
 #include <fstream>
 ```
 
-## Opening a file for reading
+## Loading data from file
+
+### Opening a file for reading
 
 The first step when interacting with files is *open* the file. This
 essentially asks the operating system to locate the file based on the filename
@@ -66,7 +68,7 @@ permissions to open it. Or maybe it's in a different folder from our current
 working directory. However we look at it, it's always a good idea to check
 whether the file was successfully opened before trying to do anything further!
 
-### Checking for errors
+#### Checking for errors
 
 C++ streams provide a lot of functionality to check for errors. However, in
 practice it is generally sufficient to use the stream as a *condition* in an
@@ -125,7 +127,7 @@ program, and let the user try again with (for example) a different filename.
 > your program correctly identify the error? What if you move the file to a
 > different folder?
 
-### A note about the exit code
+#### A note about the exit code
 
 In the above example, you will have noticed that when an error occurred, we
 halt the execution of the program by returning a non-zero value. There are two
@@ -179,7 +181,7 @@ things to point out here:
 > interested.
 
 
-### A note about standard output and standard error
+#### A note about standard output and standard error
 
 In the above example, you may also have noticed that rather than printing out
 to terminal using the `std::cout` standard output stream, we have instead used
@@ -210,7 +212,7 @@ standard output is intended to be used for the *expected output* of the program 
 
 It may seem odd to separate these into two distinct streams when both end up being printed on the terminal. The rationale behind that choice is that any of the standard streams can be *redirected* to or from a file, or to or from some other program, etc. (you can read about it online if you're *really* interested, e.g. [on this page](https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-i-o-redirection)). While this is beyond the scope of this course, **it is nonetheless good practice to use `std::cerr` to report errors, and `std::cout` to print out the expected output**.
 
-## Reading data
+### Reading the data
 
 Once the file stream is open, we can use it in much the same way we have been
 using `std::cin` so far: with the stream extraction operator (`>>`):
@@ -262,7 +264,7 @@ while (infile >> n)
 > exactly what we need for this to work!
 
 
-## Closing the stream
+### Closing the stream
 
 Once we are done reading from the file, we can use the stream object's `close()` method to explicitly close the file:
 ```cpp
@@ -310,7 +312,7 @@ In the code above, we invoked the `close()` method explicitly, but there is no n
 <br>
 
 
-## Loading data into a vector
+### Loading data into a vector
 
 So far, we have seen how to read the data one (or a few) variable(s) at a time, and in some cases this may be sufficient (as shown in the previous example). However, typically we will want to load the data into a suitable data structure for further processing. The data file we have been looking at is very simple, and in this case we can load all the values into a `std::vector`. 
 
@@ -322,7 +324,74 @@ So far, we have seen how to read the data one (or a few) variable(s) at a time, 
 
 <br>
 
-> ▶️ Modify the code above to load the data into a vector, and report the size of the vector on the terminal.
+Since loading data of this nature is something we are likely to use repeatedly, it's a good idea to write a function for it. This allows us to use that function at other points in the code (maximising code re-use) and ensure that if there is a bug in our code, we only need to fix it in one place (maximising code maintainability). It also allows the code calling our function to state its intent more clearly (maximising code readability).
+
+<br>
+
+> ▶️ Write a C++ function to load the data from the file, whose filename will be provided as an argument, and return the loaded data as a suitable data structure.
+>
+> Modify your `main()` to make use of this function, and test it by loading a data file and reporting the size of the data on the terminal.
+> 
+> *[🔍 check your answer](_Solutions-3A#load-data-from-file-using-a-function)*
+
+<br>
+
+When doing the previous exercise, you may have wondered how to handle any errors that may occur when opening the file. Now that the file handling code is no longer in `main()`, we cannot simply return from our data loading function and expect the program to stop. There are a number of ways of dealing with this, which we'll cover later on in this session.
+
+## Writing data to file
+
+The steps involved in writing data to file follow a similar pattern to that used for reading from file. The main difference is that we use a `std::ofstream` object to hold the output file stream, and use the stream insertion operator (`<<`) to push the data into the stream. 
+
+Let's illustrate this with a simple example:
+```cpp
+#include <iostream>
+#include <fstream>
+#include <string>
+
+int main()
+{
+  std::string filename = "data_out.txt";
+
+  // Note we are using a std::ofstream here:
+  std::ofstream outfile (filename);
+  if (!outfile) {	
+
+  // Now the file has successfully been opened for writing, 
+  // we can use it with the stream insertion operator,
+  // in exactly the same way as with std::cout: 
+  outfile << "The demonstration code successfully wrote this line to the file \"" << filename << "\"\n";
+
+  return 0;
+}
+```
+
+<br>
+
+> ▶️ Create a C++ project with the code above, compile it and run it. Check that the output file has indeed been produced (using `ls` or the file explorer sidebar). Inspect the contents of the file produced (using `cat` or `less` on the command-line, or by opening it in the editor). Do the contents match what you were expecting?
+
+<br>
+
+In practice, we will want to write more complex data than just a line of text: we will also typically be processing data, and writing the processed data back to file.
+
+<br>
+
+> ▶️ Modify your code by adding in the data loading function you wrote in the exercise before the last one. Use it to load the data from the `data.txt` file, and then write back to the output file the pair-wise difference between the values in the input file.
+>
+> *[🔍 check your answer](_Solutions-3A#write-modified-data-to-file)*
+ 
+<br>
+
+As before, this kind of operation is likely one that we will perform many times: it makes sense to write a function for it, for the same reason as for loading the data. 
+
+<br>
+
+> ▶️ Write a C++ function to write a vector of data to file, whose filename will be provided as an argument.
+>
+> Modify your `main()` to make use of this function, and test it by loading a data file (using your data loading function), computing the pairwise difference between the input values, then writing these values to file using your data writing function. 
+> 
+> *[🔍 check your answer](_Solutions-3A#write-data-to-file-using-a-function)*
+
+<br>
 
 
 
