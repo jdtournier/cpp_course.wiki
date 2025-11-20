@@ -1,24 +1,156 @@
 # C-style arrays
 
-- What is an Array? Explain that arrays are contiguous blocks of memory used to
-  store a fixed-size sequence of elements of the same data type.
-- Declaration Syntax: Introduce the basic syntax: `dataType arrayName[arraySize];`
-- Array Size (Bounds): Emphasize that the size must be a constant value known
-  at compile time (a fundamental limitation of C-style arrays).
-- Zero-Based Indexing: Stress that arrays in C++ use zero-based indexing,
-  meaning the first element is at index 0 and the last element is at index size
+## What is an array? 
+An array is a data structure used to store a sequence of values of the same type inside a contiguous block of memory. The values are commonly
+referred to as elements. 
+In general, the basic syntax to declar an array is `dataType arrayName[arraySize];` 
 
-## Initialization and Access
+For example we could define an array of 10 integers as follows: 
 
-- Accessing Elements: Demonstrate using the subscript operator `[]` to read
-  from and write to specific elements (e.g., `myArray[0] = 10;`).
-- Initialization Methods:
-  - Initialization at declaration: `int primes[5] = {2, 3, 5, 7, 11};`
-  - Partial initialization (remaining elements default to zero/null): `int data[5] = {1, 2};`
-  - Omitting size during initialization: `int primes[] = {3, 3, 5, 7, 11};`
-- Iterating Over Arrays: Use loops (specifically the for loop) to access all
-  elements. Introduce the modern range-based for loop as the preferred, safer
-  C++ style.
+```cpp
+int myIntArray[10];
+```
+
+or an array of 4 floats as
+
+```cpp
+float myFloatArray[4];
+```
+
+These two instructions create two arrays called _myIntArray_ and _myFloatArray_ capable of storing, resepctively, 10 integers and 4 floats in consecutive memory locations.
+
+Defining an array in C++ does not mean that its elements are initialised their values will be undefined until we initialise them
+
+## Array Size 
+In C++, the array size is specified in square brackets after the variable name.
+
+A key limitation of C-style arrays is that their size must be known at compile time. In other words, **the compiler must know the number of elements in advance.**
+
+
+✅ Valid:
+```cpp
+const int N = 10;
+float samples[N];
+```
+ ❌ Invalid:
+```cpp
+int n;
+std::cin >> n;
+float samples[n];   // ❌ not allowed in standard C++
+```
+
+**C++ does not perform automatic bounds checking.**
+Accessing outside the valid index range leads to undefined behaviour and often causes a runtime error.
+
+## Initialization Methods
+
+Arrays can be initialized in several ways:
+
+1. **Initialization at declaration**
+
+    The iniatial values can be listed inside braces {} when the array is declared:
+
+    ```cpp
+    int primes[5] = {2, 3, 5, 7, 11};
+    ```
+
+    The array has 5 elements, all provided by the initializer list.
+
+2. **Partial initialization**
+    ```cpp
+    int primes[5] = {2, 3, 5};  // size is 5
+    ```
+    The values will be assigned sequentially. The first element (index 0) will be 2, second will be 3, and so on. The remaining elements are automatically initialised to zero: This is called .
+3.  **Omitting the size during initialization**
+
+    The compiler can infer the size of the array from the initializer list:
+    ```cpp
+    int primes[] = {2, 3, 5, 7, 11};  // size is 5
+    ```
+  
+## Accessing elements
+
+Once an array has been declared, we can only access and assign to individual elements, not the array as a whole. We can read or modify its elements using the subscript operator **[]**, which takes an integer index.
+
+For example:
+```cpp
+int myIntArray[10];
+
+myIntArray[0] = 7;  // assign 7 to the first element 
+myIntArray[1] = 5;  // assign 5 to the second element
+```
+
+```cpp
+int number = myIntArray[1];   // assign myIntArray[1] to number
+                              // (number becomes 5)
+```
+
+## Zero-Based Indexing
+C++ arrays use **zero-based indexing**.
+This means:
+
+- the first element is at index 0
+- the last element is at index arraySize - 1
+
+For example, if I have an array of 5 integers: 
+```cpp
+int myArray[5]
+```
+Valid indeces are: 0, 1, 2, 3, 4
+
+Trying to access 
+```cpp
+myArray[5] //out of bounds
+myArray[-1] //invalid value 
+```
+will generate undefined behaviour
+
+
+> [!NOTE]
+> - Array indices start at 0 (zero-based indexing). 
+> - Valid indices for an array of size N go from 0 to N-1. 
+> - Accessing an invalid index results in undefined behaviour, which typically causes a runtime error or memory corruption.
+> 
+
+To process every element in an array, we typically use a loop. Among all loop types, the for loop is the most common and convenient when working with arrays.
+
+**Classic for loop:** gives explicit control over the index and is necessary when you need to know the position of each element.
+
+```cpp
+int scores[5] = {10, 20, 30, 40, 50};
+
+for (int i = 0; i < 5; i++) {
+    std::cout << "Element " << i << ": " << scores[i] << std::endl;
+}
+```
+**Range-based for loop (C++11 and later):**  modern C++ encourages using the range-based for loop for readability and safety. This is the preferred style whenever the index is not required.
+
+```cpp
+for (int value : scores) {
+    std::cout << value << std::endl;
+}
+```
+
+Advantages:
+- No manual index handling.
+- No risk of going out of bounds.
+- Cleaner and more expressive.
+
+<BR>
+
+> ▶️ Exercise
+>Write a C++ program that:
+>Declares an array of 9 integers.
+>Initialises it using a braced initializer list with numbers {1..9}.
+>Uses a for loop to print each element and its index.
+>Uses a range-based for loop to compute and print the sum of all elements.
+>
+*[🔍 check your answer](_Solutions-2B#1DArray_declaration)*
+>
+<BR>
+
+## Multi-dimensional arrays
+
 
 ## Arrays and Pointers (The Crucial Link)
 
