@@ -586,6 +586,12 @@ int main (int argc, char* argv[])
 }
 ```
 
+> [!NOTE]
+> You may have noticed in the code above that we are passing `argv[1]` as an argument to `std::stod()`, but `argv[1]` is of type `char*`, while `std::stod()` expects an argument of type `std::string`. How does this work? 
+>
+> The answer is that in such cases, when a variable of some type is used in a context that expects a variable of a different type, the compiler is allowed to perform one [implicit type conversion](https://en.cppreference.com/w/cpp/language/implicit_cast.html) if one is available. Since we can create an instance of a `std::string` from a `char*`, the compiler can perform the conversion for us (this conversion relies on the existence of a suitable `std::string` constructor, which we'll discuss later in the course).
+
+
 <br>
 
 > ▶️ Create a C++ program and copy the code above into it. Compile it and try it with different arguments. What happens if the argument you provide can't be converted to a floating-point value? 
@@ -599,228 +605,226 @@ int main (int argc, char* argv[])
 
 # Dealing with error: exception handling
 
+We have already mentioned the need for programs to gracefully handle errors: it is important to provide detailed feedback to the user regarding the nature of the error, and to deal with the problem if possible (often simply by stop the program at this point). 
 
-- Motivation and Alternatives:
-  - The problem with traditional error handling (e.g., returning magic numbers,
-    setting global error codes).
-  - Introduction to exceptions as a mechanism for separating error detection
-    from error handling.
+When an error occurs within `main()`, we saw that it is possible simply to `return` with a non-zero exit code, and that provide a clean way to exit the program. However, this is not possible when the error occurs within a different function (which may be much higher up the call stack!). 
 
-# Error handling in C++: exceptions
+The traditional C approach to this is to have all functions return an `int`. A return value of zero indicates success, and any non-zero exit code indicate a failure of some kind, with different values potentially indicating different types of failure. This leads to code that looks like this:
+```cpp
+int load_data (const std::string& filename, std::vector<int>& data)
+{
+  std::ifstream infile (filename);
+  if (!infile)
+    return 1;
+  ...
+}
 
-We have already seen some simple error handling &ndash; but there were issues
-with it:
-- We can use the return value of each function to indicate success or failure 
-  - but then the return code of every function call needs to be checked for errors at the point of use
-  - we can't use the return value to return any other useful information
-- We can simply terminate the program via e.g. `std::exit()`
-  - but this does not allow our code to handle the error more gracefully
-  - it may also prevent our program for performing any tidying up operations
-    that it might need to do upon exit
+...
 
+int main(int argc, char* argv[])
+{
+  std::vector<int> data;
+  if (load_data (argv[1], data)) {
+    std::cerr << "Some error occurred when loading the data\n";
+    return 1;
+  }
+  ...
+}
+```
 
-C++ does however provide a framework for error handling using
-[*exceptions*](https://www.geeksforgeeks.org/exception-handling-c/)
+This has several drawbacks:
+- The calling code must *always* check for errors, and handle them appropriately at this point
+- The return value can no longer be used to return the expected output.
+- All outputs of a function are to be provided as arguments and passed by reference, so that the function can assign the expected output values to them.
+- This means all output variables must be declared *before* the function call, so that they can be provided to the function.
+- The code itself contains a mix of the intended logic and error handling (and often more error handling than logic!), which obscures the intent of the code.
+
+C++ provides an alternative way to handle runtime errors using [exceptions](https://www.geeksforgeeks.org/cpp/exception-handling-c/), which avoids most of these drawbacks. To see how this works, let's modify the example above to use exceptions. 
 
 
 ## Throwing exceptions
 
+When an error is detected, the code may *throw* an exception. This is done using the `throw` keyword, followed by an instance of the exception we wish to throw. Technically, we can throw any variable of any type; however, in practice, the C++ standard provides standard types that are designed to be used for this purpose. 
+
+These exceptions are declared in the `<stdexcept>` header, which needs to be `#include`d in our program. These standard exceptions allow an error message to be provided, which will then be accessible to the error handling code, and will hopefully provide some useful context for the user. 
+
+There are [many types of exceptions](https://en.cppreference.com/w/cpp/error/exception.html), but most of the time, the most appropriate one for us to use is `std::runtime_error`.
+
+Let's see how this looks in our code:
+
 ```cpp
+...
 #include <stdexcept>
 
-...
+std::vector<int> load_data (const std::string& filename)
+{
+  std::ifstream infile (filename);
+  if (!infile)
+    throw std::runtime_error ("failed to open file \"" + filename + "\" for reading");
 
-if (some_error) 
-  throw std::runtime_error ("something horrible happened!");
+  int n;
+  while (infile >> n)
+    data.push_back (n);
 
-...
+  return data;
+}
 ```
 
-If an error is detected, the code may *throw* an exception
-- this is done using the `throw` keyword
-- followed by an instance of the exception we wish to throw
-  - technically this can be any variable of any type
-  - in practice, it is best to use the dedicated classes provided for this
-    purpose by the standard, such as `std::runtime_error`
-  - the standard exceptions are declared in the `<stdexcept>` header, which
-    needs to be `#include`d
-  - standard exceptions allow a message to be provided, which will then be
-    accessible to the error handling code
+Note that in the event of an error, we only need to `throw` an instance of `std::runtime_error`, constructed with a suitable error message. 
 
+<br>
 
-To handle the exception:
-- we need to enclose the code that might throw an exception within a `try`
-  block
+> ▶️ Modify the code you wrote earlier to load a simple file to throw an exception as shown above. Compile it and test it by providing an non-existent file. What happens? 
+> 
+> *[🔍 check your answer](_Solutions-3A#throwing-exceptions)*
 
+<br>
 
-- The Standard Exception Hierarchy:
-  - Understanding the base class `std::exception`.
-  - Common standard exceptions like `std::runtime_error`, `std::out_of_range`, and `std::bad_alloc`.
-  - Catching exceptions by reference (e.g., `catch (const std::exception& e)`).
-  - Using the `what()` method to retrieve an error description.
+This relies on the *default exception handler*, which is invoked only if there has been no attempt at *catching* our exception. What the default exception handler does depends on the specific implementation, but it will typically display the error message that you provided (potentially with other generic error messages).  As you can see, for many purposes, this already provides a way to cleanly exit the program, while providing useful feedback to the user.
 
-- Custom Exceptions:
-  - Defining simple custom exception classes that inherit from `std::exception`
-    (or a derived class).
+However, in many cases, we will want to handle errors differently. For this, we need to *catch* exceptions.
 
 
 ## Handling exceptions
 
-```cpp
-#include <stdexcept>
+To handle the exception, we need to enclose the code that might throw an exception within a `try` block. If an exception is thrown, control will immediately pass to the matching `catch` block. By *matching*, we mean that the *type* of the exception thrown matches the type of the argument stated in the `catch()` call.
 
-try {
-...
-  if (some_error) 
-    throw std::runtime_error ("something horrible happened!");
-...
-}
-catch (std::exception& except) {
-  // handle the error here
-}
-```
-
-To handle the exception:
-- we need to enclose the code that might throw an exception within a `try`
-  block
-- if an exception is thrown, control passes to the matching `catch` block
-- by *matching*, we mean that the *type* of the exception thrown matches the
-  argument type stated in the `catch()` call
-  - note that `std::runtime_error` is *derived* from the more generic `std::exception`
-    class, and is therefore itself a type of `std::exception` (we will learn
-    about this later when we cover *inheritance*)
+For our example, this might look like this:
 
 ```cpp
-#include <stdexcept>
+int main(int argc, char* argv[])
+{
+  try { 
+    // we keep the code we want to run within the try{} block:
 
-try {
-...
-  if (some_error) 
-    throw std::runtime_error ("something horrible happened!");
-...
-}
-catch (std::exception& except) {
-  // handle the error here
-}
-catch (...) {
- // unexpected exception type! 
-}
-```
+    if (argc < 2)
+      throw std::runtime_error ("expected at least one argument for filename of input file");
+    
+    auto data = load_data (argv[1]);
 
-We can specify multiple `catch` blocks to handle different types of exceptions
-- the special notation `...` is used to denote the catch-all block:
-  an exception that doesn't match any of the previous blocks will be handled
-  here
+    std::cout << "Loaded data from \"" << argv[1] << "\" of size " << data.size() << "\n";
 
-
-## Unhandled exceptions
-
-- Stack Unwinding and RAII:
-  - Understanding the process of stack unwinding when an exception is thrown.
-  - The importance of RAII (Resource Acquisition Is Initialization) and
-    destructors for resource cleanup when exceptions occur.
-  - The use of smart pointers (brief mention) in an exception-safe context.
-
-
-What happens if we throw an exception in one of our functions *outside* of a
-`try`/`catch` block?
-- or if the exception we threw doesn't match any of our `catch` blocks?
-
-In this case, control returns to the parent function
-- importantly, all the local variables in our current function will be properly
-  *destroyed* (we will cover exactly what this means later on)
-
-If the parent function catches the exception, it will handle it there
-
-If the parent function *doesn't* catch the expection, control returns to *its*
-parent function, and so on
-- this is called [*stack
-  unwinding*](https://www.geeksforgeeks.org/stack-unwinding-in-c/) &ndash; we will see why later in the course
-  when we cover the [*call stack*](https://en.wikipedia.org/wiki/Call_stack)
-
-If the exception reaches our `main()` function and still isn't handled there,
-the *default handler* will be invoked
-- this typically terminates the program and prints out the message contained in
-  the exception 
-  - assuming it was of a standard type
-- For some reason, this isn't the case on our MSYS2 installs...
-
-
-## How to handle exceptions once caught?
-
-
-```cpp
-...
-}
-catch (std::exception& except) {
-  // what to do?!?
-}
-```
-
-What do you put in a `catch` block?
-
-This depends on what the error is, and whether there is anything that *can*
-be done 
-
-If the error is a failure to interpret some user input, it may be appropriate
-to report this to the user and ask them to try again 
-
-Often however, there isn't much that the program can do to recover
-- in this case, the best course of action is to provide the most informative
-  error message possible so the user can understand what the problem is
-- and terminate the program cleanly...
-
-
-## Adding exception handling to our programs
-
-Let's use exceptions in our `load_fragments()` function (in `fragments.cpp`):
-```cpp
-#include <fstream>
-#include <vector>
-#include <string>
-*#include <stdexcept>
-
-...
-  std::cerr << "reading fragments from file \"" << filename << "\"...\n";
-
-  std::ifstream infile (filename);
-  if (!infile)
-    throw std::runtime_error ("failed to open file \"" + filename + "\"");
-
-  ...
-}
-```
-
-We then need to handle these exceptions (in `shotgun.cpp`):
-```cpp
-  ...
-  try {
-    if (args.size() < 3)
-      throw std::runtime_error ("expected 2 arguments: fragments_in sequence_out");
-    ...
-    write_sequence (args[2], sequence);
   }
-  catch (std::exception& excp) {
-    std::cerr << "ERROR: " << excp.what() << " - aborting\n";
+  catch (std::exception& err) { 
+    // if any exceptions were thrown, we can handle them here:
+    std::cerr << "ERROR: " << err.what() << " - aborting\n";
     return 1;
   }
-  catch (...) {
-    std::cerr << "ERROR: unknown exception thrown - aborting\n";
-    return 1;
-  }
+ 
   return 0;
 }
 ```
 
-All of our code is concentrated together within the `try` block, without any error handling getting in the way &ndash; the logic of the program can be kept clear and easily understood
+> [!NOTE]
+> It is not immediately obvious why we would catch exceptions of type `std::exception`, when the `load_data()` function would throw a `std::runtime_error`. The reason this works is that `std::runtime_error` is *derived* from the more generic `std::exception` *class*, and is therefore itself a type of `std::exception` (we will learn more about this (much) later when we cover *inheritance*). For now, it is sufficient to understand that `std::runtime_error` is a sub-type of `std::exception`, and will therefore *match* the corresponding `catch` block.
 
-For any standard exceptions, report the error message, formatted appropriately, and return with a non-zero exit code to indicate failure
+There a few other things to note:
+- we are catching the exception *by reference* (note the ampersand `&` in the `catch` line). We could catch the exception by value, but since the exception contains a potentially lengthy error message, it is simply more efficient to catch it by reference, avoiding a needless copy.
+- In our example, we are printing out the error message provided by the exception, which is available via the `.what()` method.
 
-- Catch-All Handlers:
-  - Using the ellipsis (`catch (...)`) to catch any unhandled exception (with
-    warnings about its general use).
+<br>
 
-For any other exception of unknown type, there is no specific error message to
-report, but we should nonetheless report that something has gone wrong!
-As before, we return with a non-zero exit code to indicate failure
+> ▶️ Modify your `main()` function as shown above. Compile it and test it by providing an non-existent file, or no arguments. Does this work as you had expected? 
+
+<br>
+
+
+However, different parts of our code may throw different types of exceptions, and we may want to handle these differently. For example, our check for whether the correct number of arguments have been provided could throw a `std::out_of_range` exception instead (which makes sense given the nature of the error):
+```cpp
+int main(int argc, char* argv[])
+{
+  try { 
+    // we keep the code we want to run within the try{} block:
+
+    if (argc < 2)
+      throw std::out_of_range ("expected at least one argument for filename of input file");
+    
+    auto data = load_data (argv[1]);
+
+    std::cout << "Loaded data from \"" << argv[1] << "\" of size " << data.size() << "\n";
+
+  }
+  catch (std::out_of_range& err) {
+    // not enough arguments provided: print out command usage instead:
+    std::cerr << "Invalid number of arguments. Command usage:\n\n    " << argv[0] << " input_file\n\n";
+    return 1;
+  }
+  catch (std::exception& err) { 
+    // if any exceptions were thrown, we can handle them here:
+    std::cerr << "ERROR: " << err.what() << " - aborting\n";
+    return 1;
+  }
+ 
+  return 0;
+}
+```
+In this case, we can add an additional `catch` block to handle this type of exception specifically (in this case we simply provide a quick error report and provide a brief command usage summary). 
+
+> [!NOTE]
+> Because `std::out_of_range` is itself a sub-type of `std::exception`, we need to place its `catch` block *before* the one for the more generic `std::exception`, since the first matching `catch` block will be used (a decent compiler will warn you about this).
+
+<br>
+
+> ▶️ Modify your `main()` function as shown above. Compile it and test it by providing an non-existent file, or no arguments. Does this work as you had expected? 
+
+<br>
+
+
+However, some of the exceptions that could potentially be thrown may not even be sub-types of `std::exception` (we mentioned earlier that we can throw any variable of any type!). When we call a function, it is not always obvious what exception that function may throw: it could call other functions, which themselves call other functions, etc, any of which could throw an exception of any type. To handle this eventuality, it is a good idea to also include a catch-all handler at the end:
+```cpp
+int main(int argc, char* argv[])
+{
+  try { 
+    // we keep the code we want to run within the try{} block:
+
+    if (argc < 2)
+      throw std::out_of_range ("expected at least one argument for filename of input file");
+    
+    auto data = load_data (argv[1]);
+
+    std::cout << "Loaded data from \"" << argv[1] << "\" of size " << data.size() << "\n";
+
+  }
+  catch (std::out_of_range& err) {
+    // not enough arguments provided: print out command usage instead:
+    std::cerr << "Invalid number of arguments. Command usage:\n\n    " << argv[0] << " input_file\n\n";
+    return 1;
+  }
+  catch (std::exception& err) { 
+    // if any exceptions were thrown, we can handle them here:
+    std::cerr << "ERROR: " << err.what() << " - aborting\n";
+    return 1;
+  }
+  catch (...) { // <- the catch-all handler
+    std::cerr << "ERROR: exception of unknown type was thrown - aborting\n";
+    return 1;
+  }
+ 
+  return 0;
+}
+```
+
+## What is the correct action to take when an exception is caught?
+
+What do you put in a `catch` block? This depends on what the error is, and whether there is anything that *can* be done. If the error is a failure to interpret some user input, it may be appropriate to report this to the user and ask them to try again. Often however, there isn't much that the program can do to recover: in this case, the best course of action is to provide the most informative  error message possible so the user can understand what the problem is, and terminate the program cleanly.
+
+
+## A note about unhandled exceptions
+
+What happens if we `throw` an exception in one of our functions *outside* of a `try`/`catch` block? Or if the exception we threw doesn't match any of our `catch` blocks?
+
+In this case, the current function is stopped at this point, and control returns to the calling function. Importantly, all the local variables in our current function will be properly *destroyed* (we will cover exactly what this means later on).
+
+At this point, if the parent function catches the exception, it will handle it there. This is what happens in our example: an exception thrown when opening the data file within the `load_data()` function is not caught within that function, but it is handled within `main`().
+
+But if the parent function *doesn't* catch the expection, control returns to *its* parent function, and so on. This process is called [*stack unwinding*](https://www.geeksforgeeks.org/stack-unwinding-in-c/): we are going back down the [call stack]((2A)-Functions.md#the-call-stack), and popping the last function off the call stack until we come across a matching `catch` block.
+
+If the exception reaches our `main()` function and still isn't handled there, the *default handler* will be invoked, as we saw earlier. This typically terminates the program and prints out the message contained in the exception (assuming it was a sub-type of `std::exception`). 
+
+# Summary
+
+- We can interact with files using C++ input & output *file streams*
+- We can treat a string as a stream using *string streams*
+- We can query the command-line arguments using the `argc` & `argv` arguments provided to `main()`.
+- We can handle errors more gracefully and less intrusively using C++ exceptions.
 
