@@ -65,7 +65,7 @@ std::vector<std::vector<float>> load_patient_data (const std::string& filename)
 
 #include <vector>
 
-float compute_mean (const std::vector<float>& data)
+float compute_mean (const std::vector<float>& data);
 ```
 
 

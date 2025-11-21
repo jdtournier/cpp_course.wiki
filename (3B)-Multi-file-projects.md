@@ -1,4 +1,8 @@
-We've barely started with C++, and already our projects are getting quite large. For example, here is the code to load [our multi-row patient data file]((3A)-Working-with-files,-command-line-arguments,-and-error-handling#reading-data-line-by-line) and compute the mean for each patient, with a bit more error checking where relevant:
+We've barely started with C++, and already our projects are getting quite large. For example, here is the code to load [our multi-row patient data file]((3A)-Working-with-files,-command-line-arguments,-and-error-handling#reading-data-line-by-line) and compute the mean for each patient, with a bit more error checking where relevant. 
+
+<details>
+<summary><b><code>compute_mean.cpp</code></b></summary>
+
 ```cpp
 #include <iostream>
 #include <fstream>
@@ -86,6 +90,9 @@ int main (int argc, char* argv[])
   return 0;
 }
 ```
+
+</details>
+<br>
 
 This is a very small project, and yet our `cpp` file is already over 80 lines of code. For any reasonably project, this will grow and eventually become difficult to manage.
 
@@ -360,7 +367,7 @@ This instructs `g++` to take all the input `.o` files and produce the output (`-
 
 <br>
 
-▶️ Use the commands above to compile and link your project manually. 
+> ▶️ Use the commands above to compile and link your project manually. 
 
 <br>
 
@@ -376,158 +383,108 @@ This instructs `g++` to take all the input `.o` files and produce the output (`-
 <br>
 
 
-## When do we need to recompile?
+## Automating the build
 
 When we make changes to a file, it is not necessarily trivial to determine
-which `.cpp` files need to be recompiled
+which `.cpp` files need to be recompiled. For example:
+- If we edit `load_data.h`, we will need to recompile both `load_data.cpp` and `compute_mean.cpp`: both of these include `load_data.h`, so a change in `load_data.h` could have an impact on the code they produce.
+- If we edit `load_data.cpp`, we only need to recompile `load_data.cpp`: `compute_mean.cpp` does not include any part of `load_data.cpp`.
+- Likewise, if we edit `compute_mean.cpp`, we only need to recompile `compute_mean.cpp`.
 
-- If we edit `fragments.h`, we will need to recompile both `fragments.cpp` and `shotgun.cpp`
+The situation becomes much more complex for large projects: a header file can `#include` other header files, which themselves can `#include` other header files, etc. This can create a complex web of *dependencies*, which quickly becomes impossible to manage manually. Instead, we rely on *C++ build systems* to manage this.
 
-- If we edit `fragments.cpp`, we only need to recompile `fragments.cpp`
-  - `shotgun.cpp` does not include any part of `fragments.cpp`
-  - similarly for `shotgun.cpp`
+There are *many* C++ build systems in current use, and very few that can be considered 'standard'. Different projects decide to use different build systems, on the basis of reputation, perceived ease of use, the level of support, previous experience, etc. There are however a few well-known build systems: `GNU make`, `cmake`, `qmake`, `ninja`, `meson`, `scons`, ...
 
-The situation becomes much more complex for large projects
-- a header file can `#include` other header files, which themselves can `#include` other header files, etc.
+C++ build systems can themselves be very complex, difficult to understand and hard to manage well. Some of these tools handle many other tasks that are relevant in software engineering, such managing external dependencies, handling different operating systems, testing, packaging, deployment, etc. The complexity and lack of standardisation around C++ build systems is probably the single biggest problem for beginners!
 
-To manage this web of dependencies, we use *C++ build systems* &ndash; of which there are many...
-- well-known build systems include `GNU make`, `cmake`, `qmake`, `ninja`, `meson`, `scons`, ...
-- these can be very complex to understand and manage well
-- some of these tools handle different aspects as well as building
-  - external dependencies, different operating systems, testing, packaging, ...
 
 ## How do C++ build systems work?
 
-A comprehensive overview of C++ build systems is beyond the scope of this course
+A comprehensive overview of C++ build systems is beyond the scope of this course, but it helps to have at least an understanding of what is involved. 
 
 At their most basic, build systems work by:
-- knowing which *targets* depends on which inputs, e.g.:
-  - `shotgun.o` depends on `shotgun.cpp` & `fragments.h`
-  - `shotgun` depends on `shotgun.o` & `fragments.o`
-- knowing which command to use to regenerate each *target* when necessary
-  - this could be an explicit command for each target, or a more generic *rule*
-    for each type of target
-- establishing whether any of the dependencies have been modified more recently than
-  the *target*
-  - this is typically done via *timestamps*: the time of last modification
-- if the *target* is older than any of its dependencies (or doesn't exist yet), then
-  it need to be regenerated
+- Working out which *target files* depends on which inputs: for any given *target* file that the build system needs to regenerate (whether by compiling or linking), which *input* files are involved in the process? Modifications to any of these input files should therefore trigger the regeneration of that target file. For example:
+  - `load_data.o` depends on `load_data.cpp` & `load_data.h`
+  - `compute_mean` depends on `compute_mean.o`, `load_data.o`, and `stats.o`
+- Working out the exact command needed to regenerate any given *target* when it needs to be regenerated. This could be an explicit command for each target, or a more generic *rule* for each *type* of target file.
+- For every *target* in the project, establishing whether any of the inputs it depends on have been modified since the target file was last generated. This is most commonly done via *timestamps*: the time of last modification of each file. If the *target* file is older than any of its input files (or doesn't exist yet), then it need to be regenerated to bring it up to date.
 
-This needs to be done *recursively*:
-- all dependencies of a target must themselves be up to date before working out
-  if the target needs to be regenerated
-  - e.g. both `shotgun.o` and `fragments.o` must be up to date
-    before deciding whether we need to relink them
-- this can become quite messy in large projects...
+This process needs to be done *recursively*: all dependencies of a target must themselves be up to date before we can work out whether the *target* file needs to be regenerated. 
+  - for example, `compute_mean.o`, `load_data.o` and `stats.o` must all be up to date (relative to their own input files) before we can decide whether the `compute_mean` executable needs to be regenerated. 
+
+This process can become very complex in large projects &ndash; hence the need for build systems!
 
 
 ## What C++ build system is used in this course?
 
-To keep things as simple as possible on this course, we will use a simple script of our own design (the [simple_build](https://github.com/jdtournier/simple_build) project)
+To keep things as simple as possible on this course, we will use a simple script of our own design (the [simple_build](https://github.com/jdtournier/simple_build) project). On the environment we have set up for you, this script has already been made available as the command `build`. This script is capable of handling small projects, and does not require any setting up or configuration. 
 
-On the environment we have set up for you, this script has already been made available as the command `build`
+To use it: simply change directory (using `cd`) to your project folder, and run `build`.
 
-This script is capable of handling small projects, and does not require any
-setting up or editing
-- simply change directory (using `cd`) to your project folder, and run `build`
+To remove all intermediate outputs (i.e. the object files and the executable), you can run `build clean`. This is sometimes required to reset the project, in case it ends up in an inconsistent state. If you have trouble compiling your project, it may be sufficient to `build clean` first, then `build` afresh.
 
 
-The project must however follow some simple rules:
-- `cpp` files have the extension `.cpp`
-- system headers are *all* `#include`d within angled brackets (`<>`)
-- project headers are *all* `#include`d within inverted commas (`""`)
-- any `cpp` file that contains a `main()` function will produce a matching
-  executable of the same name (minus the `.cpp` extension)
-- any `cpp` file that needs to be compiled and linked into other executables
-  needs to have a matching header of the same name, and this header needs to be
-  `#include`d in at least one other `cpp` file 
+<br>
 
+> ▶️ Use the `build` command to compile the project as it currently stands. 
+>
+> Try running `build clean` and list the contents of the folder, before and after running `build` again.
 
-## Building our project using `build`
+<br>
 
-Make sure your code has been split up as shown in this session
+For the build script to work as intended, the project must follow some simple rules:
+- `cpp` files have the extension `.cpp`.
+- system headers are *all* `#include`d within angled brackets (`<>`).
+- local project headers are *all* `#include`d within inverted commas (`""`).
+- any `cpp` file that contains a `main()` function will produce a matching   executable of the same name (minus the `.cpp` extension).
+- any `cpp` file that needs to be compiled and linked into other executables needs to have a matching header of the same name, and this header needs to be `#include`d in at least one other `cpp` file.
 
-The listing should show (at least) these files:
-```
-$ ls
-fragments.cpp    fragments.h    shotgun.cpp
-```
+You'll note that the project we've set up already follows these rules. In practice, this will be true for any simple project. 
 
+<br>
 
-When ready, run the `build` command:
-```
-$ build
-g++ -Wall -O2 -DNDEBUG -std=c++20 -I. -c shotgun.cpp -o shotgun.o
-g++ -Wall -O2 -DNDEBUG -std=c++20 -I. -c fragments.cpp -o fragments.o
-g++ shotgun.o fragments.o -o shotgun
-```
+> ▶️ Try adding a mistake in one of the file, and running `build` again. What happens then?
 
-You'll note there are more options in these commands than we've used so far
-- you don't need to know about them &ndash; but if interested, feel free to look
-  them up online!
+<br>
 
-
-Try running `build` again
-- the script should work out that everything is already up to date, and do nothing
-
-Try modifying one of the project files, then run `build` again
-- the script should only perform the minimum actions required to bring the project up to date
-
-Have a look at the contents of the project folder after a successful `build` run:
-```
-$ ls
-build_log.txt  fragments.cpp  fragments.h  fragments.o  shotgun  shotgun.cpp  shotgun.o
-```
-
-Use the `build clean` command to clear out all the temporary outputs:
-```
-$ build clean
-removed 'shotgun'
-removed 'shotgun.o'
-removed 'fragments.o'
-```
-
-
-Try adding a mistake in one of the file, and running `build` again:
-```
-$ build
-g++ -Wall -O2 -DNDEBUG -std=c++20 -I. -c shotgun.cpp -o shotgun.o
-shotgun.cpp: In function ‘int main(int, char**)’:
-shotgun.cpp:9:3: error: ‘wrong’ was not declared in this scope
-    9 |   wrong;
-      |   ^~~~~
-```
-
-These errors will also be recorded in the `build_log.txt` file for you to
-refer to later if necessary
-- You can view the contents using:
+Any errors that might happened in the build will be recorded in the `build_log.txt` file for you to refer to later if necessary. You can view the contents using either:
   - `cat build_log.txt` (straight dump of file contents to terminal)
   - `less build_log.txt` (interactive viewer if the output is too long)
 
 
 Try using the `build` command's `-verbose` option to see the rationale behind the script's actions:
-```
+```sh
 $ build -verbose
-# target executables detected: shotgun
-# shotgun.o depends on shotgun.cpp fragments.h
-# - shotgun.o is older than dependency shotgun.cpp - needs update
-g++ -Wall -O2 -DNDEBUG -std=c++20 -I. -c shotgun.cpp -o shotgun.o
-# fragments.o depends on fragments.cpp fragments.h
-# - fragments.o is already up to date
-# shotgun depends on shotgun.o fragments.o
-# - shotgun is older than dependency shotgun.o - needs update
-g++ shotgun.o fragments.o -o shotgun
+# target executables detected: compute_mean
+# using 16 jobs
+# stats.o depends on stats.cpp stats.h
+# - stats.o is already up to date
+# load_data.o depends on load_data.cpp load_data.h
+# - load_data.o is older than dependency load_data.h - needs update
+[CC] g++ -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC -g -std=c++20 -I. -c load_data.cpp -o load_data.o
+# compute_mean.o depends on compute_mean.cpp load_data.h stats.h
+# - compute_mean.o is older than dependency load_data.h - needs update
+[CC] g++ -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC -g -std=c++20 -I. -c compute_mean.cpp -o compute_mean.o
+# compute_mean depends on stats.o load_data.o compute_mean.o
+# - compute_mean is older than dependency load_data.o - needs update
+[LD] g++ -g stats.o load_data.o compute_mean.o -o compute_mean```
 ```
 
-You can view the help page for the script
-[online](https://github.com/jdtournier/simple_build), or using the special `help`
-argument:
+You'll note there are more options in these commands than we've used so far. You don't need to know about them &ndash; but if interested, feel free to [look them up online](https://github.com/jdtournier/simple_build/blob/main/README.md), or using the `-help` option:
 ```
-$ build help
+$ build -help
 ```
 
 > [!IMPORTANT] 
 > If you find anything isn't working as it should, please get in touch with [J-Donald Tournier](mailto:jacques-donald.tournier@kcl.ac.uk)!
+
+
+
+---
+
+# FROM HERE
+
+---
 
 
 # Inline functions & variables
