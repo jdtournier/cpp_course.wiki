@@ -56,6 +56,7 @@ float compute_mean (const std::vector<float>& data)
 int main (int argc, char* argv[])
 {
   try {
+    // main processing block:
 
    if (argc < 2)
       throw std::out_of_range ("expected at least one argument for filename of input file");
@@ -65,6 +66,7 @@ int main (int argc, char* argv[])
     for (const auto& pat : data)
       std::cout << compute_mean (pat)<< "\n";
 
+    // end of main processing block
   }
   catch (std::out_of_range& err) {
     // not enough arguments provided: print out command usage instead:
@@ -142,7 +144,7 @@ Let's go through the important points to note here:
 
 ### `#pragma once`
 
-The `#pragam once` preprocessor directive ensures that our header file will only be included once. This is to avoid *double inclusion* problems due to the inclusion of multiple header files, each of which may also include other header files that it needs. If one of our header files includes another header file that our main program has already included, we could end up including the same header file twice. This is a problem, since the `#include` directive really is a simple as it sounds: it will blindly insert the contents of the matching file at this point, without checking whether that file may already have been included! 
+The `#pragma once` preprocessor directive ensures that our header file will only be included once. This is to avoid *double inclusion* problems due to the inclusion of multiple header files, each of which may also include other header files that it needs. If one of our header files includes another header file that our main program has already included, we could end up including the same header file twice. This is a problem, since the `#include` directive really is as simple as it sounds: it will blindly insert the contents of the matching file at this point, without checking whether that file may already have been included! 
 
 The modern way to avoid this issue is to add the `#pragma once` directive at the start of every header file. Note that this is not actually part of the C++ standard, but it is universally supported by all major compilers and widely considered standard practice.
 
@@ -260,6 +262,7 @@ float compute_mean (const std::vector<float>& data)
 int main (int argc, char* argv[])
 {
   try {
+    // main processing block:
 
    if (argc < 2)
       throw std::out_of_range ("expected at least one argument for filename of input file");
@@ -269,6 +272,7 @@ int main (int argc, char* argv[])
     for (const auto& pat : data)
       std::cout << compute_mean (pat)<< "\n";
 
+    // end of main processing block
   }
   catch (std::out_of_range& err) {
     // not enough arguments provided: print out command usage instead:
@@ -323,7 +327,7 @@ In practice, the typical process to build a multi-file project is the following:
 
 - We *compile* each `cpp` file independently, and store the output into an intermediate file format called an *object file*. These files contain the functions and symbols defined in our `cpp` file, translated into machine (binary) code. 
 
-- We *link* the resulting object files together to generate the final *executable*. This process involves tracking all the references to the different functions used, making sure they can all be found for inclusion into the final executable. 
+- We *link* the resulting object files together to generate the final *executable*. This process involves tracking all the references to the different functions used, making sure their implementations can all be found among the various objects and libraries, and producing the final executable. 
 
 > [!Note]
 > During the *link* stage, we may also link our code with external (static or dynamic) libraries (we will not cover this in great detail, interested readers can [read up on this online](https://www.geeksforgeeks.org/static-and-dynamic-linking-in-operating-systems/))
@@ -332,42 +336,42 @@ The following diagram illustrates the process of compiling and linking for our p
 
 ![the compile and link process](assets/compile_link.png)
 
-The advantage of building our project this way is that each compile task can be done independently and in parallel. This can substantially speed up the process of compiling from scratch (as we can do a lot of the work in parallel), but also speed up the process of *recompiling* following small modifications (since only a fraction of the project might need to be recompiled).
+
+Why bother when this could all be done with one command? The advantage of building our project this way is that each compile task can be done independently in parallel: this allows for *much* faster builds for large projects. 
+
+Moreover, each of these tasks only needs to be performed if there has been a change in its inputs. For example, if we edit `load_data.cpp`, we do not need to re-compile `compute_mean.cpp`: one does not include the other. This allows for *incremental builds*: the only files we need re-generate are those whose inputs habe been modified. This can save huge amounts of time when working on large projects, as it greatly cuts down the time between making an edit to the code and being able to test it.
 
 
 ## Commands to compile & link
 
-Compile:
+To compile each `ccp` file into an *object* file, we can use a modified version of the command we've been using to build so far:
+```sh
+$ g++ -c compute_mean.cpp -o compute_mean.o
+$ g++ -c load_data.cpp -o load_data.o
 ```
-$ g++ -std=c++20 -c shotgun.cpp -o shotgun.o
-$ g++ -std=c++20 -c fragments.cpp -o fragments.o
+Note the `-c` option: it instructs `g++` to *compile* only &ndash; otherwise it would both compile *and* link. Note that the output files (as specified with the `-o` option) from these commands are now *object files*, with the `.o` extension.
+
+
+To link the object files together into the final executable, we can use another modified version of our command:
+```sh
+$ g++ load_data.o compute_mean.o -o compute_mean
 ```
-The `-c` option instructs `g++` to *compile* only &ndash; otherwise it would both compile *and* link
-
-Note that the output files from these commands are now *object files*, with the `.o` extension
-
-
-Link:
-```
-$ g++ shotgun.o fragments.o -o shotgun
-```
-
-The final link stage takes the object files only to produce the final executable
-
-Why bother when this could all be done with one command?
-
-Because each of these tasks can be performed independently, and therefore in parallel
-- faster builds for large projects
-
-and each of these tasks only needs to be performed if there has been a change
-in its inputs
-- e.g. if we edit `shotgun.cpp`, we do not need to re-compile `fragments.cpp`
-- allows for *incremental builds* &ndash; can save huge amounts of time when
-  working on large projects
+This instructs `g++` to take all the input `.o` files and produce the output (`-o`) file `compute_mean`. 
 
 <br>
 
-> ▶️ Split up your code as shown previously, then compile and link the different files using the commands above
+▶️ Use the commands above to compile and link your project manually. 
+
+<br>
+
+
+<br>
+
+> ▶️ Our code currently also contains a function `compute_mean()`, which we have left in the main `compute_mean.cpp` file. As our code grows, we will probably find that we have many such functions (maybe to compute the standard deviation, or the median, etc). It would be a good idea to group these functions into their own header file & matching `cpp` file to allow them to be re-used in other parts of the project. 
+>
+> Split off the `compute_mean()` function into another header file called `stats.h`, with a matching `stats.cpp` file, as shown above. Then compile each `cpp` file separately and link the resulting objects together to produce your final executable. Run it and verify it works as expected.
+> 
+> *[🔍 check your answer](_Solutions-3B#split-function-into-separate-files)*
 
 <br>
 
