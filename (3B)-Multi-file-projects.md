@@ -94,7 +94,7 @@ int main (int argc, char* argv[])
 </details>
 <br>
 
-This is a very small project, and yet our `cpp` file is already over 80 lines of code. For any reasonably project, this will grow and eventually become difficult to manage.
+This is a very small project, and yet our `cpp` file is already over 80 lines of code. For any reasonably sized project, this will grow and eventually become difficult to manage.
 
 In practice, C++ projects are spread over many files, which has distinct advantages:
 - it helps to keep our **code logically organised**
@@ -108,7 +108,7 @@ Of these, the last two points are probably the most important!
 # Splitting a project over multiple files
 
 In C & C++, we can use the `#include` directive to import another file into our
-current code. Files designed to be `#include`d in this way are called *header files*. They typically have the `.h` extension (though `.hpp` is also commonly used).
+current code. Files designed to be included in this way are called *header files*. They typically have the `.h` extension (though `.hpp` is also commonly used).
 
 
 We have already imported such header files in our project:
@@ -118,7 +118,7 @@ We have already imported such header files in our project:
 - `<vector>`
 - ...
 
-These are *system header files*, which provided as part of the standard C++ library. These C++ standard system headers do not have the `.h` extension. System headers should be `#include`d within *angled brackets*, e.g.: 
+These are *system header files*, which provided as part of the standard C++ library. These C++ standard system headers do not have the `.h` extension. System headers should be included within *angled brackets*, e.g.: 
   ```cpp
   #include <iostream>
   ```
@@ -151,7 +151,7 @@ Let's go through the important points to note here:
 
 ### `#pragma once`
 
-The `#pragma once` preprocessor directive ensures that our header file will only be included once. This is to avoid *double inclusion* problems due to the inclusion of multiple header files, each of which may also include other header files that it needs. If one of our header files includes another header file that our main program has already included, we could end up including the same header file twice. This is a problem, since the `#include` directive really is as simple as it sounds: it will blindly insert the contents of the matching file at this point, without checking whether that file may already have been included! 
+The `#pragma once` preprocessor directive ensures that our header file will only be included once. This is to avoid *double inclusion* problems due to the inclusion of multiple header files, each of which may also include any number of other header files that it might need. If one of our header files includes another header file that our main program has already included, we could end up including the same header file twice. This is a problem, since the `#include` directive really is as simple as it sounds: it will blindly insert the contents of the matching file at this point, without checking whether that file may already have been included! 
 
 The modern way to avoid this issue is to add the `#pragma once` directive at the start of every header file. Note that this is not actually part of the C++ standard, but it is universally supported by all major compilers and widely considered standard practice.
 
@@ -300,10 +300,10 @@ int main (int argc, char* argv[])
 }
 ```
 
-We can replace all the function definitions we had previously with a single `#include` statement!
+We can replace the previous function definition with a single `#include` statement!
 
 > [!IMPORTANT]
-> Make sure to always use angled brackets (`<>`) for system headers, and inverted commas (`""`) for your own project headers ([as recommended here](https://gcc.gnu.org/onlinedocs/cpp/Include-Syntax.html), for example)
+> Make sure to always use angled brackets (`<>`) for system headers, and inverted commas (`""`) for your own project headers ([as recommended here](https://gcc.gnu.org/onlinedocs/cpp/Include-Syntax.html), for example). This will become especially important when we start using our C++ build system later later on in this course.
 
 
 However, we now have multiple files: how do we compile this project?
@@ -325,7 +325,7 @@ $ g++ compute_mean.cpp load_data.cpp -o compute_mean
 
 <br>
 
-However, while this approach works, it negates the benefits of incremental or parallel builds: we still have to recompile everything even if we have only made a small change in one file. In practice, build times for large projects can run into several minutes or even hours when compiling everything from scratch! Thankfully, there are smarter ways to deal with this.
+Compiling everyting in one go works, but it negates the benefits of incremental or parallel builds: we still have to recompile everything even if we have only made a small change in one file. In practice, build times for large projects can run into several minutes or even hours when compiling everything from scratch! Thankfully, there are smarter ways to deal with this.
 
 
 # Building a multi-file project
@@ -371,6 +371,9 @@ This instructs `g++` to take all the input `.o` files and produce the output (`-
 
 <br>
 
+> [!TIP]
+> You may be wondering whether you really need to know all this &ndash; and that is a fair question! In practice, as you will find out shortly, you will rarely need to run any of these commands manually. But having a basic understanding of what is going on will really help when things go wrong &ndash; as they inevitably will! Whichever system you end up using to build your project, these are the commands that the system will use behind the scenes (or some variation of these). Having an understand of *which* command failed, and whether the error relates to the *compile* or *link* stage, will allow you to pinpoint the problem and fix it much more quickly.
+
 
 <br>
 
@@ -385,17 +388,16 @@ This instructs `g++` to take all the input `.o` files and produce the output (`-
 
 ## Automating the build
 
-When we make changes to a file, it is not necessarily trivial to determine
-which `.cpp` files need to be recompiled. For example:
+When we make changes to a file, it is not necessarily trivial to determine which `.cpp` files need to be recompiled. For example:
 - If we edit `load_data.h`, we will need to recompile both `load_data.cpp` and `compute_mean.cpp`: both of these include `load_data.h`, so a change in `load_data.h` could have an impact on the code they produce.
 - If we edit `load_data.cpp`, we only need to recompile `load_data.cpp`: `compute_mean.cpp` does not include any part of `load_data.cpp`.
 - Likewise, if we edit `compute_mean.cpp`, we only need to recompile `compute_mean.cpp`.
 
 The situation becomes much more complex for large projects: a header file can `#include` other header files, which themselves can `#include` other header files, etc. This can create a complex web of *dependencies*, which quickly becomes impossible to manage manually. Instead, we rely on *C++ build systems* to manage this.
 
-There are *many* C++ build systems in current use, and very few that can be considered 'standard'. Different projects decide to use different build systems, on the basis of reputation, perceived ease of use, the level of support, previous experience, etc. There are however a few well-known build systems: `GNU make`, `cmake`, `qmake`, `ninja`, `meson`, `scons`, ...
+There are *many* C++ build systems in current use, and very few that can be considered 'standard'. Different projects decide to use different build systems, on the basis of reputation, perceived ease of use, level of support, previous experience, etc. There are however a few well-known build systems: `GNU make`, `cmake`, `qmake`, `ninja`, `meson`, `scons`, ...
 
-C++ build systems can themselves be very complex, difficult to understand and hard to manage well. Some of these tools handle many other tasks that are relevant in software engineering, such managing external dependencies, handling different operating systems, testing, packaging, deployment, etc. The complexity and lack of standardisation around C++ build systems is probably the single biggest problem for beginners!
+C++ build systems can themselves be very complex, difficult to understand and hard to manage well. Some of these tools handle many other tasks that are relevant in software engineering, such as managing external dependencies, handling different operating systems, testing, packaging, deployment, etc. The complexity and lack of standardisation around C++ build systems is probably the single biggest hurdle for beginners!
 
 
 ## How do C++ build systems work?
@@ -406,8 +408,8 @@ At their most basic, build systems work by:
 - Working out which *target files* depends on which inputs: for any given *target* file that the build system needs to regenerate (whether by compiling or linking), which *input* files are involved in the process? Modifications to any of these input files should therefore trigger the regeneration of that target file. For example:
   - `load_data.o` depends on `load_data.cpp` & `load_data.h`
   - `compute_mean` depends on `compute_mean.o`, `load_data.o`, and `stats.o`
-- Working out the exact command needed to regenerate any given *target* when it needs to be regenerated. This could be an explicit command for each target, or a more generic *rule* for each *type* of target file.
-- For every *target* in the project, establishing whether any of the inputs it depends on have been modified since the target file was last generated. This is most commonly done via *timestamps*: the time of last modification of each file. If the *target* file is older than any of its input files (or doesn't exist yet), then it need to be regenerated to bring it up to date.
+- Working out the exact command needed to regenerate any given *target* file when it needs to be regenerated. This could be an explicit command for each target, or a more generic *rule* for each *type* of target file.
+- For every *target*  file in the project, establishing whether any of the inputs it depends on have been modified since the target file was last generated. This is most commonly done via *timestamps*: the time of last modification of each file. If the *target* file is older than any of its input files (or doesn't exist yet), then it need to be regenerated to bring it up to date.
 
 This process needs to be done *recursively*: all dependencies of a target must themselves be up to date before we can work out whether the *target* file needs to be regenerated. 
   - for example, `compute_mean.o`, `load_data.o` and `stats.o` must all be up to date (relative to their own input files) before we can decide whether the `compute_mean` executable needs to be regenerated. 
@@ -419,7 +421,16 @@ This process can become very complex in large projects &ndash; hence the need fo
 
 To keep things as simple as possible on this course, we will use a simple script of our own design (the [simple_build](https://github.com/jdtournier/simple_build) project). On the environment we have set up for you, this script has already been made available as the command `build`. This script is capable of handling small projects, and does not require any setting up or configuration. 
 
-To use it: simply change directory (using `cd`) to your project folder, and run `build`.
+To use it: simply change directory (using `cd`) to your project folder, and run `build`. For example:
+```sh
+@user ➜ /workspaces/oop_codespace (main) $ cd project
+@user ➜ /workspaces/oop_codespace/project (main) $ build
+[CC] g++ -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC -g -std=c++20 -iquote . -c stats.cpp -o stats.o
+[CC] g++ -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC -g -std=c++20 -iquote . -c load_data.cpp -o load_data.o
+[CC] g++ -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC -g -std=c++20 -iquote . -c compute_mean.cpp -o compute_mean.o
+[LD] g++ -g stats.o load_data.o compute_mean.o -o compute_mean
+```
+As you can see, the `build` command prints one line for each task that it is undertaking, prefixed with `[CC]` for compile tasks, and `[LD]` for link tasks. By default, the command includes a number of additional options, mostly to help with debugging, and also to ensure the compiler uses the expected version of the C++ standard (C++20). You do not need to understand or remember these options on this course!
 
 To remove all intermediate outputs (i.e. the object files and the executable), you can run `build clean`. This is sometimes required to reset the project, in case it ends up in an inconsistent state. If you have trouble compiling your project, it may be sufficient to `build clean` first, then `build` afresh.
 
@@ -434,10 +445,10 @@ To remove all intermediate outputs (i.e. the object files and the executable), y
 
 For the build script to work as intended, the project must follow some simple rules:
 - `cpp` files have the extension `.cpp`.
-- system headers are *all* `#include`d within angled brackets (`<>`).
-- local project headers are *all* `#include`d within inverted commas (`""`).
+- system headers are *all* included within angled brackets (`<>`).
+- local project headers are *all* included within inverted commas (`""`).
 - any `cpp` file that contains a `main()` function will produce a matching   executable of the same name (minus the `.cpp` extension).
-- any `cpp` file that needs to be compiled and linked into other executables needs to have a matching header of the same name, and this header needs to be `#include`d in at least one other `cpp` file.
+- any `cpp` file that needs to be compiled and linked into other executables needs to have a matching header of the same name, and this header needs to be included in at least one other `cpp` file.
 
 You'll note that the project we've set up already follows these rules. In practice, this will be true for any simple project. 
 
@@ -447,9 +458,9 @@ You'll note that the project we've set up already follows these rules. In practi
 
 <br>
 
-Any errors that might happened in the build will be recorded in the `build_log.txt` file for you to refer to later if necessary. You can view the contents using either:
-  - `cat build_log.txt` (straight dump of file contents to terminal)
-  - `less build_log.txt` (interactive viewer if the output is too long)
+Any errors that might have happened in the build will be recorded in the `build_log.txt` file for you to refer to later if necessary. You can view the contents using either:
+  - `cat build_log.txt` (straight dump of file contents to terminal).
+  - `less build_log.txt` (interactive viewer if the output is too long) &ndash; press `q` to exit and return to the terminal.
 
 
 Try using the `build` command's `-verbose` option to see the rationale behind the script's actions:
@@ -467,7 +478,7 @@ $ build -verbose
 [CC] g++ -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC -g -std=c++20 -I. -c compute_mean.cpp -o compute_mean.o
 # compute_mean depends on stats.o load_data.o compute_mean.o
 # - compute_mean is older than dependency load_data.o - needs update
-[LD] g++ -g stats.o load_data.o compute_mean.o -o compute_mean```
+[LD] g++ -g stats.o load_data.o compute_mean.o -o compute_mean
 ```
 
 You'll note there are more options in these commands than we've used so far. You don't need to know about them &ndash; but if interested, feel free to [look them up online](https://github.com/jdtournier/simple_build/blob/main/README.md), or using the `-help` option:
@@ -518,26 +529,265 @@ There are a few issues you may have noticed when completing the exercises above:
  
 - A function *declared* within a header file must be fully *defined* in some `cpp` file (ideally, though not necessarily, a file named according to the matching header): otherwise this causes *undefined reference* errors at the final link stage, because no objects include the implementation for that function.
 
-- functions should be *declared* within a header file, but cannot be *defined* within the header file: this causes *multiple definition* errors at the final link stage, because multiple object files now include the full implementation for that function.
+- functions should be *declared* within a header file, but cannot be *defined* within the header file: this causes *multiple definition* errors at the final link stage, because multiple object files now include the full implementation for that function &ndash; one for each `cpp` file that includes that header file.
 
-- The *definition* of a function must include the exact same *declaration* as was provided in the header. Otherwise, they are understood to refer to different functions (maybe overloads of the same function). This can also lead to *undefined reference* errors, since there is no implementation for the version of the function that the rest of the program uses (even if you have provided an implementation, it's for a *different* function). 
+- The *definition* of a function must include the exact same *declaration* as was provided in the header. Otherwise, they are understood to refer to different functions (maybe overloads of the same function). This can also lead to *undefined reference* errors, since there is no implementation for the version of the function declared in your header file, which the rest of the program expects (even though you have provided an implementation, it's for a *different* function). 
 
-- An error within a header file can lead to compile-time errors being reported elsewhere in, the `cpp` files that include that header. This is typically due to a missing semicolon (`;`) to end a function declaration, or a missing closing brace (`}`). This is a consequence of the way the compiler works: all `#include` directives are processed first, and the result is the fed into the compiler as one stream of code. At this point, the compiler will have a hard time figuring out exactly where the error lies.
+- An error within a header file can lead to compile-time errors being reported elsewhere in, for example in the `cpp` files that include that header. This is typically due to a missing semicolon (`;`) to end a function declaration, or a missing closing brace (`}`). This is a consequence of the way the compiler works: all `#include` directives are processed first, and the result is the fed into the compiler as one stream of code. At this point, the compiler will have a hard time figuring out exactly where the error originates from.
 
 As you can appreciate, there a few additional considerations to take into account when working with a multi-file project, but with a bit of practice, you will soon learn how to spot these problems and avoid them in the first place! 
 
 
-# Inline functions & variables
+# Inline functions
 
-We stated above that functions should only be *declared* in header files, and only *defined* in their matching `cpp` file. This isn't quite true: we can define functions in header files (and indeed sometimes *have* to), but we have to annotate that function to ensure the compiler and linker are aware that this function may have more than one defintion and that all definitions should be identical, so that the linker can just pick the first one it comes across. We do this using the `inline` specifier.
+We stated above that functions should only be *declared* in header files, and only *defined* in their matching `cpp` file. This is to ensure that the program meets the [one definition rule](https://en.wikipedia.org/wiki/One_Definition_Rule): functions cannot have more than one definition in the entire program. If functions are defined in header files, and subsequently included in multiple `cpp` files, then each of object files produced by the compiler will contain its own definition, and the linker will then produce a *multiple definition* error.
 
-# Debugging functions
+But we can in fact define functions in header files (and indeed sometimes *have* to). For this to work, we have to *annotate* that function to ensure the compiler and linker are both aware that this function may have more than one defintion and that all definitions should be identical, so that the linker can just pick the first one it comes across. We do this using the `inline` specifier.
 
+To illustrate, let's modify our project to also compute the standard deviation, in addition to the mean. To do this, we are going to use the standard formula:
+
+$$ \sigma^2 = \frac{1}{N-1} \sum_{n=1}^{N} \left( x_n - \bar{x} \right)^2$$
+
+where $\bar{x}$ is the mean.
+
+<br> 
+
+> ▶️ Write a function called `pow2()` to compute the square of a `float`. Place the declaration inside your `stats.h` file, and the definition inside your `stats.cpp` file.
+> 
+> Now write a function called `compute_stddev()` to compute the standard devation given an input `std::vector<float>`. Your function should make use of your existing `compute_mean()` function and your new `pow2()` function, and also be declared in the `stats.h` header file, and defined in the `stats.cpp` file. 
+>
+> Modify your `main()` function to display both the mean and standard deviation for each patient in the input file.
+>
+> *[🔍 check your answer](_Solutions-3B#compute-standard-deviation)*
+
+<br>
+
+We are now going to move the definition for our `pow2()` function inside our `stats.h` header file. In this case, the primary motivation for doing this is that it allows the compiler to replace a call to our function (`pow2()`) with the code that the function would have executed. This avoids the computation and memory overhead associated with setting up the call stack frame, invoking the function, and then deleting the stack frame after the call, at the expense of inserting additional code at the point where we would have called the function. Hence, the primary (but not only) motivation for declaring a function `inline` is to improve performance.
+
+For this to work, the compiler needs to know what code to substitute in place of the function call &ndash; and for that work, the full definition must be in the header file, so that it becomes available in any other `cpp` file that includes that header file. Ordinarily, this would break the one definition rule &ndash; which is why we have to use the `inline` keyword. 
+
+<br>
+
+> ▶️ Modify your code by moving the definition of your `pow2()` function within in the `stats.h` header file, and removing it from the `stats.cpp` file. Try to compile your project. What happens? 
+> 
+> Now add the `inline` keyword directly in front of the function signature for your `pow2()` function, as the first word on the same line. Can you compile your project now?
+>
+> *[🔍 check your answer](_Solutions-3B#declaring-the-pow2-function-inline)*
+
+<br>
+
+As you will have noticed with the above examples, the `inline` keyword allows us to fully define a function within a header file. As a side effect, this makes it possible for the compiler to optimise out the function call if it deems it worthwhile. In fact, this is typically [how most online tutorials](https://www.geeksforgeeks.org/cpp/inline-functions-cpp/) will introduce the  `inline` keyword: as a hint to the compiler to optimise out that function call. However, bear in mind that the modern meaning of the `inline` keyword is really just to allow a specific function to have multiple, identical definitions across several [translation units](https://www.tutorialspoint.com/what-is-a-translation-unit-in-cplusplus). 
+
+> [!TIP]
+> It is not always obvious whether declaring a function `inline` will actually improve performance. First, note that declaring a function `inline` is merely a *hint* to the compiler that it can optimise out the function call &ndash; but it is under *no obligation* to do so. There are a few considerations that the compiler might take into account in its decision, which mostly come down to a compromise between the anticipated performance benefits weighed against the increased size of the executable ([larger code size can itself have a detrimental impact on performance](https://www.sandordargo.com/blog/2023/01/04/runtime-compiletime-binarysize)). 
+> 
+> In general, small functions are more likely to be expanded by the compiler, because doing so will not greatly increase the executable size, but also because the overhead of setting up the function call is much greater for a small function as a proportion of its overall runtime (for example, the `pow2()` function involves a single floating-point multiplication, which will probably complete in fewer clock cycles than it would take to set up and subsequently destroy the stack frame for the corresponding call!). Inlining large functions makes little sense as the overhead of the function call is only a small fraction of the overall runtime of the entire function &ndash; and it would greatly increase the size of the executable!
+>
+> Another consideration is how often the function is likely to be called. Inlining a function that is only called once or twice during a typical execution of our program will make no measurable difference to run time. But inlining a small function that is called repeatedly within a very tight loop can make a substantial difference. For example, if we were to square the image intensity for every pixel in a large image, inlining our `pow2()` function could potentially halve the overall run time, since this operation would be performed repeatedly many thousands of times.
+
+
+# Tools for debugging 
+
+Debugging refers to the process of identifying and fixing errors in our program. There are many types of errors, broadly split into *compile-time* errors and *runtime* errors. 
+
+Compile-time errors are errors produced by the compiler while building our project. While often frustrating, these are actually the least problematic: the compiler has identified a problem *before* we even try to run the program, and that's a good thing! As a general rule, we want mistakes to be identified as early as possible, *before* we release our program to our users. 
+
+On the other hand, runtime errors can be very difficult to figure out and fix. If the program crashes or misbehaves, there will rarely be any indication of *why*. At this point, it is up to us to work out what might be happening: this is when we have to start actively *debugging*.
+
+There are many tools available to programmers to assist with debugging: we can use [static analysis tools](https://en.wikipedia.org/wiki/Static_program_analysis) to inspect our code, we can run the program within a [debugger](https://en.wikipedia.org/wiki/Debugger), we can use various [code sanitizers](https://en.wikipedia.org/wiki/Code_sanitizer), we can run the program within an dynamic analysis framework (e.g. [valgrind](https://en.wikipedia.org/wiki/Valgrind)), and many others besides. 
+
+On this course, we suggest relying on two simple approaches:
+- Printing out the values of various variables at different points in the program, to make sure all the values are as you were expecting. If you can identify some variable with an unexpected value, you can backtrack to where that variable was set, and inspect what happened at that point, and hopefully figure out the problem.
+- Adding a [verbose mode](https://www.lenovo.com/gb/en/glossary/what-is-verbose-mode/) to your program. The idea is to provide a way to activate a special debugging mode for our program, which will cause it to produce a much more [detailed *log*](https://en.wikipedia.org/wiki/Logging_%28computing%29) of what it is doing. This allows you and your users to figure out the exact sequence of events leading up to the crash. It also has the advantage of being built into your program: you should not need to recompile your program to enable it. 
+
+# Printing out variables 
+
+This is the simplest approach to debugging. Let's consider the example below:
+```cpp
+TODO
+```
+
+<br>
+
+▶️ Create a new project folder for this code, copy the code above into it, compile it, and run it. Does it work as expected?
+
+<br>
+
+To understand what is going on, we can start by adding statements to print out the values within the loop:
+```cpp
+
+    std::cerr << "iteration n = " << n << ", value = " << value << "\n";
+```
+
+<br>
+
+▶️ Add printing statements such as the one above to your code. Compile your program and test it. Does this help to figure out the problem?
+
+<br>
+
+This is often the simplest way to debug a problem. It serves two purposes:
+- It gives us an indication of how far the program got before crashing.
+- It allows us to identify variables with unexpected values.
+
+This is something that is done so often that it can become cumbersome to add `std::cerr` statements everywhere, only to then delete them again once we have found the issue. To ease the process, it is helpful to add some simple functionality using [function-like preprocessor macros](https://www.geeksforgeeks.org/c/macros-and-its-types-in-c-cpp/) (this is in fact one of the few legitimate uses for such macros). Such macros are a feature of the [preprocessor](https://www.geeksforgeeks.org/c/cc-preprocessors/), and are expanded before the compiler is invoked. We can use this to define this particularly useful macro:
 ```cpp
 #define VAR(x) std::cerr << __FILE__ << ", in " << __func__ << "(), line " << __LINE__  << ": " << #x << " = " << x << "\n"
 ```
+which we can use at any point in the code to print out a given variable:
+```
+    VAR(n);
+    VAR(value);
+```
+This prints the variable name and its value, but also the exact file, function, and line number at the point we printed it:
+```sh
+TODO
+```
+
+> [!TIP]
+> We recommend you copy the above line into your own projects to help debug your programs from this point on. A good place to insert it is within the `debug.h` header that we will be adding shortly. 
 
 
+
+# Adding a verbose mode to our program
+
+[Verbose mode](https://www.lenovo.com/gb/en/glossary/what-is-verbose-mode/) adds some form of [logging](https://en.wikipedia.org/wiki/Logging_%28computing%29) functionality to your program, which allows you and your users to immediately get detailed information about what your program was doing before it crashed. In many cases, this provides enough information to work out the problem. For your users, this is often the only way they can obtain any information to help them figure out a problem they may be having with your program (since they will rarely be in a position to recompile your code). When users report a problem, most of the time the only course of action is to ask them to run in verbose mode and then send you the output. It is a good idea to ensure your program is capable of running like this and that its verbose output is sufficiently detailed to be useful. 
+
+## Checking for command-line options
+
+The best way to enable verbose mode is via a [command-line option]((1A)-Getting-started-with-programming-with-C++#command-line-options): `-v` or `--verbose` are very commonly used for this purpose. The best place to check for the presence of a command-line option is at the very beginning of our `main()` function, before we start processing anything else. To help us with this, we are going to define a function called `check_for_option()`, which is going to check for the presence of a specific option in the argument list, and if found, remove it from the argument list and return `true`:
+```cpp
+// check for presence of option_name in command-line arguments.
+// If found, remove the option from the argument list, and return true.
+// If not, found return false.
+bool check_for_option (const std::string& option_name, int& argc, char* argv[])
+{
+  for (int n = 1; n < argc; n++)
+    if (argv[n] == option_name) {
+      argc--;
+      for (int m = n; m < argc; m++)
+        argv[m] = argv[m+1];
+      return true;
+    }
+  return false;
+}
+```
+There a few things to note to understand the code above:
+- We are providing the name of the option we are looking for as an argument (`option_name`). This will allow us to re-use this specific function to check for other options if we ever need to at a later stage.
+- We are passing `argc` by reference, which allows us to *modify* it if necessary (as [explained in an earlier session]((2A)-Functions#pass-by-reference)). We will need this to reduce the number of arguments by one if we encounter the specific option we are looking for. 
+- We are passing `argv` as originally provided to `main()`, which is sufficient for us to modify its contents. This is because `argv` is a *C-style array*, and is passed by *pointer* (as [explained in another earlier session]((2B)-Arrays-and-Standard-Library-containers.md)). 
+- We loop through the argument list starting from 1 (no point in checking `argv[0]`, as this is the name of our command). If the option is encountered, we reduce the argument count (`argc`) by one, we shuffle all the remaining arguments down the list by one position (this happens in the nested loop), and we return `true`.
+- If the option has not been found, we return `false`, leaving the argument list unchanged.
+
+This allows us to check for the presence of the specific option we might be expecting, and afterwards still treat the argument list as if the option hadn't been there. This allows the rest of the code to remain unmodified: the first argument is still `argv[1]`, even if in fact we have passed the `-v` option as the first *actual* command-line argument. 
+
+We can use this function within `main()` as follows:
+
+```cpp
+...
+// We define a global variable to specify whether verbose mode is enabled.
+// By default, this should be false.
+bool verbose_mode = false;
+...
+
+int main (int argc, char* argv[])
+{
+  try {
+    // main processing block:
+
+    verbose_mode = check_for_option ("-v", argc, argv);
+    if (verbose_mode)
+      std::cerr << "verbose mode enabled\n";
+
+    if (argc < 2)
+      throw std::out_of_range ("expected at least one argument for filename of input file");
+
+    auto data = load_patient_data (argv[1]); // <- note we can still assume argv[1] is the filename!
+    ...
+```
+
+<br>
+
+> ▶️ Coming back to the previous `compute_mean` project, modify your code by adding the `check_for_option()` function to your project, and make use of it within your `main()` function to check for the presence of the `-v` option. For now, the simplest approach is to place the function within the `compute_mean.cpp` file, along with the `verbose_mode` global variable definition. Later, we will move it to a more suitable location.
+> 
+> Verify that your project compiles and runs, and check that the program correctly identifies when it has been provided with the `-v` option. 
+>
+> Spend some time to make sure you understand how this all works!
+>
+> *[🔍 check your answer](_Solutions-3B#checking-for-a-command-line-option)*
+
+<br>
+
+
+
+> [!NOTE]
+> There are [many external libraries](https://hackingcpp.com/cpp/libs/cmdline_args_parsing.html) available to simplify the process of command-line parsing ([parsing](https://en.wikipedia.org/wiki/Parsing) refers to the process of interpreting or making sense of some input). The approach we are suggesting in the example above is only one of many different ways this could be done!
+
+
+We can now detect when the `-v` option has been provided, and use that to turn on verbose mode by setting the `verbose_mode` variable to `true`. We can now rely on this variable to selectively print relevant information to the terminal as required. However, athough the `verbose_mode` variable is a [global variable]((2A)-Functions#global-scope), we have declared it within `compute_mean.cpp`: this means none of our other code files will be aware of its existence. To make it more widely usable, we need to declare it *within a header file*. 
+
+<br>
+
+> ▶️ Create a new header file called `debug.h`, and move the definition of the `verbose_mode` variable into it. Include this header file in `compute_mean.cpp`. Compile and run your code to make sure it still works. 
+
+<br>
+
+It would make sense to print out information about the file we are loading when in verbose mode, and the best place to do this is within the `load_data()` function. Let's have a go at doing that.
+
+<br>
+
+> ▶️ Modify your code to include the `debug.h` header file in your `load_data.cpp` file, and to print out information about the file you're about to load when in verbose mode. Also print out information about the file you have just loaded before returning from your data loading function. 
+>
+> *[🔍 check your answer](_Solutions-3B#checking-for-verbose-mode)*
+
+<br>
+
+> [!TIP]
+> Did you encounter a *multiple definition* error when trying to complete the exercise above? This can be solved in the same way as for functions: using the `inline` keyword &ndash; see below:
+
+## Inline variables
+
+In C++, global variables must also meet the [one definition rule](https://en.wikipedia.org/wiki/One_Definition_Rule): a global variable should only be *defined* once throughout the entire program (though it can be declared multiple times, as long as the declarations are all identical) &ndash; unless it is also declared `inline`:
+
+**`debug.h`**:
+```cpp
+#pragma once
+
+// We define a global variable to specify whether verbose mode is enabled.
+// By default, this should be false.
+inline bool verbose_mode = false;
+```
+
+> [!NOTE]
+> If you need to define a global variable within a header file, this is the simplest approach. An alternative approach would be to *declare only* in `debug.h`, and add a matching `debug.cpp` to *define* it. In this case however, we need to specify the variable as `extern` to ensure it is considered purely as a *declaration*:
+>
+> **`debug.h`**:
+> ```cpp
+> #pragma once
+>
+> extern bool verbose_mode;
+>```
+>
+> **`debug.cpp`**:
+> ```cpp
+> #include "debug.h"
+> 
+> bool verbose_mode = false;
+> ```
+>
+> While this is an option, using `inline` is simpler and cleaner, and is the recommended approach here.
+
+
+## Adding a convenience logging function
+
+To ease the process of printing logging information when verbose mode is enabled, it makes sense to define a convenience function to avoid having `if (verbose_mode)` statements everywhere:
+
+<br>
+
+> ▶️ Add a function called `log()` to your `debug.h` header file taking a single argument of type `std::string`, which will print the text provided to `std::cerr` with a leading `[DEBUG]` prefix, **if** verbose mode is enabled. 
+> 
+> In this case, it makes sense to declare this function `inline`, since most of the time our program will not be running in debug mode, and the function should essentially do nothing. If the compiler can inline our function, the only overhead will be a simple `if` statement, rather than a full-blown function call.
+>
+> *[🔍 check your answer](_Solutions-3B#convenience-logging-function)*
 
 
 
@@ -586,12 +836,6 @@ namespace debug {
 
   bool verbose = false;
 
-}
-```
-
-This declares a variable `verbose` to be within the `debug` namespace. This
-also implicitly declares the `debug` namespace if it hadn't already been
-encountered.
 
 
 ### Working with namespaces
@@ -677,3 +921,7 @@ it can't leak into the global scope of your program.
 
 
 
+
+This declares a variable `verbose` to be within the `debug` namespace. This
+also implicitly declares the `debug` namespace if it hadn't already been
+encountered.

@@ -149,6 +149,9 @@ Advantages:
 >
 <BR>
 
+
+**TODO:** add something about passing a C-style array to a function, since this is what we may end up using for argument parsing in session 3B.
+
 ## Multi-dimensional arrays
 
 
