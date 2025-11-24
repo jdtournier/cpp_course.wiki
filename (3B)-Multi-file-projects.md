@@ -1,7 +1,7 @@
 We've barely started with C++, and already our projects are getting quite large. For example, here is the code to load [our multi-row patient data file]((3A)-Working-with-files,-command-line-arguments,-and-error-handling#reading-data-line-by-line) and compute the mean for each patient, with a bit more error checking where relevant. 
 
 <details>
-<summary><b><code>compute_mean.cpp</code></b></summary>
+<summary><b><code>compute_mean.cpp</code></b> <em>(click to expand)</em></summary>
 
 ```cpp
 #include <iostream>
@@ -346,7 +346,7 @@ The following diagram illustrates the process of compiling and linking for our p
 
 Why bother when this could all be done with one command? The advantage of building our project this way is that each compile task can be done independently in parallel: this allows for *much* faster builds for large projects. 
 
-Moreover, each of these tasks only needs to be performed if there has been a change in its inputs. For example, if we edit `load_data.cpp`, we do not need to re-compile `compute_mean.cpp`: one does not include the other. This allows for *incremental builds*: the only files we need re-generate are those whose inputs habe been modified. This can save huge amounts of time when working on large projects, as it greatly cuts down the time between making an edit to the code and being able to test it.
+Moreover, each of these tasks only needs to be performed if there has been a change in its inputs. For example, if we edit `load_data.cpp`, we do not need to re-compile `compute_mean.cpp`: one does not include the other. This allows for *incremental builds*: the only files we need re-generate are those whose inputs have been modified. This can save huge amounts of time when working on large projects, as it greatly cuts down the time between making an edit to the code and being able to test it.
 
 
 ## Commands to compile & link
@@ -475,20 +475,61 @@ You'll note there are more options in these commands than we've used so far. You
 $ build -help
 ```
 
-> [!IMPORTANT] 
+
+> [!IMPORTANT]
+> From now on, please **use the `build` command to compile your code**. There is no need to invoke the compiler directly any more, and you will never be required to invoke the compiler directly in any serious project. It's a good idea to get familiar with using a C++ build system &ndash; even one as simple as the one we've provided for you here. 
+
+> [!NOTE] 
 > If you find anything isn't working as it should, please get in touch with [J-Donald Tournier](mailto:jacques-donald.tournier@kcl.ac.uk)!
 
+## Exercises
+
+TODO 
+
+<br>
+
+> ▶️ take an existing `main.cpp` and split it off into different files
+
+<br>
+
+> ▶️ take an existing project with a compile-time error (missing header), and fix it. 
+
+<br>
+
+> ▶️ take an existing project with a compile-time error (mismatched definition), and fix it. 
+
+<br>
+
+> ▶️ take an existing project with a compile-time error (missing closing semicolon on declaration), and fix it. 
+
+<br>
+
+> ▶️ take an existing project with a link-time error (unresolved symbol), and fix it. 
+
+<br>
+
+> ▶️ take an existing project with a link-time error (multiple definitions), and fix it. 
+
+<br>
 
 
----
 
-# FROM HERE
+There are a few issues you may have noticed when completing the exercises above:
+ 
+- A function *declared* within a header file must be fully *defined* in some `cpp` file (ideally, though not necessarily, a file named according to the matching header): otherwise this causes *undefined reference* errors at the final link stage, because no objects include the implementation for that function.
 
----
+- functions should be *declared* within a header file, but cannot be *defined* within the header file: this causes *multiple definition* errors at the final link stage, because multiple object files now include the full implementation for that function.
+
+- The *definition* of a function must include the exact same *declaration* as was provided in the header. Otherwise, they are understood to refer to different functions (maybe overloads of the same function). This can also lead to *undefined reference* errors, since there is no implementation for the version of the function that the rest of the program uses (even if you have provided an implementation, it's for a *different* function). 
+
+- An error within a header file can lead to compile-time errors being reported elsewhere in, the `cpp` files that include that header. This is typically due to a missing semicolon (`;`) to end a function declaration, or a missing closing brace (`}`). This is a consequence of the way the compiler works: all `#include` directives are processed first, and the result is the fed into the compiler as one stream of code. At this point, the compiler will have a hard time figuring out exactly where the error lies.
+
+As you can appreciate, there a few additional considerations to take into account when working with a multi-file project, but with a bit of practice, you will soon learn how to spot these problems and avoid them in the first place! 
 
 
 # Inline functions & variables
 
+We stated above that functions should only be *declared* in header files, and only *defined* in their matching `cpp` file. This isn't quite true: we can define functions in header files (and indeed sometimes *have* to), but we have to annotate that function to ensure the compiler and linker are aware that this function may have more than one defintion and that all definitions should be identical, so that the linker can just pick the first one it comes across. We do this using the `inline` specifier.
 
 # Debugging functions
 
