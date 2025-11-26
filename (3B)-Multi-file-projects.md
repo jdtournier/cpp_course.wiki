@@ -544,7 +544,7 @@ We stated above that functions should only be *declared* in header files, and on
 
 But we can in fact define functions in header files (and indeed sometimes *have* to). For this to work, we have to *annotate* that function to ensure the compiler and linker are both aware that this function may have more than one defintion and that all definitions should be identical, so that the linker can just pick the first one it comes across. We do this using the `inline` specifier.
 
-To illustrate, let's modify our project to also compute the standard deviation, in addition to the mean. To do this, we are going to use the standard formula:
+To illustrate, let's first modify our project to also compute the standard deviation, in addition to the mean. To do this, we are going to use the standard formula:
 
 $$ \sigma^2 = \frac{1}{N-1} \sum_{n=1}^{N} \left( x_n - \bar{x} \right)^2$$
 
@@ -562,9 +562,9 @@ where $\bar{x}$ is the mean.
 
 <br>
 
-We are now going to move the definition for our `pow2()` function inside our `stats.h` header file. In this case, the primary motivation for doing this is that it allows the compiler to replace a call to our function (`pow2()`) with the code that the function would have executed. This avoids the computation and memory overhead associated with setting up the call stack frame, invoking the function, and then deleting the stack frame after the call, at the expense of inserting additional code at the point where we would have called the function. Hence, the primary (but not only) motivation for declaring a function `inline` is to improve performance.
+We are now going to move the definition for our `pow2()` function inside our `stats.h` header file. In this case, the primary motivation for doing this is that it allows the compiler to replace a call to our function (`pow2()`) with the code that the function would have executed: just multiple the argument by itself. This avoids the computation and memory overhead associated the function call (setting up the call stack frame, invoking the function, and then deleting the stack frame after the call), at the expense of inserting additional code at the point where we would have called the function. Hence, the primary (but not only) motivation for declaring a function `inline` is to improve performance.
 
-For this to work, the compiler needs to know what code to substitute in place of the function call &ndash; and for that work, the full definition must be in the header file, so that it becomes available in any other `cpp` file that includes that header file. Ordinarily, this would break the one definition rule &ndash; which is why we have to use the `inline` keyword. 
+For this to work, the compiler needs to know what code to substitute in place of the function call &ndash; and for that work, the full definition must be in the header file, so that it becomes available in any other `cpp` file that includes that header file. Ordinarily, this would break the [one definition rule](https://en.wikipedia.org/wiki/One_Definition_Rule) &ndash; which is why we have to use the `inline` keyword. 
 
 <br>
 

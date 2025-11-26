@@ -182,7 +182,7 @@ float compute_mean (const std::vector<float>& data)
 
 float compute_stddev (const std::vector<float>& data)
 {
-  float mean = compute_mean (data);
+  const float mean = compute_mean (data);
   float sum_diff = 0.0;
   for (const auto& value : data)
     sum_diff += pow2 (value-mean);
@@ -269,7 +269,7 @@ float compute_mean (const std::vector<float>& data)
 
 float compute_stddev (const std::vector<float>& data)
 {
-  float mean = compute_mean (data);
+  const float mean = compute_mean (data);
   float sum_diff = 0.0;
   for (const auto& value : data)
     sum_diff += pow2 (value-mean);
@@ -371,14 +371,19 @@ inline bool verbose_mode = false;
 
 // check for presence of option_name in command-line arguments.
 // If found, remove the option from the argument list, and return true.
-// If not, found return false.
+// If not found, return false.
+// Note that this function will modify argc & argv if the option is found
 bool check_for_option (const std::string& option_name, int& argc, char* argv[])
 {
   for (int n = 1; n < argc; n++)
     if (argv[n] == option_name) {
-      argc--;
+      // We remove the option from the list, which means one less argument:
+      argc--;  
+      // Shift all remaining arguments back one position in the list, 
+      // overwriting the option we just matched in the process:
       for (int m = n; m < argc; m++)
         argv[m] = argv[m+1];
+
       return true;
     }
   return false;
