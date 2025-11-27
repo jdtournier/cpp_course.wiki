@@ -277,6 +277,107 @@ float compute_stddev (const std::vector<float>& data)
 }
 ```
 
+
+### Detecting zero derivative
+
+```cpp
+#include <iostream>
+#include <string>
+
+float eval_function (float x)     { return x*x*x - 3.0*x + 3.0; }
+float eval_derivative (float x)   { return 3.0*x*x - 3.0; }
+
+int main(int argc, char* argv[])
+{
+  float dx, x = 2.0;
+
+  do {
+    float dfx = eval_derivative (x);
+    if (dfx == 0.0)
+      throw std::runtime_error ("derivative at x = " + std::to_string(x) + " is zero. "
+                                "Maybe try a different initial guess?");
+    dx = -eval_function (x) / dfx;
+    x += dx;
+  } while (dx != 0.0);
+
+  std::cout << "solution is at x = " << x << "\n";
+
+  return 0;
+}
+```
+
+
+
+### Specifying the initial guess on the command-line
+
+```cpp
+#include <iostream>
+#include <string>
+
+float eval_function (float x)     { return x*x*x - 3.0*x + 3.0; }
+float eval_derivative (float x)   { return 3.0*x*x - 3.0; }
+
+int main(int argc, char* argv[])
+{
+  float dx, x = 0.0;
+  if (argc >= 2) 
+    x = std::stod (argv[1]);
+
+  do {
+    float dfx = eval_derivative (x);
+    if (dfx == 0.0)
+      throw std::runtime_error ("derivative at x = " + std::to_string(x) + " is zero. "
+                                "Maybe try a different initial guess?");
+    dx = -eval_function (x) / dfx;
+    x += dx;
+  } while (dx != 0.0);
+
+  std::cout << "solution is at x = " << x << "\n";
+
+  return 0;
+}
+```
+
+
+
+
+### Updating the convergence check
+
+```cpp
+#include <iostream>
+#include <string>
+
+#define VAR(x) std::cerr << __FILE__ << ", in " << __func__ << "(), line " << __LINE__  << ": " << #x << " = " << x << "\n"
+
+float eval_function (float x)     { return x*x*x - 3.0*x + 3.0; }
+float eval_derivative (float x)   { return 3.0*x*x - 3.0; }
+
+int main(int argc, char* argv[])
+{
+  float dx, x = 0.0, xp;
+  if (argc >= 2) 
+    x = std::stod (argv[1]);
+
+  do {
+    xp = x;
+    float dfx = eval_derivative (x);
+    if (dfx == 0.0)
+      throw std::runtime_error ("derivative at x = " + std::to_string(x) + " is zero. "
+                                "Maybe try a different initial guess?");
+    dx = -eval_function (x) / dfx;
+    x += dx;
+    VAR(x);
+  } while (xp != x);
+
+  std::cout << "solution is at x = " << x << "\n";
+
+  return 0;
+}
+```
+
+
+
+
 ### Checking for a command-line option
 
 **`compute_mean.cpp`**:
@@ -292,20 +393,20 @@ float compute_stddev (const std::vector<float>& data)
 bool verbose_mode = false;
 
 // check for presence of option_name in command-line arguments.
-// If found, remove the option from the argument list, and return true.
-// If not, found return false.
-bool check_for_option (const std::string& option_name, int& argc, char* argv[])
+// If found, remove the option from the argument list, and set the verbose_mode global variable to true.
+void set_verbose_mode (int& argc, char* argv[])
 {
-  for (int n = 1; n < argc; n++)
-    if (argv[n] == option_name) {
+  for (int n = 1; n < argc; n++) {
+    if (argv[n] == std::string("-v")) {
       argc--;
+      // shuffle remaining arguments back one place:
       for (int m = n; m < argc; m++)
         argv[m] = argv[m+1];
-      return true;
+      verbose_mode = true;
+      break;
     }
-  return false;
+  }
 }
-
 
 
 
@@ -314,7 +415,8 @@ int main (int argc, char* argv[])
   try {
     // main processing block:
 
-    verbose_mode = check_for_option ("-v", argc, argv);
+    set_verbose_mode (argc, argv);
+
     if (verbose_mode)
       std::cerr << "running in verbose mode\n";
 

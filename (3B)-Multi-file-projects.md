@@ -540,7 +540,7 @@ As you can appreciate, there a few additional considerations to take into accoun
 
 # Inline functions
 
-We stated above that functions should only be *declared* in header files, and only *defined* in their matching `cpp` file. This is to ensure that the program meets the [one definition rule](https://en.wikipedia.org/wiki/One_Definition_Rule): functions cannot have more than one definition in the entire program. If functions are defined in header files, and subsequently included in multiple `cpp` files, then each of object files produced by the compiler will contain its own definition, and the linker will then produce a *multiple definition* error.
+We stated above that functions should only be *declared* in header files, and only *defined* in their matching `cpp` file. This is to ensure that the program meets the [one definition rule](https://en.wikipedia.org/wiki/One_Definition_Rule): functions cannot have more than one definition in the entire program. If functions are defined in header files, and subsequently included in multiple `cpp` files, then each of object files produced by the compiler will contain its own definition, and the linker will then produce a *multiple definition* error when it tries to bring everything together.
 
 But we can in fact define functions in header files (and indeed sometimes *have* to). For this to work, we have to *annotate* that function to ensure the compiler and linker are both aware that this function may have more than one defintion and that all definitions should be identical, so that the linker can just pick the first one it comes across. We do this using the `inline` specifier.
 
@@ -562,7 +562,7 @@ where $\bar{x}$ is the mean.
 
 <br>
 
-We are now going to move the definition for our `pow2()` function inside our `stats.h` header file. In this case, the primary motivation for doing this is that it allows the compiler to replace a call to our function (`pow2()`) with the code that the function would have executed: just multiple the argument by itself. This avoids the computation and memory overhead associated the function call (setting up the call stack frame, invoking the function, and then deleting the stack frame after the call), at the expense of inserting additional code at the point where we would have called the function. Hence, the primary (but not only) motivation for declaring a function `inline` is to improve performance.
+We are now going to move the definition for our `pow2()` function inside our `stats.h` header file. In this case, the primary motivation for doing this is that it allows the compiler to replace a call to our function (`pow2(x)`) with the code that the function would have executed: just multiple the argument by itself (`x*x`). This avoids the computation and memory overhead associated with the function call (setting up the call stack frame, invoking the function, and then deleting the stack frame after the call), at the expense of inserting additional code at the point where we would have called the function. Hence, the primary (but not only) motivation for declaring a function `inline` is to improve performance.
 
 For this to work, the compiler needs to know what code to substitute in place of the function call &ndash; and for that work, the full definition must be in the header file, so that it becomes available in any other `cpp` file that includes that header file. Ordinarily, this would break the [one definition rule](https://en.wikipedia.org/wiki/One_Definition_Rule) &ndash; which is why we have to use the `inline` keyword. 
 
@@ -586,7 +586,7 @@ As you will have noticed with the above examples, the `inline` keyword allows us
 > Another consideration is how often the function is likely to be called. Inlining a function that is only called once or twice during a typical execution of our program will make no measurable difference to run time. But inlining a small function that is called repeatedly within a very tight loop can make a substantial difference. For example, if we were to square the image intensity for every pixel in a large image, inlining our `pow2()` function could potentially halve the overall run time, since this operation would be performed repeatedly many thousands of times.
 
 
-# Tools for debugging 
+# Debugging 
 
 Debugging refers to the process of identifying and fixing errors in our program. There are many types of errors, broadly split into *compile-time* errors and *runtime* errors. 
 
@@ -598,95 +598,181 @@ There are many tools available to programmers to assist with debugging: we can u
 
 On this course, we suggest relying on two simple approaches:
 - Printing out the values of various variables at different points in the program, to make sure all the values are as you were expecting. If you can identify some variable with an unexpected value, you can backtrack to where that variable was set, and inspect what happened at that point, and hopefully figure out the problem.
-- Adding a [verbose mode](https://www.lenovo.com/gb/en/glossary/what-is-verbose-mode/) to your program. The idea is to provide a way to activate a special debugging mode for our program, which will cause it to produce a much more [detailed *log*](https://en.wikipedia.org/wiki/Logging_%28computing%29) of what it is doing. This allows you and your users to figure out the exact sequence of events leading up to the crash. It also has the advantage of being built into your program: you should not need to recompile your program to enable it. 
+- Adding a [verbose mode](https://www.lenovo.com/gb/en/glossary/what-is-verbose-mode/) to your program. The idea is to provide a way to activate a special debugging mode for our program, which will cause it to produce a much more [detailed *log*](https://en.wikipedia.org/wiki/Logging_%28computing%29) of what it is doing. This allows you and your users to figure out the exact sequence of events leading up to the crash. It also has the advantage of being built into your program: you should not need to recompile your program to enable it. This kind of functionality becomes especially important as your project grows in size and complexity, and start being used more widely by other people.
+- Plotting the data that you are currently working with is also a good way to identify issues that may not be so easy to spot simply by printing out the values on the terminal. This is important particularly when processing signals or images. 
 
-# Printing out variables 
+## Printing out variables 
 
-This is the simplest approach to debugging. Let's consider the example below:
+Printing out the value of variables like this is also referred to a [printf debugging](https://www.computer-dictionary-online.org/definitions-d/debugging-by-printf), and is often the simplest way to debug a problem. It serves two purposes:
+- It gives us an indication of how far the program got before crashing or misbehaving, and how it got there.
+- It allows us to identify variables with unexpected values.
+
+Let's consider the example below, the purpose of which is to find the roots of the function $f(x) = x^3-3x+3$ (i.e. the value of $x$ for which $f(x) = 0$) using the [Newton-Raphson method](https://en.wikipedia.org/wiki/Newton%27s_method). To do this, we need to also evaluate the derivate of our function: $f'(x) = 3x^2-3$. The algorithm starts from an initial guess, evaluates both $f(x)$ and $f'(x)$ at that point, computes the step $\delta x = -f(x)/f'(x)$, and updates $x$ accordingly until $\delta x = 0$. 
+
 ```cpp
-TODO
+#include <iostream>
+
+float eval_function (float x)     { return x*x*x - 3.0*x + 3.0; }
+float eval_derivative (float x)   { return 3.0*x*x - 3.0; }
+
+int main()
+{
+  float dx, x = 0.0;
+  int n = 0;
+
+  do {
+    dx = -eval_function (x) / eval_derivative (x);
+    x += dx;
+  } while (dx != 0.0);
+
+  std::cout << "solution is at x = " << x << "\n";
+
+  return 0;
+}
 ```
 
 <br>
 
-▶️ Create a new project folder for this code, copy the code above into it, compile it, and run it. Does it work as expected?
+> ▶️ Create a new project folder for this code, copy the code above into it, compile it, and run it. Does it work as expected?
 
 <br>
+
+> [!TIP]
+> When a program is not responding or misbehaving, you can use [Ctrl-C keyboard sequence](https://itsfoss.com/stop-program-linux-terminal/) to *interrupt* it. You will often need to do this, so it's a good idea to get familiar with this!
 
 To understand what is going on, we can start by adding statements to print out the values within the loop:
 ```cpp
-
-    std::cerr << "iteration n = " << n << ", value = " << value << "\n";
+  ...
+  do {
+    dx = -eval_function (x) / eval_derivative (x);
+    x += dx;
+    std::cerr << "x = " << x << ", dx = " << dx << "\n";
+  } while (dx != 0.0);
+  ...
 ```
 
 <br>
 
-▶️ Add printing statements such as the one above to your code. Compile your program and test it. Does this help to figure out the problem?
+> ▶️ Add printing statements such as the one above to your code. Compile your program and test it. Does this help to figure out the problem?
 
 <br>
 
-This is often the simplest way to debug a problem. It serves two purposes:
-- It gives us an indication of how far the program got before crashing.
-- It allows us to identify variables with unexpected values.
+You'll note that your program is stuck in a loop and keeps printing values to the terminal, making it impossible to see that the values might have been in the first few iterations. It might be a good idea to stop the algorithm after a few iterations, so we can see what happens early on.
 
-This is something that is done so often that it can become cumbersome to add `std::cerr` statements everywhere, only to then delete them again once we have found the issue. To ease the process, it is helpful to add some simple functionality using [function-like preprocessor macros](https://www.geeksforgeeks.org/c/macros-and-its-types-in-c-cpp/) (this is in fact one of the few legitimate uses for such macros). Such macros are a feature of the [preprocessor](https://www.geeksforgeeks.org/c/cc-preprocessors/), and are expanded before the compiler is invoked. We can use this to define this particularly useful macro:
+<br>
+
+> ▶️ Modify your code to halt the loop after 10 iterations. Can you see what the problem is? 
+>
+> Modify your code to print out the values of $f(x)$ and $f'(x)$ in addition to $x$ and $\delta x$.
+>
+> Now can you see what the problem is?
+
+<br>
+
+> ▶️ Having identified the issue, modify your code to detect such cases, stop execution, and provide a helpful error message to the user with some suggestion as to what to do.
+>
+> *[🔍 check your answer](_Solutions-3B#detecting-zero-derivative)*
+
+<br>
+
+> ▶️ Modify your code to allow the user to specify the initial guess as the first command-line argument. If unspecified, the initial guess should be left at zero. 
+>
+> *[🔍 check your answer](_Solutions-3B#specifying-the-initial-guess-on-the-command-line)*
+
+<br>
+
+Unfortunately, even with these changes, the program still seems to be stuck... We need to keep debugging! But first, let's have a look at how we could make our lives a little bit easier when debugging in this way.
+
+
+
+Printing out the value of some variable while developing or debugging a program is something that is done so often that it can become cumbersome to add `std::cerr` statements everywhere, only to then delete them again once we have found the issue. To ease the process, it is helpful to add some simple convenience functionality using [function-like preprocessor macros](https://www.geeksforgeeks.org/c/macros-and-its-types-in-c-cpp/) (this is in fact one of the few legitimate uses for such macros). Such macros are a feature of the [preprocessor](https://www.geeksforgeeks.org/c/cc-preprocessors/), and are expanded before the compiler is invoked. We can use this to define this particularly useful macro:
 ```cpp
 #define VAR(x) std::cerr << __FILE__ << ", in " << __func__ << "(), line " << __LINE__  << ": " << #x << " = " << x << "\n"
 ```
-which we can use at any point in the code to print out a given variable:
-```
-    VAR(n);
-    VAR(value);
+which we can then use at any point in the code to print out a given variable, for example:
+```cpp
+  ...
+    x += dx;
+    VAR(x);
+    VAR(dx);
+  } while (dx != 0.0);
+  ...
 ```
 This prints the variable name and its value, but also the exact file, function, and line number at the point we printed it:
 ```sh
-TODO
+@jdtournier ➜ /workspaces/cpp_course_private (main) $ build && ./solve 2
+solve.cpp, in main(), line 21: x = 1.44444
+solve.cpp, in main(), line 22: dx = -0.555556
+solve.cpp, in main(), line 21: x = 0.928872
+solve.cpp, in main(), line 22: dx = -0.515572
+...
 ```
 
 > [!TIP]
 > We recommend you copy the above line into your own projects to help debug your programs from this point on. A good place to insert it is within the `debug.h` header that we will be adding shortly. 
 
 
+Back to debugging our program:
 
-# Adding a verbose mode to our program
+<br>
+
+> ▶️ Use the `VAR()` macro as suggested above, by copying its definition (the `#define` line above) near the top of your program (after the `#include` line, for example). Does this help to figure out what the problem is?
+
+<br>
+
+> [!TIP]
+> To appreciate what the problem is, we need to talk about [machine precision](https://en.wikipedia.org/wiki/Machine_epsilon) and the impact it can have on calculations performed on a computer ([click here for a detailed description of this topic](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html). In our case, the value of $x$ is as close to the true solution as the machine precision will allow, but just far enough that $f(x)$ does not evaluate to zero exactly. This means that the value of $\delta x$ will never be strictly zero, and the algorithm cannot converge. 
+
+One way to fix this problem is to check for changes in the value of `x` *after* we have added `dx`: if there has been no change in `x` *even though `dx` was non-zero*, this must mean that we are as close to the solution as we can get, given the limitations of machine precision.
+
+<br>
+
+> ▶️ Modify the program to terminate when there is no difference between `x` and its previous value. Verify that this does resolve the issue.
+>
+> *[🔍 check your answer](_Solutions-3B#updating-the-convergence-check)*
+
+<br>
+
+
+## Adding a verbose mode to our program
 
 [Verbose mode](https://www.lenovo.com/gb/en/glossary/what-is-verbose-mode/) adds some form of [logging](https://en.wikipedia.org/wiki/Logging_%28computing%29) functionality to your program, which allows you and your users to immediately get detailed information about what your program was doing before it crashed. In many cases, this provides enough information to work out the problem. For your users, this is often the only way they can obtain any information to help them figure out a problem they may be having with your program (since they will rarely be in a position to recompile your code). When users report a problem, most of the time the only course of action is to ask them to run in verbose mode and then send you the output. It is a good idea to ensure your program is capable of running like this and that its verbose output is sufficiently detailed to be useful. 
 
-## Checking for command-line options
+### Checking for command-line options
 
-The best way to enable verbose mode is via a [command-line option]((1A)-Getting-started-with-programming-with-C++#command-line-options): `-v` or `--verbose` are very commonly used for this purpose. The best place to check for the presence of a command-line option is at the very beginning of our `main()` function, before we start processing anything else. To help us with this, we are going to define a function called `check_for_option()`, which is going to check for the presence of a specific option in the argument list, and if found, remove it from the argument list and return `true`:
+The best way to enable verbose mode is via a [command-line option]((1A)-Getting-started-with-programming-with-C++#command-line-options): `-v` or `--verbose` are very commonly used for this purpose. The best place to check for the presence of a command-line option is at the very beginning of our `main()` function, before we start processing anything else. To help us with this, we are going to define a function called `set_verbose_mode()`, which is going to check for the presence of a specific option in the argument list, and if found, remove it from the argument list and set a global variable called `verbose_mode` to `true`:
 ```cpp
+// We define a global variable to specify whether verbose mode is enabled.
+// By default, this should be false.
+bool verbose_mode = false;
+
 // check for presence of option_name in command-line arguments.
-// If found, remove the option from the argument list, and return true.
-// If not, found return false.
-bool check_for_option (const std::string& option_name, int& argc, char* argv[])
+// If found, remove the option from the argument list, and set the verbose_mode global variable to true.
+void set_verbose_mode (int& argc, char* argv[])
 {
-  for (int n = 1; n < argc; n++)
-    if (argv[n] == option_name) {
+  for (int n = 1; n < argc; n++) {
+    if (argv[n] == std::string("-v")) {
       argc--;
+      // shuffle remaining arguments back one place:
       for (int m = n; m < argc; m++)
         argv[m] = argv[m+1];
-      return true;
+      verbose_mode = true;
+      break;
     }
-  return false;
+  }
 }
 ```
 There a few things to note to understand the code above:
-- We are providing the name of the option we are looking for as an argument (`option_name`). This will allow us to re-use this specific function to check for other options if we ever need to at a later stage.
+- We need to convert the `"-v"` C-style string to a `std::string` so that the comparison operator (`==`) behaves as expected (otherwise we will be comparing *pointers*, which will *not* do what we want). 
 - We are passing `argc` by reference, which allows us to *modify* it if necessary (as [explained in an earlier session]((2A)-Functions#pass-by-reference)). We will need this to reduce the number of arguments by one if we encounter the specific option we are looking for. 
 - We are passing `argv` as originally provided to `main()`, which is sufficient for us to modify its contents. This is because `argv` is a *C-style array*, and is passed by *pointer* (as [explained in another earlier session]((2B)-Arrays-and-Standard-Library-containers.md)). 
-- We loop through the argument list starting from 1 (no point in checking `argv[0]`, as this is the name of our command). If the option is encountered, we reduce the argument count (`argc`) by one, we shuffle all the remaining arguments down the list by one position (this happens in the nested loop), and we return `true`.
-- If the option has not been found, we return `false`, leaving the argument list unchanged.
+- We loop through the argument list starting from 1 (no point in checking `argv[0]`, as this is the name of our command). If the option is encountered, we reduce the argument count (`argc`) by one, we shuffle all the remaining arguments down the list by one position (this happens in the nested loop), we set the global variable `verbose_mode` to `true`, and break out of the loop.
 
-This allows us to check for the presence of the specific option we might be expecting, and afterwards still treat the argument list as if the option hadn't been there. This allows the rest of the code to remain unmodified: the first argument is still `argv[1]`, even if in fact we have passed the `-v` option as the first *actual* command-line argument. 
+This allows us to check for the presence of the `-v` option in the argument list, and afterwards still treat the argument list as if the option hadn't been there. This allows the rest of the code to remain unmodified: the first argument is still `argv[1]`, even if in fact we have passed the `-v` option as the first *actual* command-line argument. 
 
 We can use this function within `main()` as follows:
 
 ```cpp
-...
-// We define a global variable to specify whether verbose mode is enabled.
-// By default, this should be false.
-bool verbose_mode = false;
 ...
 
 int main (int argc, char* argv[])
@@ -694,7 +780,9 @@ int main (int argc, char* argv[])
   try {
     // main processing block:
 
-    verbose_mode = check_for_option ("-v", argc, argv);
+    set_verbose_mode (argc, argv);
+
+    // just to check:
     if (verbose_mode)
       std::cerr << "verbose mode enabled\n";
 
@@ -707,7 +795,7 @@ int main (int argc, char* argv[])
 
 <br>
 
-> ▶️ Coming back to the previous `compute_mean` project, modify your code by adding the `check_for_option()` function to your project, and make use of it within your `main()` function to check for the presence of the `-v` option. For now, the simplest approach is to place the function within the `compute_mean.cpp` file, along with the `verbose_mode` global variable definition. Later, we will move it to a more suitable location.
+> ▶️ Coming back to the previous `compute_mean` project, modify your code by adding the `set_verbose_mode()` function to your project, and make use of it within your `main()` function to check for the presence of the `-v` option. For now, the simplest approach is to place the function within the `compute_mean.cpp` file, along with the `verbose_mode` global variable definition. Later, we will move it to a more suitable location.
 > 
 > Verify that your project compiles and runs, and check that the program correctly identifies when it has been provided with the `-v` option. 
 >
@@ -727,7 +815,7 @@ We can now detect when the `-v` option has been provided, and use that to turn o
 
 <br>
 
-> ▶️ Create a new header file called `debug.h`, and move the definition of the `verbose_mode` variable into it. Include this header file in `compute_mean.cpp`. Compile and run your code to make sure it still works. 
+> ▶️ Create a new header file called `debug.h`, and move the definition of the `verbose_mode` variable and the declaration of the `set_verbose_mode()` function into it. Create a new matching `cpp` file called `debug.cpp` and place the *definition* of the `set_verbose_mode()` function into it. Include the `debug.h` header file in `compute_mean.cpp`. 
 
 <br>
 
@@ -737,24 +825,23 @@ It would make sense to print out information about the file we are loading when 
 
 > ▶️ Modify your code to include the `debug.h` header file in your `load_data.cpp` file, and to print out information about the file you're about to load when in verbose mode. Also print out information about the file you have just loaded before returning from your data loading function. 
 >
-> *[🔍 check your answer](_Solutions-3B#checking-for-verbose-mode)*
+> *[🔍 check your answer](_Solutions-3B#using-verbose-mode)*
 
 <br>
 
 > [!TIP]
-> Did you encounter a *multiple definition* error when trying to complete the exercise above? This can be solved in the same way as for functions: using the `inline` keyword &ndash; see below:
+> Did you encounter a *multiple definition* error when trying to complete the exercises above? This can be solved in the same way as for functions: using the `inline` keyword &ndash; see below:
 
-## Inline variables
+
+### Inline variables
 
 In C++, global variables must also meet the [one definition rule](https://en.wikipedia.org/wiki/One_Definition_Rule): a global variable should only be *defined* once throughout the entire program (though it can be declared multiple times, as long as the declarations are all identical) &ndash; unless it is also declared `inline`:
 
 **`debug.h`**:
 ```cpp
-#pragma once
-
-// We define a global variable to specify whether verbose mode is enabled.
-// By default, this should be false.
+...
 inline bool verbose_mode = false;
+...
 ```
 
 > [!NOTE]
@@ -765,6 +852,7 @@ inline bool verbose_mode = false;
 > #pragma once
 >
 > extern bool verbose_mode;
+> ...
 >```
 >
 > **`debug.cpp`**:
@@ -772,22 +860,32 @@ inline bool verbose_mode = false;
 > #include "debug.h"
 > 
 > bool verbose_mode = false;
+> ...
 > ```
 >
 > While this is an option, using `inline` is simpler and cleaner, and is the recommended approach here.
 
 
-## Adding a convenience logging function
+### Adding a convenience logging function
 
 To ease the process of printing logging information when verbose mode is enabled, it makes sense to define a convenience function to avoid having `if (verbose_mode)` statements everywhere:
 
 <br>
 
-> ▶️ Add a function called `log()` to your `debug.h` header file taking a single argument of type `std::string`, which will print the text provided to `std::cerr` with a leading `[DEBUG]` prefix, **if** verbose mode is enabled. 
+> ▶️ Add a function called `log()` to your `debug.h` header file taking a single argument of type `std::string`, which will print the text provided to `std::cerr` with a leading `[DEBUG]` prefix, but *only* if verbose mode is enabled. 
 > 
-> In this case, it makes sense to declare this function `inline`, since most of the time our program will not be running in debug mode, and the function should essentially do nothing. If the compiler can inline our function, the only overhead will be a simple `if` statement, rather than a full-blown function call.
+> In this case, it makes sense to declare this function `inline`, since most of the time our program will not be running in debug mode, and the function should essentially do nothing. If the compiler can inline our function, the only runtime performance overhead will be a simple `if` statement, rather than a full-blown function call.
 >
 > *[🔍 check your answer](_Solutions-3B#convenience-logging-function)*
+
+<br>
+
+## Plotting data
+
+When working with signals, it is often very useful to plot vectors of numbers, rather than printing the values to terminal. Unfortunately, plotting data is not trivial in C++: there is no standard functionality to do this. There are many external libraries that can be used for this. Unfortunately, most of them are much more complex than we can cover on this course. Many of them are also platform-specific, and will only work on a specific operating system. To keep things simple, we have produced a very simple, header-only library that provides just the functionality we need: the [terminal_graphics library](https://github.com/jdtournier/terminal_graphics).
+
+### Using external libraries
+
 
 
 
