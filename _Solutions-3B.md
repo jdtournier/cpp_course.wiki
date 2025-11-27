@@ -366,7 +366,6 @@ int main(int argc, char* argv[])
                                 "Maybe try a different initial guess?");
     dx = -eval_function (x) / dfx;
     x += dx;
-    VAR(x);
   } while (xp != x);
 
   std::cout << "solution is at x = " << x << "\n";
@@ -451,7 +450,7 @@ int main (int argc, char* argv[])
 
 
 
-### Checking for verbose mode
+### Using verbose mode
 
 **`debug.h`**:
 ```cpp
@@ -460,6 +459,31 @@ int main (int argc, char* argv[])
 // We define a global variable to specify whether verbose mode is enabled.
 // By default, this should be false.
 inline bool verbose_mode = false;
+
+// check for presence of option_name in command-line arguments.
+// If found, remove the option from the argument list, and set the verbose_mode global variable to true.
+void set_verbose_mode (int& argc, char* argv[]);
+```
+
+
+**`debug.cpp`**:
+```cpp
+#include <string>
+#include "debug.h"
+
+void set_verbose_mode (int& argc, char* argv[])
+{
+  for (int n = 1; n < argc; n++) {
+    if (argv[n] == std::string("-v")) {
+      argc--;
+      // shuffle remaining arguments back one place:
+      for (int m = n; m < argc; m++)
+        argv[m] = argv[m+1];
+      verbose_mode = true;
+      break;
+    }
+  }
+}
 ```
 
 **`compute_mean.cpp`**:
@@ -471,38 +495,15 @@ inline bool verbose_mode = false;
 #include "load_data.h"
 #include "stats.h"
 
-// check for presence of option_name in command-line arguments.
-// If found, remove the option from the argument list, and return true.
-// If not found, return false.
-// Note that this function will modify argc & argv if the option is found
-bool check_for_option (const std::string& option_name, int& argc, char* argv[])
-{
-  for (int n = 1; n < argc; n++)
-    if (argv[n] == option_name) {
-      // We remove the option from the list, which means one less argument:
-      argc--;  
-      // Shift all remaining arguments back one position in the list, 
-      // overwriting the option we just matched in the process:
-      for (int m = n; m < argc; m++)
-        argv[m] = argv[m+1];
-
-      return true;
-    }
-  return false;
-}
-
-
 
 int main (int argc, char* argv[])
 {
   try {
     // main processing block:
 
-    verbose_mode = check_for_option ("-v", argc, argv);
-    if (verbose_mode)
-      std::cerr << "running in verbose mode\n";
+    set_verbose_mode (argc, argv);
 
-   if (argc < 2)
+    if (argc < 2)
       throw std::out_of_range ("expected at least one argument for filename of input file");
 
     auto data = load_patient_data (argv[1]);
@@ -601,6 +602,10 @@ std::vector<std::vector<float>> load_patient_data (const std::string& filename)
 // By default, this should be false.
 inline bool verbose_mode = false;
 
+// check for presence of option_name in command-line arguments.
+// If found, remove the option from the argument list, and set the verbose_mode global variable to true.
+void set_verbose_mode (int& argc, char* argv[]);
+
 inline void log (const std::string& text)
 {
   if (verbose_mode)
@@ -659,5 +664,113 @@ std::vector<std::vector<float>> load_patient_data (const std::string& filename)
   log ("found " + std::to_string(data.size()) + " patients in file \"" + filename + "\"");
 
   return data;
+}
+```
+
+
+### Plot patient data
+
+```cpp
+#include <iostream>
+#include <stdexcept>
+#include <terminal_graphics.h>
+
+#include "debug.h"
+#include "load_data.h"
+#include "stats.h"
+
+
+int main (int argc, char* argv[])
+{
+  try {
+    // main processing block:
+
+    set_verbose_mode (argc, argv);
+
+    if (argc < 2)
+      throw std::out_of_range ("expected at least one argument for filename of input file");
+
+    auto data = load_patient_data (argv[1]);
+
+    for (const auto& pat : data)
+      std::cout << compute_mean (pat) << " ± " << compute_stddev (pat) << "\n";
+
+    TG::plot().add_line (data[0]);
+
+    // end of main processing block
+  }
+  catch (std::out_of_range& err) {
+    // not enough arguments provided: print out command usage instead:
+    std::cerr << "Invalid number of arguments. Command usage:\n\n    " << argv[0] << " input_file\n\n";
+    return 1;
+  }
+  catch (std::exception& err) {
+    // if any exceptions were thrown, we can handle them here:
+    std::cerr << "ERROR: " << err.what() << " - aborting\n";
+    return 1;
+  }
+  catch (...) { // <- the catch-all handler
+    std::cerr << "ERROR: exception of unknown type was thrown - aborting\n";
+    return 1;
+  }
+
+  return 0;
+}
+```
+
+
+### Plot all patient data
+
+```cpp
+#include <iostream>
+#include <stdexcept>
+#include <terminal_graphics.h>
+
+#include "debug.h"
+#include "load_data.h"
+#include "stats.h"
+
+
+int main (int argc, char* argv[])
+{
+  try {
+    // main processing block:
+
+    set_verbose_mode (argc, argv);
+
+    if (argc < 2)
+      throw std::out_of_range ("expected at least one argument for filename of input file");
+
+    auto data = load_patient_data (argv[1]);
+
+    for (const auto& pat : data)
+      std::cout << compute_mean (pat) << " ± " << compute_stddev (pat) << "\n";
+
+    TG::plot()
+        .set_ylim (70, 130)
+        .add_line (data[0],2)
+        .add_line (data[1],3)
+        .add_line (data[2],4)
+        .add_line (data[3],5)
+        .add_line (data[4],6);
+
+    // end of main processing block
+  }
+  catch (std::out_of_range& err) {
+    // not enough arguments provided: print out command usage instead:
+    std::cerr << "Invalid number of arguments. Command usage:\n\n    " << argv[0] << " input_file\n\n";
+    return 1;
+  }
+  catch (std::exception& err) {
+    // if any exceptions were thrown, we can handle them here:
+    std::cerr << "ERROR: " << err.what() << " - aborting\n";
+    return 1;
+  }
+  catch (...) { // <- the catch-all handler
+    std::cerr << "ERROR: exception of unknown type was thrown - aborting\n";
+    return 1;
+  }
+
+  return 0;
 }
 ```

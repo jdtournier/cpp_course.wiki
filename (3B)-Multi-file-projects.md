@@ -638,7 +638,7 @@ int main()
 <br>
 
 > [!TIP]
-> When a program is not responding or misbehaving, you can use [Ctrl-C keyboard sequence](https://itsfoss.com/stop-program-linux-terminal/) to *interrupt* it. You will often need to do this, so it's a good idea to get familiar with this!
+> When a program is not responding or misbehaving, you can use the [Ctrl-C keyboard sequence](https://itsfoss.com/stop-program-linux-terminal/) to *interrupt* it. You will often need to do this, so it's a good idea to get familiar with this!
 
 To understand what is going on, we can start by adding statements to print out the values within the loop:
 ```cpp
@@ -669,7 +669,7 @@ You'll note that your program is stuck in a loop and keeps printing values to th
 
 <br>
 
-> ▶️ Having identified the issue, modify your code to detect such cases, stop execution, and provide a helpful error message to the user with some suggestion as to what to do.
+> ▶️ Having identified the issue, modify your code to detect when this issue is going to happen, in which case it should stop execution and provide a helpful error message to the user with some suggestion as to what to do.
 >
 > *[🔍 check your answer](_Solutions-3B#detecting-zero-derivative)*
 
@@ -685,7 +685,7 @@ Unfortunately, even with these changes, the program still seems to be stuck... W
 
 
 
-Printing out the value of some variable while developing or debugging a program is something that is done so often that it can become cumbersome to add `std::cerr` statements everywhere, only to then delete them again once we have found the issue. To ease the process, it is helpful to add some simple convenience functionality using [function-like preprocessor macros](https://www.geeksforgeeks.org/c/macros-and-its-types-in-c-cpp/) (this is in fact one of the few legitimate uses for such macros). Such macros are a feature of the [preprocessor](https://www.geeksforgeeks.org/c/cc-preprocessors/), and are expanded before the compiler is invoked. We can use this to define this particularly useful macro:
+Printing out the value of some variable while developing or debugging a program is something that is done so often that it can become cumbersome to add `std::cerr` statements everywhere, only to then delete them again once we have found the issue. To ease the process, it is helpful to add some simple convenience functionality using [function-like preprocessor macros](https://www.geeksforgeeks.org/c/macros-and-its-types-in-c-cpp/) (this is in fact one of the few remaining legitimate uses for such macros). Such macros are a feature of the [preprocessor](https://www.geeksforgeeks.org/c/cc-preprocessors/), and are expanded before the compiler is invoked. Macros originate from the introduction of the C preprocessor back in 1973 (!), and are generally considered outdated and are strongly discouraged in modern C++. However, they do allow us to define this particularly useful macro:
 ```cpp
 #define VAR(x) std::cerr << __FILE__ << ", in " << __func__ << "(), line " << __LINE__  << ": " << #x << " = " << x << "\n"
 ```
@@ -698,7 +698,7 @@ which we can then use at any point in the code to print out a given variable, fo
   } while (dx != 0.0);
   ...
 ```
-This prints the variable name and its value, but also the exact file, function, and line number at the point we printed it:
+This prints the variable name and its value, but also the exact file, function, and line number at the point we printed it, which allows us to also *trace* execution through our program:
 ```sh
 @jdtournier ➜ /workspaces/cpp_course_private (main) $ build && ./solve 2
 solve.cpp, in main(), line 21: x = 1.44444
@@ -721,7 +721,7 @@ Back to debugging our program:
 <br>
 
 > [!TIP]
-> To appreciate what the problem is, we need to talk about [machine precision](https://en.wikipedia.org/wiki/Machine_epsilon) and the impact it can have on calculations performed on a computer ([click here for a detailed description of this topic](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html). In our case, the value of $x$ is as close to the true solution as the machine precision will allow, but just far enough that $f(x)$ does not evaluate to zero exactly. This means that the value of $\delta x$ will never be strictly zero, and the algorithm cannot converge. 
+> To appreciate what the problem is, we need to talk about [machine precision](https://en.wikipedia.org/wiki/Machine_epsilon) and the impact it can have on calculations as performed on a computer ([click here for a detailed description of this topic](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)). In our case, the value of $x$ is as close to the true solution as the machine precision will allow, but just far enough that $f(x)$ does not evaluate to zero exactly. This means that the value of $\delta x$ will never be strictly zero, and the algorithm cannot converge. 
 
 One way to fix this problem is to check for changes in the value of `x` *after* we have added `dx`: if there has been no change in `x` *even though `dx` was non-zero*, this must mean that we are as close to the solution as we can get, given the limitations of machine precision.
 
@@ -886,6 +886,92 @@ When working with signals, it is often very useful to plot vectors of numbers, r
 
 ### Using external libraries
 
+Before we start using the [terminal_graphics library](https://github.com/jdtournier/terminal_graphics), it is worth explaining what we mean by *external libraries*. 
+
+We often need to perform certain tasks for which code already exists. For example, we may wish to perform matrix multiplications, or perform Fourier transforms. We could write the code to do all of this ourselves, but that is rarely a good use of our time &ndash; and often, it is simply not possible, or at best highly impractical. For example, it is [remarkably difficult to write efficient code for matrix multiplications](https://gist.github.com/nadavrot/5b35d44e8ba3dd718e595e40184d03f0) &ndash; and what if we need to solve more complex matrix problems, involving matrix inversions, etc?
+
+In such cases, it is much better to use an external, well-maintained library, written by experts:
+- it saves us time
+- it means (a lot) fewer bugs
+- less code for us to maintain, document, etc
+- other developpers will likely already be familiar with well-known libraries
+- ... and it often means we can do something that we simply wouldn't be able to do otherwise!
+
+Libraries come in many formats, but will typically fall into one of the following categories:
+
+#### [Header-only libraries](https://en.wikipedia.org/wiki/Header-only)
+
+This is the simplest form. The library consists only of a set of header files. To use such a library, we only need to `#include` the appropriate header in our own code, and compile and link as before.
+
+#### [Static libraries](https://en.wikipedia.org/wiki/Static_library)
+
+In this case, the library consists of a set of header files, and a *static archive* file. This archive file is essentially formed by merging multiple object files together into a single file, typically with the suffix `.a`. To use it, we only need to:
+  - `#include` the appropriate header in our own code and compile.
+  - inform the linker to include the archive file when linking, along with our project's object files.
+
+#### [Shared (dynamic) libraries](https://en.wikipedia.org/wiki/Shared_library)
+
+In this case, the library consists of a set of header files, and a *shared library* file. This shared library file is also formed by merging multiple object files into a single file, but in this case the object files need to be produced using additional compiler options to allow them to be linked into our program at runtime. These library typically have with the suffix `.dll` (Windows), `.dylib` (macOS), or `.so` (Unix/Linux). To use them, we now need to:
+  - `#include` the appropriate header in our own code and compile.
+  - inform the linker to include the dynamic library file when linking, along with our project's object files.
+  - ensure the dynamic library is available in the expected location at
+    run-time on the target system.
+
+With dynamic libraries, the executable *does not contain the functionality* provided by the library. Instead, when we launch our program, the operating system will need to locate all the shared library files that our program requires, and load them into our program before our program can be started. This means that if we wish to deploy our program on other computers, we need to make sure the required shared libraries are also installed and available on those systems, otherwise the program will not run!
+
+This differs from header-only and static libraries, where all the required functions from these libraries has already been included into our executable: the libraries are no longer required after we have built our program, and do not need to be installed on the system where our program will run.
+
+
+### The terminal_graphics library
+
+We would like to plot the data we are operating on, so we can verify that it has been loaded correctly, or the operation we have just performed has been applied correctly, etc. One way to do this is to output the data to file, and display it using a different program. For example, we could write the values to a file, load that file in Matlab or Excel, and plot it from there. But that can rapidly become cumbersome. Thankfully, we can use our [terminal_graphics library](https://github.com/jdtournier/terminal_graphics) instead.
+
+This library consists of a single header, which has already been installed on the systems you are using on this course. All we need to do is to `#include <terminal_graphics.h>`, and then invoke plotting commands as required. 
+
+For now, we are going to stick to plotting vectors of data, which can be done using the `TG::plot()` statement and related functionality. You can refer to the [online documentation](https://jdtournier.github.io/terminal_graphics/) for additional details. However, the following examples will hopefully illustrate the main features.
+
+We can plot a `std::vector` of data with this line:
+```cpp
+TG::plot().add_line (vec);
+```
+
+<br>
+
+> ▶️ Modify the code we have been working on so far to plot the data for the first patient in the file.
+>
+> *[🔍 check your answer](_Solutions-3B#plot-patient-data)*
+
+<br>
+
+We can provide arguments to the main `TG::plot()` call to provide the size of the plotting area, in pixels:
+```cpp
+TG::plot(800,256).add_line (vec);
+```
+We can also add more lines to the plot with additional `.add_line()` calls:
+```cpp
+TG::plot(800,256).add_line(vec).add_line(vec2,3);
+```
+The `.add_line()` call accepts additional arguments to set the colour and other attributes if necessary. The colours are *indexed*: 0 for the background colour, 1 for the colour of the axes and text, 2 for the default plot colour, and higher numbers represent different colours. 
+
+We can also set the *limits* on the axes using the `.set_xlim()` and `.set_ylim()` methods, which should be called before any of the `.add_lines()` calls.
+```cpp
+TG::plot (800,256)
+  .set_ylim (80, 120)
+  .add_line (vec)
+  .add_line (vec2,3);
+```
+
+By default, the limits are set based on the first line plotted, which may not be suitable for the subsequent lines.
+
+<br>
+
+> ▶️ Modify the plotting call to also plot the data for all the other patients in the file.
+>
+> *[🔍 check your answer](_Solutions-3B#plot-all-patient-data)*
+
+<br>
+
+There are many more options available in this library. Take a look at [the demo code](https://github.com/jdtournier/terminal_graphics/blob/main/demo.cpp), or the [online documentation](https://jdtournier.github.io/terminal_graphics/) if necessary.
 
 
 
