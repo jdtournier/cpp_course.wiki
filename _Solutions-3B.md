@@ -670,6 +670,7 @@ std::vector<std::vector<float>> load_patient_data (const std::string& filename)
 
 ### Plot patient data
 
+**`compute_mean.cpp`**:
 ```cpp
 #include <iostream>
 #include <stdexcept>
@@ -721,6 +722,7 @@ int main (int argc, char* argv[])
 
 ### Plot all patient data
 
+**`compute_mean.cpp`**:
 ```cpp
 #include <iostream>
 #include <stdexcept>
@@ -774,3 +776,161 @@ int main (int argc, char* argv[])
   return 0;
 }
 ```
+
+
+### Adding the debug namespace
+
+**`debug.h`**:
+```cpp
+#pragma once
+
+#include <iostream>
+#include <string>
+
+namespace debug {
+
+  inline bool verbose_mode = false;
+
+  void set_verbose_mode (int& argc, char* argv[]);
+
+  inline void log (const std::string& text)
+  {
+    if (verbose_mode)
+      std::cerr << "[DEBUG] " << text << "\n";
+  }
+
+}
+```
+
+**`debug.cpp`**:
+```cpp
+#include <string>
+#include "debug.h"
+
+namespace debug {
+
+  void set_verbose_mode (int& argc, char* argv[])
+  {
+    for (int n = 1; n < argc; n++) {
+      if (argv[n] == std::string("-v")) {
+        argc--;
+        // shuffle remaining arguments back one place:
+        for (int m = n; m < argc; m++)
+          argv[m] = argv[m+1];
+        verbose_mode = true;
+        break;
+      }
+    }
+  }
+
+}
+```
+
+**`compute_mean.cpp`**:
+```cpp
+#include <iostream>
+#include <stdexcept>
+#include <terminal_graphics.h>
+
+#include "debug.h"
+#include "load_data.h"
+#include "stats.h"
+
+
+int main (int argc, char* argv[])
+{
+  try {
+    // main processing block:
+
+    debug::set_verbose_mode (argc, argv);
+
+    if (argc < 2)
+      throw std::out_of_range ("expected at least one argument for filename of input file");
+
+    auto data = load_patient_data (argv[1]);
+
+    for (const auto& pat : data)
+      std::cout << compute_mean (pat) << " ± " << compute_stddev (pat) << "\n";
+
+    TG::plot()
+        .set_ylim (70, 130)
+        .add_line (data[0],2)
+        .add_line (data[1],3)
+        .add_line (data[2],4)
+        .add_line (data[3],5)
+        .add_line (data[4],6);
+
+    // end of main processing block
+  }
+  catch (std::out_of_range& err) {
+    // not enough arguments provided: print out command usage instead:
+    std::cerr << "Invalid number of arguments. Command usage:\n\n    " << argv[0] << " input_file\n\n";
+    return 1;
+  }
+  catch (std::exception& err) {
+    // if any exceptions were thrown, we can handle them here:
+    std::cerr << "ERROR: " << err.what() << " - aborting\n";
+    return 1;
+  }
+  catch (...) { // <- the catch-all handler
+    std::cerr << "ERROR: exception of unknown type was thrown - aborting\n";
+    return 1;
+  }
+
+  return 0;
+}
+```
+
+**`load_data.cpp`**:
+```cpp
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <vector>
+#include <stdexcept>
+
+#include "debug.h"
+#include "load_data.h"
+
+std::vector<std::vector<float>> load_patient_data (const std::string& filename)
+{
+  debug::log ("loading file \"" + filename + "\"...");
+
+  std::ifstream infile (filename);
+  if (!infile)
+    throw std::runtime_error ("failed to open file \"" + filename + "\" for reading");
+
+  int n = 0;
+  std::string line;
+  std::vector<std::vector<float>> data;
+  while (std::getline (infile, line)) {
+    std::istringstream line_stream (line);
+
+    std::string patient_ID;
+    line_stream >> patient_ID;
+
+    // ignore blank lines:
+    if (!line_stream)
+      continue;
+
+    std::vector<float> pat_data;
+    float value;
+    while (line_stream >> value)
+      pat_data.push_back (value);
+
+    if (pat_data.empty())
+      throw std::runtime_error ("no data for patient \"" + patient_ID + "\"");
+
+    data.push_back (pat_data);
+  }
+
+  if (data.empty())
+    throw std::runtime_error ("file \"" + filename + "\" contains no usable data");
+
+  debug::log ("found " + std::to_string(data.size()) + " patients in file \"" + filename + "\"");
+
+  return data;
+}
+```
+

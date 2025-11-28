@@ -337,16 +337,22 @@ In practice, the typical process to build a multi-file project is the following:
 - We *link* the resulting object files together to generate the final *executable*. This process involves tracking all the references to the different functions used, making sure their implementations can all be found among the various objects and libraries, and producing the final executable. 
 
 > [!Note]
-> During the *link* stage, we may also link our code with external (static or dynamic) libraries (we will not cover this in great detail, interested readers can [read up on this online](https://www.geeksforgeeks.org/static-and-dynamic-linking-in-operating-systems/))
+> During the *link* stage, we may also link our code with external (static or dynamic) libraries (we will not cover this in great detail, interested readers can [read up on this online](https://www.geeksforgeeks.org/static-and-dynamic-linking-in-operating-systems/)).
 
 The following diagram illustrates the process of compiling and linking for our project:
 
 ![the compile and link process](assets/compile_link.png)
 
-
 Why bother when this could all be done with one command? The advantage of building our project this way is that each compile task can be done independently in parallel: this allows for *much* faster builds for large projects. 
 
 Moreover, each of these tasks only needs to be performed if there has been a change in its inputs. For example, if we edit `load_data.cpp`, we do not need to re-compile `compute_mean.cpp`: one does not include the other. This allows for *incremental builds*: the only files we need re-generate are those whose inputs have been modified. This can save huge amounts of time when working on large projects, as it greatly cuts down the time between making an edit to the code and being able to test it.
+
+## The translation unit
+
+You'll note that each compile task has knowledge of the specific `cpp` file that it is compiling, *and* any header files it might have included &ndash; and any header files *they* might have included, and so on. What happens behind the scenes is that the input files are collated together by the [preprocessor](https://www.geeksforgeeks.org/c/cc-preprocessors/) before being fed to the compiler proper, by expanding all the `#include` directives (amongst other things). This combined preprocessor output is called a [translation unit](https://en.wikipedia.org/wiki/Translation_unit_%28programming%29), and consitutes the fundamental unit of processing for each independent run of the compiler. 
+
+Understanding what goes into each translation unit makes it much easier to figure out what is going on when things go wrong.
+
 
 
 ## Commands to compile & link
@@ -882,9 +888,12 @@ To ease the process of printing logging information when verbose mode is enabled
 
 ## Plotting data
 
-When working with signals, it is often very useful to plot vectors of numbers, rather than printing the values to terminal. Unfortunately, plotting data is not trivial in C++: there is no standard functionality to do this. There are many external libraries that can be used for this. Unfortunately, most of them are much more complex than we can cover on this course. Many of them are also platform-specific, and will only work on a specific operating system. To keep things simple, we have produced a very simple, header-only library that provides just the functionality we need: the [terminal_graphics library](https://github.com/jdtournier/terminal_graphics).
+When working with signals, it is often very useful to plot vectors of numbers, rather than printing the values to terminal. Unfortunately, plotting data is not trivial in C++: there is no standard functionality to do this. There are [many external libraries](https://en.wikipedia.org/wiki/List_of_platform-independent_GUI_libraries) that can be used for this &ndash; and none that will work in the specific cloud-based environment we are using on this course. Moreover, most of them are far too complex for this course. Many of them are also platform-specific, and will only work on a specific operating system. To keep things simple, we have produced a very simple, header-only library that provides just the functionality we need: the [terminal_graphics library](https://github.com/jdtournier/terminal_graphics).
 
 ### Using external libraries
+
+> [!NOTE]
+> This section is included for completeness. You will not need to know any of this on this course &ndash; but it is very useful information, whether you use C++ or not!
 
 Before we start using the [terminal_graphics library](https://github.com/jdtournier/terminal_graphics), it is worth explaining what we mean by *external libraries*. 
 
@@ -943,6 +952,10 @@ TG::plot().add_line (vec);
 
 <br>
 
+This is what the above exercise should produce:
+
+![terminal graphics, single line](assets/single_plot.png)
+
 We can provide arguments to the main `TG::plot()` call to provide the size of the plotting area, in pixels:
 ```cpp
 TG::plot(800,256).add_line (vec);
@@ -971,121 +984,119 @@ By default, the limits are set based on the first line plotted, which may not be
 
 <br>
 
+This is what the above exercise should produce:
+
+![terminal graphics, multiple lines](assets/multi_plot.png)
+
 There are many more options available in this library. Take a look at [the demo code](https://github.com/jdtournier/terminal_graphics/blob/main/demo.cpp), or the [online documentation](https://jdtournier.github.io/terminal_graphics/) if necessary.
 
 
 
 # C++ namespaces
 
-[Name collisions](https://en.wikipedia.org/wiki/Name_collision) are a general
-problem in computing. Many projects will rely on functionality provided by
-other projects, and even within a single project, one part of the code will
-rely on functionality provided by some other part of the code. This makes it
-difficult to avoid using the same names across different projects!
+You will have noticed that whenever we have used functionality from the C++ standard library, the objects and functions have had the prefix `std::`. And in the previous section, all the functionality provided by the `terminal_graphics` library has been prefixed with `TG::`. These are *C++ namespaces*. 
 
-We can minimise the problem by avoiding global variables. But this doesn't help
-with *functions*: regular functions are all declared at global scope! How do we
-avoid naming collisions for large projects, especially when they rely on
-functions included from other projects? This is where [C++
-namespaces](https://www.geeksforgeeks.org/cpp/namespace-in-c/) can help. 
+## Why do we need namespaces?
 
-A namespace is essentially a named scope for your function and variable
-declarations. We have already been using a namespace from the start: the `std`
-namespace. This namespace is where all the functionality provided by the C++
-standard is declared. For example, these are both declared within the `std` namespace:
+[Name collisions](https://en.wikipedia.org/wiki/Name_collision) are a general problem in computing. Many projects will rely on functionality provided by other projects, and even within a single project, one part of the code will rely on functionality provided by some other part of the code. This makes it difficult to avoid using the same names across different projects!
+
+We can minimise the problem by avoiding global variables. But this doesn't help with *functions*: regular functions are all declared at global scope! How do we avoid naming collisions for large projects, especially when they rely on functions included from other projects? This is where [C++ namespaces](https://www.geeksforgeeks.org/cpp/namespace-in-c/) can help. 
+
+## How does a namespace work?
+
+A namespace is essentially a *named scope* for your function and variable declarations. We have already been using a namespace from the start: the `std` namespace. This namespace is where all the functionality provided by the C++ standard is declared. For example, these are both declared within the `std` namespace:
 - **`std::vector`:** the `vector` class (a type) declared within the `std` namespace
 - **`std::cout`:** a variable (actually of type `std::ostream`) called `cout` declared within the `std` namespace
 
-Accessing members of a namespace is done with the [*scope resolution
-  operator*](https://www.geeksforgeeks.org/scope-resolution-operator-in-c/)
-(`::`). This operator signifies that the element on the right-hand side is part of
-the element on the left-hand side: `std::vector` can be read as "the `vector`
-type within the `std` namespace.
+Accessing members of a namespace is done with the [*scope resolution   operator*](https://www.geeksforgeeks.org/scope-resolution-operator-in-c/) (`::`). This operator signifies that the element on the right-hand side is part of the element on the left-hand side: `std::vector` can be read as "the `vector` type within the `std` namespace.
 
+The main purpose of C++ namespaces is to avoid name collisions. For example, we may very well want to declare a variable or function called `count` &ndash; but there is already a [C++ STL `count()` algorithm](https://www.geeksforgeeks.org/std-count-cpp-stl/)! Thankfully, it is declared within the `std` namespace: we can declare our variable or function `count` without the risk of name collisions with `std::count()`!
 
-The main purpose of C++ namespace is to avoid name collisions, but more
-importantly to organise your code into logical units. For example, we may very
-well want to declare a variable or function called `count` &ndash; but there is
-already a [C++ STL `count()`
-algorithm](https://www.geeksforgeeks.org/std-count-cpp-stl/)! Thankfully, it is
-declared within the `std` namespace: we can declare our variable or function
-`count` without the risk of name collisions with `std::count()`!
+But perhaps more importantly, namespaces can be used to organise your code into logical units. You can think of them as *folders* for your functions. Using the example above, you can see how many different parts of your code may end up needing to define something like a `count()` function. If we place each one within its corresponding namespace, we can have as many versions of the `count()` function as we have namespaces, and refer to each uniquely as `std::count()`, `stats::count()`, `payroll::count()`, etc (assuming the `stats` and `payroll` namespaces have been defined). We can define these without worrying about naming conflicts in case this function has already been declared elsewhere, because we are declaring it as part of our own namespace.
 
-### Declaring namespaces
+## Declaring namespaces
 
-Declaring variables or functions within a namespace is simply a matter of
-declaring them *within the scope of our namespace*. For example:
+Declaring variables or functions within a namespace is simply a matter of declaring them *within the scope of our namespace*. This also implicitly declares the namespace if it hadn't already been encountered.
+
+For example:
 ```cpp
+#pragma once
+
+#include <iostream>
+#include <string>
+
 namespace debug {
 
-  bool verbose = false;
+  inline bool verbose_mode = false;
+
+  void set_verbose_mode (int& argc, char* argv[]);
+
+  inline void log (const std::string& text)
+  {
+    if (verbose_mode)
+      std::cerr << "[DEBUG] " << text << "\n";
+  }
+
+}
+```
+And that's it! The global variable `verbose_mode` is now within the `debug` namespace, as are the `set_verbose_mode()` and `log()` functions.
 
 
+## Working with namespaces
 
-### Working with namespaces
+Any code declared within the same namespace can access other variables and functions within that namespace directly. This means our `log()` function can still use `verbose_mode` without modification. 
 
-Any code also declared within our `debug` namespace can already access our
-`verbose` variable directly. When accessing our variable outside of the
-`debug` namespace, we can refer to it using its *fully qualified name*:
+However, when accessing our variable or function from *outside* of the `debug` namespace, we can refer to it using its *fully qualified name*:
 ```cpp
-if (debug::verbose)
+  ...
+  debug::log ("something happened");
   ...
 ```
-Alternatively, we can selectively bring one identifier (variable or function)
-into the current scope with the `using` declaration:
+
+<br>
+
+>▶️ Modify your `debug.h` header file as above. Now make any further changes to your code necessary for your program to compile and run correctly.
+>
+> *[🔍 check your answer](_Solutions-3B#adding-the-debug-namespace)*
+
+<br>
+
+There are however other ways to interact with namespaces. We can selectively bring one identifier (variable or function) into the current scope with the `using` declaration:
 ```cpp
-using debug::verbose;
+using debug::log;
 
 ...
 
-if (verbose)
-  ...
+log ("something happened");
+...
 ```
 
-We can also bring *all* identifiers declared in a namespace into the current
-scope with the `using namespace` directive: 
+We can also bring *all* identifiers declared in a namespace into the current scope with the `using namespace` directive: 
 ```cpp
 using namespace debug;
 
 ...
 
-if (verbose)
-  ...
+log ("something happened");
+...
 ```
 
 > [!WARNING]
-> In practice, the `using namespace` directive is **strongly discouraged**: it
-> bring *everything* from that namespace into the current scope, *including*
-> variables or functions you might not have known about! This negates the name
-> collision benefits that C++ namespaces were meant to address!
+> In practice, the `using namespace` directive is **strongly discouraged**: it bring *everything* from that namespace into the current scope, *including* variables or functions you might not have known about! This negates the name collision benefits that C++ namespaces were meant to address!
 >
-> It is particularly bad practice to make use of `using namespace` directives
-> at *global scope* within *header files*. It is acceptable to use `using
-> namespace` within your own `cpp` files, but it would still not be considered
-> good practice! 
+> It is particularly bad practice to make use of `using namespace` directives at *global scope* within *header files*. It is acceptable to use `using namespace` within your own `cpp` files, but it would still not be considered good practice! 
 > 
-> However, header files are supposed to be used by other code!  Any such global
-> declaration will *pollute* the namespace of any code that `#include`s your
-> header. This will affect the entire *translation unit* from the point your
-> header is `#include`d, and this can lead to problems due to unexpected naming
-> conflicts.
+> However, header files are supposed to be used by other code!  Any such global declaration will *pollute* the namespace of any code that `#include`s your header. This will affect the entire [translation unit](https://en.wikipedia.org/wiki/Translation_unit_%28programming%29) from the point your header is `#include`d, and this can lead to problems due to unexpected naming conflicts.
 
 
-The general recommendation is therefore to avoid the `using namespace`
-directive &ndash; especially at *global scope*.  It is much better to use the
-fully qualified name, or if it really helps code readability, use the selective
-`using` declaration for the specific identifiers you need. However, if you
-really must use it, make sure to only use at *function* or *block* scope, where
-it can't leak into the global scope of your program.
+The general recommendation is to avoid the `using namespace` directive &ndash; especially at *global scope*.  It is much better to use the fully qualified name, or if it really helps code readability, use the selective `using` declaration for the specific identifiers you need. However, if you really must use it, make sure to only use at *function* or *block* scope, where it can't leak into the global scope of your program.
 
 > [!NOTE]
-> In spite of the general recommendation to avoid blanket `using namespace`
-> directives, you will find that many (if not most) C++ tutorials make use of
-> this directive from the very beginning, starting at 'hello world':
+> In spite of the general recommendation to avoid blanket `using namespace` directives in any serious project, you will find that many (if not most) C++ tutorials make use of this directive from the very beginning, starting at 'hello world':
 > ```cpp
 > #include <iostream>
 >
-> *using namespace std;
+> using namespace std;
 >
 > int main() {
 >   cout << "Hello World!\n";
@@ -1093,19 +1104,32 @@ it can't leak into the global scope of your program.
 > }
 > ```
 >
-> This brings *everything* declared within the `std` namespace into the
-> *global* scope. This does help to keep the code cleaner by avoiding the need
-> for `std::` as a prefix for `std::cerr`, `std::vector`, `std::string`, etc.
-> This makes it a bit easier when getting started with C++, but given that [its
-> use is considered bad
-> practice](https://www.geeksforgeeks.org/using-namespace-std-considered-bad-practice/),
-> we have decided not to use it on this course to avoid picking up bad habits.
+> This brings *everything* declared within the `std` namespace into the *global* scope. This does help to keep the code cleaner by avoiding the need for `std::` as a prefix for `std::cerr`, `std::vector`, `std::string`, etc.  This makes it a bit easier when getting started with C++, but given that [its use is considered bad practice](https://www.geeksforgeeks.org/using-namespace-std-considered-bad-practice/), we have decided not to use it on this course to avoid picking up bad habits.
 
 
+# Summary
+
+- For any serious project, the code will need to be split up over multiple files
+  - files can be `cpp` files or header files.
+  - header files are destined to be *included* in other header or `cpp` files.
+  - header files typically contain *declarations* of functions, but not their definitions.
+  - `cpp` files rely on the functions declared in any header files they include, and typically provide the *definitions* of the functions declared in their matching header file (or the `main()` function).
+- When compiling multi-file projects:
+  - Each `cpp` file will be *compiled* independently into a corresponding *object* file
+  - All the required object files are then *linked* together to produce the final executable.
+  - Managing the different interactions between all these files, and keeping track of what modifications have been made to any of our files, and whether this should trigger re-compilation of one or more files, etc. is complicated.
+  - This is why any serious project will rely on a *C++ build system*.
+  - On this course, we are using a very simple, zero-configuration solution: `build` &ndash; make sure you know how to use it!
+- We can use the `inline` keyword to *define* a function or global variable within a header file, to get around the *one definition rule*.
+- Debugging a program is a fundamental skill in programming.
+  - There are many tools that can be used to assist with debugging, but to keep things manageable on this course, we will rely on very simple strategies.
+  - The compiler will catch many errors before we even try to run the code. 
+  - When we have runtime errors, we can use *printf debugging* to track the value of specific variables at various points in our program.
+    - we can use our convenience `VAR` macro to help with this.
+  - We can also build some logging functionality into our program, which we can activate when required with a command-line option. This becomes especially useful when other people start using our program.
+  - We can plot arrays of data in various ways to ensure the correct operation of various stages of our program. For this, we can use our own `terminal_graphics` library &ndash; make sure you are familiar with its use!
+- C++ namespaces are a way to organise our code into distinct sub-units and avoid naming conflicts.
+  - The `std::` prefix refers to the `std` namespace, where all the standard C++ functionality is declared.
+  - We can declare our own namespace if we wish to better organise our code and avoid the potential for naming conflicts with other parts of the code, the standard library, or any other external library that we might be using.
 
 
-
-
-This declares a variable `verbose` to be within the `debug` namespace. This
-also implicitly declares the `debug` namespace if it hadn't already been
-encountered.
