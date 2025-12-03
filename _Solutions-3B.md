@@ -465,10 +465,10 @@ inline bool verbose_mode = false;
 void set_verbose_mode (int& argc, char* argv[]);
 ```
 
-
 **`debug.cpp`**:
 ```cpp
 #include <string>
+
 #include "debug.h"
 
 void set_verbose_mode (int& argc, char* argv[])
@@ -494,7 +494,6 @@ void set_verbose_mode (int& argc, char* argv[])
 #include "debug.h"
 #include "load_data.h"
 #include "stats.h"
-
 
 int main (int argc, char* argv[])
 {
@@ -582,7 +581,6 @@ std::vector<std::vector<float>> load_patient_data (const std::string& filename)
 
   if (verbose_mode)
     std::cerr << "found " << data.size() << " patients in file \"" << filename << "\"\n";
-
 
   return data;
 }

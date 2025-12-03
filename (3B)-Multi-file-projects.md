@@ -387,10 +387,19 @@ This instructs `g++` to take all the input `.o` files and produce the output (`-
 >
 > Split off the `compute_mean()` function into another header file called `stats.h`, with a matching `stats.cpp` file, as shown above. Then compile each `cpp` file separately and link the resulting objects together to produce your final executable. Run it and verify it works as expected.
 > 
-> *[🔍 check your answer](_Solutions-3B#split-function-into-separate-files)*
+> *[🔍 check your answer](../tree/3B_split_compute_mean_function/3B/process_patient_data) (or check the [diff](../commit/3B_split_compute_mean_function))*
 
 <br>
 
+
+> [!NOTE]
+> When checking your answer to the above exercise, you will see that we now have a *folder* with all the required files. Increasingly, this is what our code is going to look like, as we start working on larger projects. 
+>
+> Often, the exercises will require you to make small changes to the project, to apply what you have just learned. In this case, it can be difficult to focus on what *changes* were made to the code as part of the exercise. To help with this, you'll note we also provide a link to the [diff](https://dev.to/shrsv/understanding-diff-formats-a-developers-guide-to-making-sense-of-changes-414o): a compact representation of the *difference* between two files, or in our case, between two *versions* of the same file. We are hosting the files used in this course on GitHub, and we can view the changes made to the code the last time it was changed (during the last [commit](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/about-commits)).
+>
+> If you click on that link, you will see a page showing two columns, corresponding to the code before the last set of changes on the left, and the current state of the code on the right. Any lines that have been changed are shown in red (for deletion) or green for additions. Hopefully this will make it easier for you to understand exactly how we have solved these exercises!
+>
+> It is a very good idea to get used to navigating code this way, if you never use C++ again: this is how almost all modern code projects are hosted and managed, whether written in Matlab, Python, Java, C, C++, markdown, LaTex, etc. A good handle on how `git` and GitHub work is a very useful and highly transferable skill! If you're interested, GitHub provide a [good overview of the topic](https://docs.github.com/en/get-started/using-git/about-git).
 
 ## Automating the build
 
@@ -501,11 +510,15 @@ $ build -help
 
 ## Exercises
 
-TODO 
-
 <br>
 
-> ▶️ take an existing `main.cpp` and split it off into different files
+> ▶️ Take an existing C++ project, currently written as a single file, and split it over multiple files as shown above. 
+>
+> The program loads arrays of values from two separate text files, adds the values element-by-element to produce a new array of values, and stores the values produced in another text file. 
+> 
+> **[Click here to access the initial project files](../tree/3B_initial_add_array/3B/split_single_file)**
+> 
+> *[🔍 check your answer](../tree/3B_split_program/3B/split_single_file)* (or check the [diff](../commit/3B_split_program))*
 
 <br>
 
@@ -564,7 +577,7 @@ where $\bar{x}$ is the mean.
 >
 > Modify your `main()` function to display both the mean and standard deviation for each patient in the input file.
 >
-> *[🔍 check your answer](_Solutions-3B#compute-standard-deviation)*
+> *[🔍 check your answer](../tree/3B_compute_std_dev/3B/process_patient_data)*
 
 <br>
 
@@ -578,7 +591,7 @@ For this to work, the compiler needs to know what code to substitute in place of
 > 
 > Now add the `inline` keyword directly in front of the function signature for your `pow2()` function, as the first word on the same line. Can you compile your project now?
 >
-> *[🔍 check your answer](_Solutions-3B#declaring-the-pow2-function-inline)*
+> *[🔍 check your answer](../tree/3B_declare_pow2_inline/3B/process_patient_data)*
 
 <br>
 
@@ -677,13 +690,13 @@ You'll note that your program is stuck in a loop and keeps printing values to th
 
 > ▶️ Having identified the issue, modify your code to detect when this issue is going to happen, in which case it should stop execution and provide a helpful error message to the user with some suggestion as to what to do.
 >
-> *[🔍 check your answer](_Solutions-3B#detecting-zero-derivative)*
+> *[🔍 check your answer](../blob/3B_check_zero_derivative/3B/find_roots/main.cpp)*
 
 <br>
 
 > ▶️ Modify your code to allow the user to specify the initial guess as the first command-line argument. If unspecified, the initial guess should be left at zero. 
 >
-> *[🔍 check your answer](_Solutions-3B#specifying-the-initial-guess-on-the-command-line)*
+> *[🔍 check your answer](../blob/3B_initial_guess_as_first_argument/3B/find_roots/main.cpp)*
 
 <br>
 
@@ -735,7 +748,7 @@ One way to fix this problem is to check for changes in the value of `x` *after* 
 
 > ▶️ Modify the program to terminate when there is no difference between `x` and its previous value. Verify that this does resolve the issue.
 >
-> *[🔍 check your answer](_Solutions-3B#updating-the-convergence-check)*
+> *[🔍 check your answer](../blob/3B_update_convergence_check/3B/find_roots/main.cpp)*
 
 <br>
 
@@ -807,7 +820,7 @@ int main (int argc, char* argv[])
 >
 > Spend some time to make sure you understand how this all works!
 >
-> *[🔍 check your answer](_Solutions-3B#checking-for-a-command-line-option)*
+> *[🔍 check your answer](../tree/3B_check_for_cmdline_option/3B/process_patient_data)*
 
 <br>
 
@@ -831,7 +844,7 @@ It would make sense to print out information about the file we are loading when 
 
 > ▶️ Modify your code to include the `debug.h` header file in your `load_data.cpp` file, and to print out information about the file you're about to load when in verbose mode. Also print out information about the file you have just loaded before returning from your data loading function. 
 >
-> *[🔍 check your answer](_Solutions-3B#using-verbose-mode)*
+> *[🔍 check your answer](../tree/3B_add_verbose_mode/3B/process_patient_data)*
 
 <br>
 
@@ -882,7 +895,7 @@ To ease the process of printing logging information when verbose mode is enabled
 > 
 > In this case, it makes sense to declare this function `inline`, since most of the time our program will not be running in debug mode, and the function should essentially do nothing. If the compiler can inline our function, the only runtime performance overhead will be a simple `if` statement, rather than a full-blown function call.
 >
-> *[🔍 check your answer](_Solutions-3B#convenience-logging-function)*
+> *[🔍 check your answer](../tree/3B_add_logging_function/3B/process_patient_data)*
 
 <br>
 
@@ -937,18 +950,18 @@ We would like to plot the data we are operating on, so we can verify that it has
 
 This library consists of a single header, which has already been installed on the systems you are using on this course. All we need to do is to `#include <terminal_graphics.h>`, and then invoke plotting commands as required. 
 
-For now, we are going to stick to plotting vectors of data, which can be done using the `TG::plot()` statement and related functionality. You can refer to the [online documentation](https://jdtournier.github.io/terminal_graphics/) for additional details. However, the following examples will hopefully illustrate the main features.
+For now, we are going to stick to plotting vectors of data, which can be done using the `termviz::plot()` statement and related functionality. You can refer to the [online documentation](https://jdtournier.github.io/terminal_graphics/) for additional details. However, the following examples will hopefully illustrate the main features.
 
 We can plot a `std::vector` of data with this line:
 ```cpp
-TG::plot().add_line (vec);
+termviz::plot().line (vec);
 ```
 
 <br>
 
 > ▶️ Modify the code we have been working on so far to plot the data for the first patient in the file.
 >
-> *[🔍 check your answer](_Solutions-3B#plot-patient-data)*
+> *[🔍 check your answer](../tree/3B_plot_patient_data/3B/process_patient_data)*
 
 <br>
 
@@ -956,22 +969,32 @@ This is what the above exercise should produce:
 
 ![terminal graphics, single line](assets/single_plot.png)
 
-We can provide arguments to the main `TG::plot()` call to provide the size of the plotting area, in pixels:
+We can provide arguments to the main `termviz::plot()` call to provide the size of the plotting area, in pixels:
 ```cpp
-TG::plot(800,256).add_line (vec);
+termviz::plot(800,256).line (vec);
 ```
-We can also add more lines to the plot with additional `.add_line()` calls:
+We can also add more lines to the plot with additional `.line()` calls:
 ```cpp
-TG::plot(800,256).add_line(vec).add_line(vec2,3);
+termviz::plot(800,256).line(vec).line(vec2,3);
 ```
-The `.add_line()` call accepts additional arguments to set the colour and other attributes if necessary. The colours are *indexed*: 0 for the background colour, 1 for the colour of the axes and text, 2 for the default plot colour, and higher numbers represent different colours. 
+The `.line()` call accepts additional arguments to set the colour and other attributes if necessary. The colours are *indexed*: 0 for the background colour, 1 for the colour of the axes and text, 2 for the default plot colour, and higher numbers represent different colours. 
 
-We can also set the *limits* on the axes using the `.set_xlim()` and `.set_ylim()` methods, which should be called before any of the `.add_lines()` calls.
+For clarity, we can split this over multiple lines. This is perfectly valid
+since in C++, statements end with a semicolon (`;`): the newline has no special
+meaning. This is what this might look like:
 ```cpp
-TG::plot (800,256)
-  .set_ylim (80, 120)
-  .add_line (vec)
-  .add_line (vec2,3);
+termviz::plot(800,256)
+  .line(vec)
+  .line(vec2,3);
+```
+
+We can also set the *limits* on the axes using the `.xlim()` and `.ylim()` methods, which should be called before any of the `.add_lines()` calls.
+
+```cpp
+termviz::plot (800,256)
+  .ylim (80, 120)
+  .line (vec)
+  .line (vec2,3);
 ```
 
 By default, the limits are set based on the first line plotted, which may not be suitable for the subsequent lines.
@@ -980,7 +1003,7 @@ By default, the limits are set based on the first line plotted, which may not be
 
 > ▶️ Modify the plotting call to also plot the data for all the other patients in the file.
 >
-> *[🔍 check your answer](_Solutions-3B#plot-all-patient-data)*
+> *[🔍 check your answer](../tree/3B_plot_all_patient_data/3B/process_patient_data)*
 
 <br>
 
@@ -994,7 +1017,7 @@ There are many more options available in this library. Take a look at [the demo 
 
 # C++ namespaces
 
-You will have noticed that whenever we have used functionality from the C++ standard library, the objects and functions have had the prefix `std::`. And in the previous section, all the functionality provided by the `terminal_graphics` library has been prefixed with `TG::`. These are *C++ namespaces*. 
+You will have noticed that whenever we have used functionality from the C++ standard library, the objects and functions have had the prefix `std::`. And in the previous section, all the functionality provided by the `terminal_graphics` library has been prefixed with `termviz::`. These are *C++ namespaces*. 
 
 ## Why do we need namespaces?
 
@@ -1057,7 +1080,7 @@ However, when accessing our variable or function from *outside* of the `debug` n
 
 >▶️ Modify your `debug.h` header file as above. Now make any further changes to your code necessary for your program to compile and run correctly.
 >
-> *[🔍 check your answer](_Solutions-3B#adding-the-debug-namespace)*
+> *[🔍 check your answer](../tree/3B_add_debug_namespace/3B/process_patient_data)*
 
 <br>
 
@@ -1084,7 +1107,7 @@ log ("something happened");
 > [!WARNING]
 > In practice, the `using namespace` directive is **strongly discouraged**: it bring *everything* from that namespace into the current scope, *including* variables or functions you might not have known about! This negates the name collision benefits that C++ namespaces were meant to address!
 >
-> It is particularly bad practice to make use of `using namespace` directives at *global scope* within *header files*. It is acceptable to use `using namespace` within your own `cpp` files, but it would still not be considered good practice! 
+> It is particularly bad practice to make use of `using namespace` directives at *global scope* within *header files*. It is acceptable to use `using namespace` within your own `cpp` files, but it would still not be considered good practice.
 > 
 > However, header files are supposed to be used by other code!  Any such global declaration will *pollute* the namespace of any code that `#include`s your header. This will affect the entire [translation unit](https://en.wikipedia.org/wiki/Translation_unit_%28programming%29) from the point your header is `#include`d, and this can lead to problems due to unexpected naming conflicts.
 
