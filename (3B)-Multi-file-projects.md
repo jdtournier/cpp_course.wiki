@@ -512,17 +512,23 @@ $ build -help
 
 <br>
 
-> ▶️ Take an existing C++ project, currently written as a single file, and split it over multiple files as shown above. 
->
-> The program loads arrays of values from two separate text files, adds the values element-by-element to produce a new array of values, and stores the values produced in another text file. 
+> ▶️ We have a program that loads arrays of values from two separate text files, adds the values element-by-element to produce a new array of values, and stores the values produced in another text file.
 > 
-> **[Click here to access the initial project files](../tree/3B_initial_add_array/3B/split_single_file)**
+> **[Click here to access the initial project files](../tree/3B_initial_add_array/3B/split_single_file)**> 
+> 
+> The program is currently written as a single file. Your task is to split it over multiple files in a suitable structure, as shown above.
 > 
 > *[🔍 check your answer](../tree/3B_split_program/3B/split_single_file)* (or check the [diff](../commit/3B_split_program))*
 
 <br>
 
-> ▶️ take an existing project with a compile-time error (missing header), and fix it. 
+> ▶️ We have been given a project to list prime numbers up to 100:
+>
+> **[Click here to access the initial project files](../tree/3B_primes_with_compile_error/3B/fix_compile_error1)**> 
+> 
+> The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
+> 
+> *[🔍 check your answer](../tree/3B_primes_with_fix/3B/fix_compile_error1)* (or check the [diff](../commit/3B_primes_with_fix))*
 
 <br>
 
