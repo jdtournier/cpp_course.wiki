@@ -561,7 +561,6 @@ $ build -help
 
 <br>
 
-> ▶️ take an existing project with a link-time error (multiple definitions), and fix it. 
 > ▶️ We have a program to print each of its arguments backwards in upper case. The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
 > 
 > **[Click here to access the initial project files](../tree/3B_reverse_args_with_error/3B/fix_link_error2)**
