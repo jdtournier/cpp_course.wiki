@@ -137,7 +137,7 @@ shown below, comprising of the sidebar on the left, the main editor in the
 middle, and a panel at the bottom that contains a number of tabs. One of these
 tabs is the `TERMINAL`: this is what we will focus on for now. 
 
-![Screenshot of default VScode window](assets/vscode.png)
+![Screenshot of default VScode window](assets/codespace_when_ready.png)
 
 
 ### The command prompt
