@@ -19,7 +19,7 @@ float myFloatArray[4];
 
 These two instructions create two arrays called _myIntArray_ and _myFloatArray_ capable of storing, resepctively, 10 integers and 4 floats in consecutive memory locations.
 
-Defining an array in C++ does not mean that its elements are initialised their values will be undefined until we initialise them
+Defining an array in C++ does not mean that its elements are initialised, their values will be undefined until we initialise them
 
 ## Array Size 
 In C++, the array size is specified in square brackets after the variable name.
@@ -145,7 +145,7 @@ Advantages:
 >Uses a for loop to print each element and its index.
 >Uses a range-based for loop to compute and print the sum of all elements.
 >
-*[🔍 check your answer](_Solutions-2B#1DArray_declaration)*
+*[🔍 check your answer](_Solutions-2B#Use of 1D Arrays)*
 >
 <BR>
 
@@ -153,20 +153,296 @@ Advantages:
 **TODO:** add something about passing a C-style array to a function, since this is what we may end up using for argument parsing in session 3B.
 
 ## Multi-dimensional arrays
+In addition to one-dimensional arrays, C++ allows us to create multidimensional arrays, which are useful for representing data arranged in rows and columns (2D), or even higher-dimensional structures.
+The most common case is the two-dimensional array, which you can think of as a table or matrix.
+
+**Declaring a 2D Array:**
+The syntax to declair a 2D array is an extension of the one-dimensional case where we simply add a second dimension, for example we can declair a 3x4 matrix of integer 
+
+```cpp
+int matrix[3][4]
+```
+
+This declaration will create a 3x4 table of integer (3 rows and 4 columns)
+```cpp
+Row 0: [][][][]
+Row 1: [][][][]
+Row 2: [][][][]
+```
+> [!NOTE]
+>As with 1D arrays, the dimensions need to be known at compile time
+>
+
+**Inizializing a 2D Array**
+We can use the same notation used for 1D Array and provide the values within nested braces such as:
+```cpp
+int matrix[2][3]={
+  {1,2,3}
+  {4,5,6}
+};
+```
+The storage order is **row-major**, meaning the lements are store in memory row by row in a sequence. For the previous example this means the memory layout will be:
+```cpp 
+1 2 3 4 5 6
+```
+
+We can also omit one set of braces, C++ will fill the variable row by row: 
+
+```cpp
+int matrix[2][3]={1,2,3,4,5,6};
+```
+
+or omit the first dimension and let the compiler deduce it:
+```cpp
+int matrix[][3]={
+  {1,2,3}
+  {4,5,6}
+};
+```
+or 
+```cpp
+int matrix[][3]={1,2,3,4,5,6};
+```
+
+> [!NOTE] The second dimension cannot be omitted — even if you provide all values!
+
+**Accessing Elements**
+
+We use two indices, one specify the row and the other the column 
+
+```cpp
+matrix[0][1] = 10;  //assign 10 to the element in row 0, column 1
+int number= matrix[2][0]; //assign the value at row 2, column 0 to number  
+```
+We have the same index rules as with 1D array:
+- Rows go from 0 to rows-1
+- Columns go from 0 to
+- Accessing outside these ranges leads to **undefined behaviour**, usually causing runtime error
+
+**Iterating Over a 2D Array**
+Typically, two nested for loops are used: the outer loop iterates over the rows, and the inner loop iterates over the columns within each row.
+
+```cpp
+int matrix[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+
+for (int i = 0; i < 2; ++i) {          // loop over rows
+    for (int j = 0; j < 3; ++j) {      // loop over columns
+        std::cout << matrix[i][j] << " ";
+    }
+    std::cout << std::endl;
+}
+```
+Output:
+```cpp
+1 2 3
+4 5 6
+```
+
+Range-based loops also work, but you must loop one dimension at a time
+
+```cpp
+for (auto& row : matrix) {     // loop over rows
+    for (int value : row) {    // loop over elements inside the row
+        std::cout << value << " ";
+    }
+}
+```
+The outer loop iterates over all the rows of the matrix: matrix[0] is an array or 3 int
+as is matrix[1] and matrix[2]. 
+
+so with the outer loop  
+```cpp
+for (auto& row : matrix)
+```
+we iterate **once per row**, not once per element as it was for 1D array
+That means row is itself an array (of 3 ints), and to access each individual integer, we need another loop
+
+▶️ Exercise Write a C++ program that:
+
+	1.	Declares a 3×3 array of integers.
+	2.	Initializes it with values from 1 to 9.
+	3.	Uses nested for loops to print the matrix in a 3×3 layout.
+	4.	Computes the sum and the average of all elements using a range-based for loop.
+	5.	Prints the average and sum on the terminal.
+
+*[🔍 check your answer](_Solutions-2B#Use of 2D Arrays)*
+
+## From Pointers to Array 
+
+So far, we have trated simple variables (such as int, char, etc) as container: each variable occupies a well-defined area of the computer's memory and stores a value of the specified data type. 
+
+For example: 
+```cpp
+int x = 10; 
+```
+Here, x is a *memory location* that currently holds the integer value 10. We access the value simply by using the variable’s name.
+
+However, C++ also gives us another extremely powerful tool: **pointers**, which allow us to work directly with memory addresses rather than just the values stored in them.
+
+A pointer is a variable that does not store a normal value, but instead stores the memory address of another variable.
+
+In other words:
+
+ -	A normal variable holds data (e.g., 10, 3.14, ‘A’):is a **box containing a value.**
+ - 	A pointer holds the location where data is stored: is a note containing directions to **where a value is stored.** 
+
+Just like ordinary variables, pointer variables still have an associated type: for example, a variable may have the type ‘pointer to an int’, or ‘pointer to a char’. Pointers are defined by putting a * symbol before the variable name in the variable declaration.
+
+For example, the following are all valid pointer declarations:
+```cpp
+int *p1 , *p2; // pointers to 'int ' values
+char *cp; // pointer to a 'char ' value
+```
+>[NOTE!] Just declaring a pointer variable does not mean that it points to a valid value in memory - first you must initialise it to point to something!
+```cpp
+int* p1; 
+int val = 1000;
+p1 = &val ;
+```
+
+The & symbol means ‘the address of’, so now the p1 variable points to an area of memory which holds the int value 1000. It is sometimes useful to visualise this relationship using a pointer diagram 
+
+![Pointer diagram](assets/pointer.png)
+
+The pointer contains the address of a variable, to access the value stored in that variable we use the **deference operator** * 
+```cpp
+int x = 10;
+int* p = &x;
+std::cout << *p;   // prints 10
+std::cout<< p;     // prints the address of x e.g., 0x7ffeee6ea53c
+```
+
+ 
+> - p → where is the data
+> - *p → what is the data
+ 
+▶️ Exercise Write a C++ program that:
+  1.	Declare an integer variable x and assign it a value.
+  2.	Declare a pointer p that stores the address of x.
+  3.	Print: the value of x, the address stored in p, the value obtained by dereferencing p
+
+*[🔍 check your answer](_Solutions-2B#Use of pointers)*
+
+Now that we understand what pointers are, we can introduce the relation between arrays and pointers. Up to now, we have treated arrays as collections of elements stored in contiguous memory. But there is a subtle detail in how C++ treats array:
+
+>Arrays are implemented by the C++ compiler using pointers. This means that the name of an array is (almost always) the address to the first element of the array. The other elements are in contiguous memory spaces following the first element.
+
+If I declare an array of int as:
+
+```cpp
+int values[4] = {1,2,3,4}
+```
+*values* represent the address of the first element => *values* is equal to *&values[0]*
+
+So the following two lines print the same address:
+```cpp
+std::cout << values << std::endl;
+std::cout << &values[0] << std::endl;
+```
+
+Let's create the following 1D and 2D arrays
+
+```cpp
+int p1[3] = {1000 , 500 , 750};
+int p2 [2][3] = {{1000 ,500 ,750} ,{100 ,200 ,300}};
+```
+
+The array variable p1 (which is in fact a pointer to an int) points to the area of memory containing the first element, the second and third elements are contained in the areas of memory immediately following this as show in figure 2a. The same concept is applied for 2-D arrays pointers (see figure 2b). This is the reason why the C++ compiler needs to know the sizes of higherdimensional arrays at compile-time: from looking at Figure 2b alone we
+wouldn’t know if p2 was a 2×3 array or a 3×2 array (or indeed a 1-D array of 6 elements). Therefore, this information needs to be specified in the array declaration, and will be remembered by the compiler so that it can access the array elements correctly.
+
+![Pointer diagram](assets/array&pointers.png)
+Figure 2
+
+By using pointer arithmetic, we have another way of accessing arrays:
+
+```cpp
+cout<< *p1       //prints 1000
+cout<<*(p1+1)    //prints 500
+cout<<*(p1+2).   // prints 750 
+```
+
+In general *(arrayName + i) is the same as arrayName[i]
 
 
-## Arrays and Pointers (The Crucial Link)
+## Passing Arrays to Functions: 
 
-- Arrays are Pointers (Decay): Explain the fundamental concept that the name of
-  an array variable acts as a pointer to its first element.
-- Pointer Arithmetic: Introduce basic pointer arithmetic as it relates to
-  arrays (e.g., `*(arrayName + i)` is the same as `arrayName[i])`.
-- Passing Arrays to Functions: 
-  - Explain how passing an array to a function actually just passes the address
-    of its first element (pass-by-pointer/reference behaviour).
-  - Discuss why you must also pass the size of the array to the function
-    separately, as functions cannot determine the size of a C-style array
-    automatically. 
+Arrays can be passed as arguments to functions, just like any other variable. However, all array arguments to functions are treated as pass-by-reference. The reason for this is that arrays are in fact pointers.
+
+>[NOTE!] When you pass an array to a function, you are not passing the entire array, only the address of its first element.
+
+The syntax for passing array arguments to functions is:
+
+```cpp
+void func (int x[]) {...}
+```
+or 
+
+```cpp
+The syntax for passing array arguments to functions is:
+1 void func (int x[][3]) {...}
+```
+
+>[NOTE!] For 1-D arrays we don’t need to specify the array size when defining the function header but for 2-D arrays we do need to specify at least the second array dimension. 
+
+As an example: 
+```cpp
+#include <iostream>
+
+void printArray(int arr[], int size) {
+    for (int i = 0; i < size; ++i) {
+        std::cout << arr[i] << " ";
+    }
+    std::cout << std::endl;
+}
+
+int main() {
+    int values[5] = {1, 2, 3, 4, 5};
+    printArray(values, 5);   // only the address of values[0] is passed
+}
+```
+Because the array decays into a pointer when passed to a function:
+ - The pointer knows only where the array starts,
+ - But not how long it is,
+ - Nor how much memory belongs to it.
+
+>[NOTE!]
+>Calling sizeof inside the function will not help: 
+>```cpp
+>void printArray(int arr[]) {
+>    std::cout << sizeof(arr);     // prints 8 on a 64-bit system
+>}
+>```
+>*arr* is converted to a pointer so this prints the size of the a pointer and not the size of the original array!
+
+➡️ We must always pass the size explicitly to the function.
+```cpp
+void printArray(int arr[],int arraySize) {
+    ...     
+}
+```
+**Modifying the Array in a Function**
+Because the function receives a pointer to the array’s first element, any change to arr[i] inside the function modifies the original array.
+Example 
+
+```cpp
+void increment(int arr[], int size) {
+    for (int i = 0; i < size; ++i) {
+        arr[i] += 1;
+    }
+}
+
+int main() {
+    int nums[3] = {10, 20, 30};
+    increment(nums, 3);
+
+    // nums is now {11, 21, 31}
+}
+```
+▶️ Exercise Write a C++ function that computes the average of a 5x4 matrix 
+
 
 ## Limitations and Modern Alternatives (Best Practices)
 
