@@ -409,7 +409,7 @@ expected!
 >
 > Add a `main()` function to test and demonstrate your function.
 > 
-> *[🔍 check your answer](../cpp_course_private/blob/exercise_answers/2A/function_to_report_heart_rate/main.cpp)*
+> *[🔍 check your answer](../blob/exercise_answers/2A/function_to_report_heart_rate/main.cpp)*
 
 <br>
 
