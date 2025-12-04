@@ -69,149 +69,153 @@ struct Student {
 > [!TIP]
 > In the above, note that we do not need to specify a default value for `name` if we are happy to leave it empty: the `std::string` class is already properly initialised as empty by default anyway (we will see how this is done later when we cover *classes*). 
 
-## Passing `struct` variables to/from functions
+## Passing `struct` variables to functions
 
-
-
-- Structures and Functions: Passing structures to functions (by value, by
-  reference, and by constant reference) and returning structures from
-  functions.
-
-- `struct` vs. `class` (Brief Note): A brief comparison, highlighting that in
-  C++, the only difference is the default access specifier (public for struct,
-  private for class).
-
-Make use of the patient data loading problem from session 3A
-(Using a string as a stream).
-
-
----
-
----
-
-# Composite data types: `struct`
-
-
-# Returning multiple values from a function
-
-Looking at our project, we would like to add a `find_biggest_overlap()` function to:
-- identify the fragment that has the biggest overlap with the current sequence
-- remove it from the list of candidate fragments 
-- *and* return the size of the overlap
-
-We need to return *two* pieces of information from that function!
-
-One approach to this problem relies on *references*:
-- one of the arguments to our function is a reference to an existing variable,
-  and the function will assign the correct value to that variable before
-  returning:
-
+Since a `struct` is just another type of variables, instances of our `struct` can be passed to functions in exactly the same way as before. For example:
 ```cpp
-int find_biggest_overlap (const std::string& sequence, 
-                          std::vector<std::string>& fragments, int& index)
+void print (Student s)
+{
+  std::cout << "student: \"" << s.name << "\", DOB: " 
+      << s.dob[0] << "/" << s.dob[1] << "/" << s.dob[2] 
+      << ", ID: " << s.ID << "\n";
+}
 ```
-- The `index` variable is passed by non-const reference, allowing the function to
-  assign a value to it that will also update the original variable.
-- the function would then be free to use the return value to provide the
-  size of the corresponding overlap
 
-We would then be able to use this function as follows:
-
+In the example above, we are passing the variable `s` [by value]((2A)-Functions#pass-by-value), which means that our `print()` function receives a complete *copy* of the original. In many cases, we are only accessing the data in a read-only capacity, and creating a full copy is unnecessary and wasteful. In such cases, it is often better to [pass by reference]((2A)-Functions#pass-by-const-reference):
 ```cpp
-int index_of_fragment;
-int overlap_size = find_biggest_overlap (sequence, fragments, index_of_fragment);
+void print (const Student& s)
+{
+  std::cout << "student: \"" << s.name << "\", DOB: " 
+      << s.dob[0] << "/" << s.dob[1] << "/" << s.dob[2] 
+      << ", ID: " << s.ID << "\n";
+}
 ```
-Since `index_of_fragment` is passed by reference, the function can update its value
-- we can now rely on both `overlap_size` and `index_of_fragment` being set correctly.
+This passes a [reference]((2A)-Functions#introducing-references) to the function, which is just another name for the same variable. This avoids the need to create a copy. The use of the `const` keyword then guarantees that our function will not modify that variable. 
 
-However, this is a cumbersome approach
-- we need to declare a variable before invoking the function
-- the intent is not immediately clear
-
-A better solution would be to return a single variable of a type capable of
-holding multiple values
-- for example, we could return a `std::vector<int>` here 
-- but what if the two values to be returned were of a different type?
-
-# Structures in C++
-
-A cleaner solution would be to declare our own *compound data type*, composed
-of the two variables we need. 
-
-This can be done using *structures* 
-- structures are an old concept: they predate C++ and were already present in C
-
-Structures allow us to define a new compound data type, composed of other data types,
-grouped together into a single entity.
-- each *member variable* is named, and can therefore be assigned a clear interpretation
-- the struct can then be treated as any other variable, passed to & from
-  function calls, etc.
-
-This is best illustrated with an example
-
-Structures are declared using the `struct` keyword, followed by the list of
-members (along with their types) enclosed in braces:
+Of course, in cases where we wish to modify the variable, we can pass the value by reference. For example, the following example ensures all the values in our Student record are sensible (maybe to avoid crashing the system if the values are used in subsequent operations):
 ```cpp
-struct Overlap {
-  int size;
-  int fragment;
+void sanitise (Student& s)
+{
+  if (s.name.size() > 100)
+    s.name.resize (100);
+  if (s.ID < 0 || s.ID > 1e8)
+    s.ID = 0;
+  if (s.dob[0] <= 0 || s.dob[0] > 31)
+    s.dob[0] = 1;
+  if (s.dob[1] <= 0 || s.dob[1] > 12)
+    s.dob[1] = 1;
+  if (s.dob[2] < 1900 || s.dob[2] > 2020)
+    s.dob[2] = 2000;
+}
+```
+> [!NOTE] 
+> The above example is for illustration purposes only: in practice, you would expect a function that changes database records like this to flag it up for follow-up to make sure the values are double-checked by a human and updated to their correct values!
+
+## Returning `struct` variables from functions
+
+Again, variables of some `struct` type can be returned by a function. For example:
+```cpp
+Student enter_new_record() 
+{
+  Student s;
+
+  std::cout << "Student name: ";
+  std::cin << s.name;
+  
+  std::cout << "Student DOB: ";
+  std::cin >> s.dob[0] >> s.dob[1] >> s.dob[2];
+
+  s.GPA = 0.0;    // <- new student: no grades yet
+  s.ID = new_unique_ID();  // <- we assume this function exists elsewhere in the code
+
+  return s;
+}
+```
+You can see from the code above that the function will create a local variable of the return `struct` type (`Student`), and return that. This means that technically, the local variable will need to be *copied* into the variable that will hold the returned value, at the point where the function is used:
+```cpp
+auto new_student = enter_new_record();
+```
+
+In the above call, the local variable `s` in our `enter_new_record()` function *should* be copied into the *different* variable `new_student` in the invoking code. Thankfully, all modern compilers are able to optimise this out by performing [copy elision](https://www.geeksforgeeks.org/cpp/copy-elision-in-cpp/). This means that in practice, there is no loss of performance due to copying the return value &ndash; we don't need to worry about this. 
+ 
+<br>
+
+> ▶️ In a previous exercise, we wrote a function with two separate return values: the result of the calculation, and the number of iterations required to converge to this result. Modify this function to return both values together as a single `struct` type.
+>
+> [🔍 check your answer](TODO)
+
+<br>
+
+> ▶️ Our code to process patient data currently ignores the patient ID, which is listed as the first entry on each line in the input file. Modify your code by declaring a new `struct` to allow this information to be stored in the program and used to display the patient ID corresponding to each computed mean and standard deviation. 
+>
+> [🔍 check your answer](TODO)
+
+<br>
+
+> [!TIP]
+> When we need to return multiple values from a function, it is often better to define a new `struct` for our return type, and return that: when using this function, it is *much* clearer what is an input and what is an output, and results in fewer surprises for anyone using our function (again, including our future selves) or reading our code. 
+
+
+# Enumerations (`enum` and `enum class`)
+
+Many projects require us to operate on *categorical* variables. For example, our `Student` class may have a `status` field:
+```cpp
+struct Student {
+  int ID;
+  std::string name;
+  float GPA;
+  std::array<int,3> dob;
+  int status;
 };
 ```
+The status of the student could include *prospective*, *enrolled*, *interrupted*, *withdrawn*, or *completed*. We could simply introduce the *convention* within our code that each of these is represented by a different integer value for `status`: `status=0` corresponds to *prospective*, `status=1` corresponds to *enrolled*, etc. However, this is very error prone:
+- it is not obvious what the status is just by looking at the value (an integer is not easily interpretable, and requires intimate knowledge of what the codes mean)
+- there is no way to enforce that the values used are always valid (what if someone sets the `status` to the integer value `1012`, which has no corresponding interpretation?).
 
-This can then be used as a regular data type in our function declaration:
-```cpp
-Overlap find_biggest_overlap (const std::string& sequence, std::vector<std::string>& fragments);
-```
+- Concept and Purpose: Defining a type that consists of a set of named integer
+  constants (enumerators).
+  - Goal: To improve readability and replace "magic numbers" with descriptive names.
 
-We can use our function as follows, and access the member variables using 
-[dot-notation](https://www.geeksforgeeks.org/dot-operator-in-cpp/):
-```cpp
-auto overlap = find_biggest_overlap (sequence, fragments);
-std::cerr << std::format ("overlap of size {} at index {}\n", 
-                          overlap.size, overlap.fragment);
-```
+- Traditional Enumerations (`enum`):
+  - Syntax and basic usage.
+  - The issue of "scoping pollution" (enumerator names leaking into the
+    surrounding scope).
+  - Implicit conversion of enumerators to `int` and the resulting safety
+    concerns.
+
+- Scoped Enumerations (`enum class` - Recommended Modern C++):
+  - Introducing the `enum class` syntax.
+  - Demonstrating how it prevents scope pollution, requiring the scope
+    resolution operator (e.g., `Color::Red`).
+  - Highlighting that scoped `enums` are strongly typed, preventing implicit
+    conversion to `int`.
+
+- Underlying Type: Specifying the underlying integer type for an enumeration
+  (e.g., `enum class Status : short { ... };`).
 
 
-## Aggregate initialisation
+# Type Aliases (`typedef` and `using`)
 
-In the implementation of our function (the function definition), we need to
-return a variable of type `Overlap`. We can do that like this:
+- Concept and Purpose: Creating a simpler or more descriptive alias
+  (alternative name) for a complex or existing type.
+  - Goal: To improve code clarity and maintainability.
 
-```cpp
-   ...
-   Overlap retval;
-   retval.size = biggest_overlap;
-   retval.fragment = fragment_with_biggest_overlap;
-   return retval;
-}
-```
+- The `typedef` Keyword (Legacy):
+  - Syntax and common use cases (e.g., aliasing pointer types, function
+    pointers).
 
-An even cleaner solution is to use [aggregate initialisation](https://www.geeksforgeeks.org/aggregate-initialization-in-cpp-20/) in the `return` statement: each member of the struct is then initialised with the matching variable in the brace-delimited list:
+- The `using` Keyword (Modern C++):
+  - Introducing the preferred modern syntax: `using NewName = ExistingType;`.
+  - Demonstrating how `using` is cleaner and more powerful than `typedef`,
+    especially with templates (though template usage can be kept simple for an
+    introductory course).
 
-```cpp
-   ...
+- Practical Applications: Using aliases to simplify standard library types
+  (e.g., `std::vector<std::string>` to `StringList`).
 
-   Overlap retval = { biggest_overlap, fragment_with_biggest_overlap };
-   return retval;
-}
-```
+---
 
-And this can be further simplified by returning the initialiser list directly
-- the compiler already knows that this function returns an object of type `Overlap`
-- the compiler will instantiate a *temporary* (unnamed) instance of `Overlap`
-  for us
-- ... and use aggregate initialisation as before
-
-```cpp
-   ...
-
-  return { biggest_overlap, fragment_with_biggest_overlap };
-}
-```
-
-Declaring our own custom `struct` allows us to return multiple pieces of
-information as a single variable
-- this is a cleaner way to solve our problem
+---
 
 # C++ classes
 
@@ -638,51 +642,6 @@ Getters and setters are an important tool to implement *encapsulation*
 ---
 
 ---
-
-
-# Enumerations (`enum` and `enum class`)
-
-- Concept and Purpose: Defining a type that consists of a set of named integer
-  constants (enumerators).
-  - Goal: To improve readability and replace "magic numbers" with descriptive names.
-
-- Traditional Enumerations (`enum`):
-  - Syntax and basic usage.
-  - The issue of "scoping pollution" (enumerator names leaking into the
-    surrounding scope).
-  - Implicit conversion of enumerators to `int` and the resulting safety
-    concerns.
-
-- Scoped Enumerations (`enum class` - Recommended Modern C++):
-  - Introducing the `enum class` syntax.
-  - Demonstrating how it prevents scope pollution, requiring the scope
-    resolution operator (e.g., `Color::Red`).
-  - Highlighting that scoped `enums` are strongly typed, preventing implicit
-    conversion to `int`.
-
-- Underlying Type: Specifying the underlying integer type for an enumeration
-  (e.g., `enum class Status : short { ... };`).
-
-
-# Type Aliases (`typedef` and `using`)
-
-- Concept and Purpose: Creating a simpler or more descriptive alias
-  (alternative name) for a complex or existing type.
-  - Goal: To improve code clarity and maintainability.
-
-- The `typedef` Keyword (Legacy):
-  - Syntax and common use cases (e.g., aliasing pointer types, function
-    pointers).
-
-- The `using` Keyword (Modern C++):
-  - Introducing the preferred modern syntax: `using NewName = ExistingType;`.
-  - Demonstrating how `using` is cleaner and more powerful than `typedef`,
-    especially with templates (though template usage can be kept simple for an
-    introductory course).
-
-- Practical Applications: Using aliases to simplify standard library types
-  (e.g., `std::vector<std::string>` to `StringList`).
-
 
 ---
 
