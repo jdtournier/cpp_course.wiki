@@ -1157,6 +1157,8 @@ The general recommendation is to avoid the `using namespace` directive &ndash; e
 > This brings *everything* declared within the `std` namespace into the *global* scope. This does help to keep the code cleaner by avoiding the need for `std::` as a prefix for `std::cerr`, `std::vector`, `std::string`, etc.  This makes it a bit easier when getting started with C++, but given that [its use is considered bad practice](https://www.geeksforgeeks.org/using-namespace-std-considered-bad-practice/), we have decided not to use it on this course to avoid picking up bad habits.
 
 
+
+
 # Summary
 
 - For any serious project, the code will need to be split up over multiple files
@@ -1164,6 +1166,7 @@ The general recommendation is to avoid the `using namespace` directive &ndash; e
   - header files are destined to be *included* in other header or `cpp` files.
   - header files typically contain *declarations* of functions, but not their definitions.
   - `cpp` files rely on the functions declared in any header files they include, and typically provide the *definitions* of the functions declared in their matching header file (or the `main()` function).
+  - We recommend you start any new project using the [basic structure provided here](../tree/exercise_answers/3B/recommended_structure): this includes debugging tools and error handling, and provides a good starting point for simple projects.
 - When compiling multi-file projects:
   - Each `cpp` file will be *compiled* independently into a corresponding *object* file
   - All the required object files are then *linked* together to produce the final executable.
