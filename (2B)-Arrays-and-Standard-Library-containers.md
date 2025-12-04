@@ -272,7 +272,7 @@ That means row is itself an array (of 3 ints), and to access each individual int
 
 *[🔍 check your answer](_Solutions-2B#Use of 2D Arrays)*
 
-## From Pointers to Array 
+## Pointers
 
 So far, we have trated simple variables (such as int, char, etc) as container: each variable occupies a well-defined area of the computer's memory and stores a value of the specified data type. 
 
@@ -327,6 +327,8 @@ std::cout<< p;     // prints the address of x e.g., 0x7ffeee6ea53c
   3.	Print: the value of x, the address stored in p, the value obtained by dereferencing p
 
 *[🔍 check your answer](_Solutions-2B#Use of pointers)*
+
+## From Pointers to Array 
 
 Now that we understand what pointers are, we can introduce the relation between arrays and pointers. Up to now, we have treated arrays as collections of elements stored in contiguous memory. But there is a subtle detail in how C++ treats array:
 
