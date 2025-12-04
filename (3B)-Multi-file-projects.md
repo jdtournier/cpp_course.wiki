@@ -516,7 +516,7 @@ $ build -help
 > 
 > **[Click here to access the initial project files](../tree/3B_initial_add_array/3B/split_single_file)**
 >
-> *[🔍 check your answer](../tree/3B_split_program/3B/split_single_file)* (or check the [diff](../commit/3B_split_program))*
+> *[🔍 check your answer](../tree/3B_split_program/3B/split_single_file) (or check the [diff](../commit/3B_split_program))*
 
 <br>
 
@@ -524,7 +524,7 @@ $ build -help
 >
 > **[Click here to access the initial project files](../tree/3B_primes_with_compile_error/3B/fix_compile_error1)**
 > 
-> *[🔍 check your answer](../tree/3B_primes_with_fix/3B/fix_compile_error1)* (or check the [diff](../commit/3B_primes_with_fix))*
+> *[🔍 check your answer](../tree/3B_primes_with_fix/3B/fix_compile_error1) (or check the [diff](../commit/3B_primes_with_fix))*
 
 <br>
 
@@ -532,7 +532,7 @@ $ build -help
 >
 > **[Click here to access the initial project files](../tree/3B_babylonian_sqrt_with_compile_error/3B/fix_compile_error2)**
 > 
-> *[🔍 check your answer](../tree/3B_babylonian_sqrt_with_fix/3B/fix_compile_error2)* (or check the [diff](../commit/3B_babylonian_sqrt_with_fix))*
+> *[🔍 check your answer](../tree/3B_babylonian_sqrt_with_fix/3B/fix_compile_error2) (or check the [diff](../commit/3B_babylonian_sqrt_with_fix))*
 
 <br>
 
@@ -541,7 +541,7 @@ $ build -help
 >
 > **[Click here to access the initial project files](../tree/3B_log_one_plus_x_with_error/3B/fix_compile_error3)**
 > 
-> *[🔍 check your answer](../tree/3B_log_one_plus_x_with_fix/3B/fix_compile_error3)* (or check the [diff](../commit/3B_log_one_plus_x_with_fix))*
+> *[🔍 check your answer](../tree/3B_log_one_plus_x_with_fix/3B/fix_compile_error3) (or check the [diff](../commit/3B_log_one_plus_x_with_fix))*
 
 <br>
 
@@ -549,7 +549,7 @@ $ build -help
 > 
 > **[Click here to access the initial project files](../tree/3B_normal_with_error/3B/fix_compile_error4)**
 > 
-> *[🔍 check your answer](../tree/3B_normal_with_fix/3B/fix_compile_error4)* (or check the [diff](../commit/3B_normal_with_fix))*
+> *[🔍 check your answer](../tree/3B_normal_with_fix/3B/fix_compile_error4) (or check the [diff](../commit/3B_normal_with_fix))*
 
 <br>
 
@@ -557,11 +557,16 @@ $ build -help
 > 
 > **[Click here to access the initial project files](../tree/3B_compute_mean_with_error/3B/fix_link_error1)**
 > 
-> *[🔍 check your answer](../tree/3B_compute_mean_with_fix/3B/fix_link_error1)* (or check the [diff](../commit/3B_compute_mean_with_fix))*
+> *[🔍 check your answer](../tree/3B_compute_mean_with_fix/3B/fix_link_error1) (or check the [diff](../commit/3B_compute_mean_with_fix))*
 
 <br>
 
 > ▶️ take an existing project with a link-time error (multiple definitions), and fix it. 
+> ▶️ We have a program to print each of its arguments backwards in upper case. The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
+> 
+> **[Click here to access the initial project files](../tree/3B_reverse_args_with_error/3B/fix_link_error2)**
+> 
+> *[🔍 check your answer](../tree/3B_reverse_args_with_fix/3B/fix_link_error2) (or check the [diff](../commit/3B_reverse_args_with_fix))*
 
 <br>
 
