@@ -156,7 +156,8 @@ Advantages:
 In addition to one-dimensional arrays, C++ allows us to create multidimensional arrays, which are useful for representing data arranged in rows and columns (2D), or even higher-dimensional structures.
 The most common case is the two-dimensional array, which you can think of as a table or matrix.
 
-**Declaring a 2D Array:**
+### Declaring a 2D Array:
+
 The syntax to declair a 2D array is an extension of the one-dimensional case where we simply add a second dimension, for example we can declair a 3x4 matrix of integer 
 
 ```cpp
@@ -173,7 +174,8 @@ Row 2: [][][][]
 >As with 1D arrays, the dimensions need to be known at compile time
 >
 
-**Inizializing a 2D Array**
+### Inizializing a 2D Array
+
 We can use the same notation used for 1D Array and provide the values within nested braces such as:
 ```cpp
 int matrix[2][3]={
@@ -206,7 +208,7 @@ int matrix[][3]={1,2,3,4,5,6};
 
 > [!NOTE] The second dimension cannot be omitted — even if you provide all values!
 
-**Accessing Elements**
+### Accessing Elements
 
 We use two indices, one specify the row and the other the column 
 
