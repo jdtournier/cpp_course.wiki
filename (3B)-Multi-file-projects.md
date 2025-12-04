@@ -847,7 +847,7 @@ int main (int argc, char* argv[])
 >
 > Spend some time to make sure you understand how this all works!
 >
-> *[🔍 check your answer](../tree/3B_check_for_cmdline_option/3B/process_patient_data)*
+> *[🔍 check your answer](../tree/3B_check_for_cmdline_option/3B/process_patient_data) (or check the [diff](../commit/3B_check_for_cmdline_option))*
 
 <br>
 
@@ -871,7 +871,7 @@ It would make sense to print out information about the file we are loading when 
 
 > ▶️ Modify your code to include the `debug.h` header file in your `load_data.cpp` file, and to print out information about the file you're about to load when in verbose mode. Also print out information about the file you have just loaded before returning from your data loading function. 
 >
-> *[🔍 check your answer](../tree/3B_add_verbose_mode/3B/process_patient_data)*
+> *[🔍 check your answer](../tree/3B_add_verbose_mode/3B/process_patient_data) (or check the [diff](../commit/3B_add_verbose_mode))*
 
 <br>
 
@@ -922,7 +922,7 @@ To ease the process of printing logging information when verbose mode is enabled
 > 
 > In this case, it makes sense to declare this function `inline`, since most of the time our program will not be running in debug mode, and the function should essentially do nothing. If the compiler can inline our function, the only runtime performance overhead will be a simple `if` statement, rather than a full-blown function call.
 >
-> *[🔍 check your answer](../tree/3B_add_logging_function/3B/process_patient_data)*
+> *[🔍 check your answer](../tree/3B_add_logging_function/3B/process_patient_data) (or check the [diff](3B_add_logging_function))*
 
 <br>
 
@@ -988,7 +988,7 @@ termviz::plot().line (vec);
 
 > ▶️ Modify the code we have been working on so far to plot the data for the first patient in the file.
 >
-> *[🔍 check your answer](../tree/3B_plot_patient_data/3B/process_patient_data)*
+> *[🔍 check your answer](../tree/3B_plot_patient_data/3B/process_patient_data) (or check the [diff](../commit/3B_plot_patient_data))*
 
 <br>
 
@@ -1030,7 +1030,7 @@ By default, the limits are set based on the first line plotted, which may not be
 
 > ▶️ Modify the plotting call to also plot the data for all the other patients in the file.
 >
-> *[🔍 check your answer](../tree/3B_plot_all_patient_data/3B/process_patient_data)*
+> *[🔍 check your answer](../tree/3B_plot_all_patient_data/3B/process_patient_data) (or check the [diff](../commit/3B_plot_all_patient_data))*
 
 <br>
 
@@ -1107,7 +1107,7 @@ However, when accessing our variable or function from *outside* of the `debug` n
 
 >▶️ Modify your `debug.h` header file as above. Now make any further changes to your code necessary for your program to compile and run correctly.
 >
-> *[🔍 check your answer](../tree/3B_add_debug_namespace/3B/process_patient_data)*
+> *[🔍 check your answer](../tree/3B_add_debug_namespace/3B/process_patient_data) (or check the [diff](../commit/3B_add_debug_namespace))* 
 
 <br>
 

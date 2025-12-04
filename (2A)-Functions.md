@@ -1156,11 +1156,7 @@ float max_of_float2 (float x, float y);
 float max_of_float3 (float x, float y, float z);
 ...
 ```
-and we would then need to make sure to use the correct one in the appropriate
-context, which needlessly complicates and obscure the intent of the code at the
-point of use. With function overloading, we can write much cleaner and more
-expressive code that focuses on what we want the code to do, rather than
-worrying about exactly which types are being used at which point.
+and we would then need to make sure to use the correct one in the appropriate context, which needlessly complicates and obscures the intent of the code at the point of use. With function overloading, we can write much cleaner and more expressive code that focuses on what we want the code to do, rather than worrying about exactly which types are being used at which point.
 
 <br>
 
