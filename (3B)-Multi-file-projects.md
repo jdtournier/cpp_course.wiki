@@ -579,7 +579,7 @@ There are a few issues you may have noticed when completing the exercises above:
 
 - The *definition* of a function must include the exact same *declaration* as was provided in the header. Otherwise, they are understood to refer to different functions (maybe overloads of the same function). This can also lead to *undefined reference* errors, since there is no implementation for the version of the function declared in your header file, which the rest of the program expects (even though you have provided an implementation, it's for a *different* function). 
 
-- An error within a header file can lead to compile-time errors being reported elsewhere in, for example in the `cpp` files that include that header. This is typically due to a missing semicolon (`;`) to end a function declaration, or a missing closing brace (`}`). This is a consequence of the way the compiler works: all `#include` directives are processed first, and the result is the fed into the compiler as one stream of code. At this point, the compiler will have a hard time figuring out exactly where the error originates from.
+- An error within a header file can lead to compile-time errors being reported elsewhere, for example in the `cpp` files that include that header. This is typically due to a missing semicolon (`;`) to end a function declaration, or a missing closing brace (`}`). This is a consequence of the way the compiler works: all `#include` directives are processed first, and the result is the fed into the compiler as one stream of code. At this point, the compiler will have a hard time figuring out exactly where the error originates from.
 
 As you can appreciate, there a few additional considerations to take into account when working with a multi-file project, but with a bit of practice, you will soon learn how to spot these problems and avoid them in the first place! 
 
@@ -604,11 +604,11 @@ where $\bar{x}$ is the mean.
 >
 > Modify your `main()` function to display both the mean and standard deviation for each patient in the input file.
 >
-> *[🔍 check your answer](../tree/3B_compute_std_dev/3B/process_patient_data)*
+> *[🔍 check your answer](../tree/3B_compute_std_dev/3B/process_patient_data) (or check the [diff](../commit/3B_compute_std_dev))*
 
 <br>
 
-We are now going to move the definition for our `pow2()` function inside our `stats.h` header file. In this case, the primary motivation for doing this is that it allows the compiler to replace a call to our function (`pow2(x)`) with the code that the function would have executed: just multiple the argument by itself (`x*x`). This avoids the computation and memory overhead associated with the function call (setting up the call stack frame, invoking the function, and then deleting the stack frame after the call), at the expense of inserting additional code at the point where we would have called the function. Hence, the primary (but not only) motivation for declaring a function `inline` is to improve performance.
+We are now going to move the definition for our `pow2()` function inside our `stats.h` header file. In this case, the primary motivation for doing this is that it allows the compiler to replace a call to our function (`pow2(x)`) with the code that the function would have executed: just multiply the argument by itself (`x*x`). This avoids the computation and memory overhead associated with the function call (setting up the call stack frame, invoking the function, and then deleting the stack frame after the call), at the expense of inserting additional code at the point where we would have called the function. Hence, the primary (but not only) motivation for declaring a function `inline` is to improve performance.
 
 For this to work, the compiler needs to know what code to substitute in place of the function call &ndash; and for that work, the full definition must be in the header file, so that it becomes available in any other `cpp` file that includes that header file. Ordinarily, this would break the [one definition rule](https://en.wikipedia.org/wiki/One_Definition_Rule) &ndash; which is why we have to use the `inline` keyword. 
 
@@ -618,7 +618,7 @@ For this to work, the compiler needs to know what code to substitute in place of
 > 
 > Now add the `inline` keyword directly in front of the function signature for your `pow2()` function, as the first word on the same line. Can you compile your project now?
 >
-> *[🔍 check your answer](../tree/3B_declare_pow2_inline/3B/process_patient_data)*
+> *[🔍 check your answer](../tree/3B_declare_pow2_inline/3B/process_patient_data) (or check the [diff](../commit/3B_declare_pow2_inline))*
 
 <br>
 
@@ -644,12 +644,12 @@ There are many tools available to programmers to assist with debugging: we can u
 
 On this course, we suggest relying on two simple approaches:
 - Printing out the values of various variables at different points in the program, to make sure all the values are as you were expecting. If you can identify some variable with an unexpected value, you can backtrack to where that variable was set, and inspect what happened at that point, and hopefully figure out the problem.
-- Adding a [verbose mode](https://www.lenovo.com/gb/en/glossary/what-is-verbose-mode/) to your program. The idea is to provide a way to activate a special debugging mode for our program, which will cause it to produce a much more [detailed *log*](https://en.wikipedia.org/wiki/Logging_%28computing%29) of what it is doing. This allows you and your users to figure out the exact sequence of events leading up to the crash. It also has the advantage of being built into your program: you should not need to recompile your program to enable it. This kind of functionality becomes especially important as your project grows in size and complexity, and start being used more widely by other people.
+- Adding a [verbose mode](https://www.lenovo.com/gb/en/glossary/what-is-verbose-mode/) to your program. The idea is to provide a way to activate a special debugging mode for our program, which will cause it to produce a much more [detailed *log*](https://en.wikipedia.org/wiki/Logging_%28computing%29) of what it is doing. This allows you and your users to figure out the exact sequence of events leading up to the crash. It also has the advantage of being built into your program: you should not need to recompile your program to enable it. This kind of functionality becomes especially important as your project grows in size and complexity, and starts being used more widely by other people.
 - Plotting the data that you are currently working with is also a good way to identify issues that may not be so easy to spot simply by printing out the values on the terminal. This is important particularly when processing signals or images. 
 
 ## Printing out variables 
 
-Printing out the value of variables like this is also referred to a [printf debugging](https://www.computer-dictionary-online.org/definitions-d/debugging-by-printf), and is often the simplest way to debug a problem. It serves two purposes:
+Printing out the value of variables like this is also referred to a [printf debugging](https://www.computer-dictionary-online.org/definitions-d/debugging-by-printf), and is often the simplest way to debug a problem (though not necessarily the most efficient!). It serves two purposes:
 - It gives us an indication of how far the program got before crashing or misbehaving, and how it got there.
 - It allows us to identify variables with unexpected values.
 
@@ -717,13 +717,13 @@ You'll note that your program is stuck in a loop and keeps printing values to th
 
 > ▶️ Having identified the issue, modify your code to detect when this issue is going to happen, in which case it should stop execution and provide a helpful error message to the user with some suggestion as to what to do.
 >
-> *[🔍 check your answer](../blob/3B_check_zero_derivative/3B/find_roots/main.cpp)*
+> *[🔍 check your answer](../blob/3B_check_zero_derivative/3B/find_roots/main.cpp) (or check the [diff](../commit/3B_check_zero_derivative))*
 
 <br>
 
 > ▶️ Modify your code to allow the user to specify the initial guess as the first command-line argument. If unspecified, the initial guess should be left at zero. 
 >
-> *[🔍 check your answer](../blob/3B_initial_guess_as_first_argument/3B/find_roots/main.cpp)*
+> *[🔍 check your answer](../blob/3B_initial_guess_as_first_argument/3B/find_roots/main.cpp) (or check the [diff](../commit/3B_initial_guess_as_first_argument))*
 
 <br>
 
@@ -775,7 +775,7 @@ One way to fix this problem is to check for changes in the value of `x` *after* 
 
 > ▶️ Modify the program to terminate when there is no difference between `x` and its previous value. Verify that this does resolve the issue.
 >
-> *[🔍 check your answer](../blob/3B_update_convergence_check/3B/find_roots/main.cpp)*
+> *[🔍 check your answer](../blob/3B_update_convergence_check/3B/find_roots/main.cpp) (or check the [diff](../commit/3B_update_convergence_check))*
 
 <br>
 
