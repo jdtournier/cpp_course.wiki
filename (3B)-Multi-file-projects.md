@@ -545,11 +545,11 @@ $ build -help
 
 > ▶️ We have a program to compute $log(1+x)$ using its Maclaurin series.
 >
-> **[Click here to access the initial project files](../tree/3B_one_plus_x_with_error/3B/fix_compile_error3)**
+> **[Click here to access the initial project files](../tree/3B_log_one_plus_x_with_error/3B/fix_compile_error3)**
 > 
 > The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
 > 
-> *[🔍 check your answer](../tree/3B_one_plus_x_with_fix/3B/fix_compile_error3)* (or check the [diff](../commit/3B_one_plus_x_with_fix))*
+> *[🔍 check your answer](../tree/3B_log_one_plus_x_with_fix/3B/fix_compile_error3)* (or check the [diff](../commit/3B_log_one_plus_x_with_fix))*
 
 <br>
 
