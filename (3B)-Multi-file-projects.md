@@ -514,8 +514,8 @@ $ build -help
 
 > ▶️ We have a program that loads arrays of values from two separate text files, adds the values element-by-element to produce a new array of values, and stores the values produced in another text file.
 > 
-> **[Click here to access the initial project files](../tree/3B_initial_add_array/3B/split_single_file)**> 
-> 
+> **[Click here to access the initial project files](../tree/3B_initial_add_array/3B/split_single_file)**
+>
 > The program is currently written as a single file. Your task is to split it over multiple files in a suitable structure, as shown above.
 > 
 > *[🔍 check your answer](../tree/3B_split_program/3B/split_single_file)* (or check the [diff](../commit/3B_split_program))*
@@ -524,7 +524,7 @@ $ build -help
 
 > ▶️ We have been given a project to list prime numbers up to 100:
 >
-> **[Click here to access the initial project files](../tree/3B_primes_with_compile_error/3B/fix_compile_error1)**> 
+> **[Click here to access the initial project files](../tree/3B_primes_with_compile_error/3B/fix_compile_error1)**
 > 
 > The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
 > 
@@ -532,7 +532,24 @@ $ build -help
 
 <br>
 
-> ▶️ take an existing project with a compile-time error (mismatched definition), and fix it. 
+> ▶️ We have a program to compute the square root of a number using the Babylonian method.
+>
+> **[Click here to access the initial project files](../tree/3B_babylonian_sqrt_with_compile_error/3B/fix_compile_error2)**
+> 
+> The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
+> 
+> *[🔍 check your answer](../tree/3B_babylonian_sqrt_with_fix/3B/fix_compile_error2)* (or check the [diff](../commit/3B_babylonian_sqrt_with_fix))*
+
+<br>
+
+
+> ▶️ We have a program to compute $log(1+x)$ using its Maclaurin series.
+>
+> **[Click here to access the initial project files](../tree/3B_one_plus_x_with_error/3B/fix_compile_error3)**
+> 
+> The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
+> 
+> *[🔍 check your answer](../tree/3B_one_plus_x_with_fix/3B/fix_compile_error3)* (or check the [diff](../commit/3B_one_plus_x_with_fix))*
 
 <br>
 
