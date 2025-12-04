@@ -139,13 +139,13 @@ Advantages:
 <BR>
 
 > ▶️ Exercise
->Write a C++ program that:
->Declares an array of 9 integers.
->Initialises it using a braced initializer list with numbers {1..9}.
->Uses a for loop to print each element and its index.
->Uses a range-based for loop to compute and print the sum of all elements.
+> Write a C++ program that:
+> - Declares an array of 9 integers.
+> - Initialises it using a braced initializer list with numbers {1..9}.
+> - Uses a for loop to print each element and its index.
+> - Uses a range-based for loop to compute and print the sum of all elements.
 >
-*[🔍 check your answer](_Solutions-2B#Use of 1D Arrays)*
+> *[🔍 check your answer](_Solutions-2B#Use_of_1D_Arrays)*
 >
 <BR>
 
