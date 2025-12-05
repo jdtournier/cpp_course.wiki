@@ -234,6 +234,26 @@ Take time to inspect the compiler's error messages: you will see a *lot* of
 them, and it really is worthwhile spending some time to familiarise yourself
 with them!
 
+### The `auto` keyword
+
+When declaring a variable, there is often enough context for the compiler to work out what the type must be. In such cases, we can use the keyword `auto` instead of the actual type, which instructs the compiler to use whichever type it can deduce, typically by inspecting the type of the value that is being assigned to our variable when it is declared.
+
+For example:
+```cpp
+auto i = 3;           // <- int (default)
+auto d = 45.4;        // <- double (default floating-point type)
+```
+In the example above, the variables are being assigned values from [literals](https://www.geeksforgeeks.org/cpp/cpp-literals/), whose type is deduced by the compiler as a `double` if there is a decimal point, or `int` otherwise. 
+
+There are other ways to specify literals if slightly different types are required (refer to the previous link for details). The main ones to know about are the `u` suffix to modify the `int` to its `unsigned` variant, and the `f` prefix to modify the `double` to its single-precision `float` variant (lower case or upper case are considered equivalent):  
+
+```cpp
+auto u = 34U;         // <- unsigned int
+auto f = -34.23f;     // <- float 
+```
+While is makes little sense to use the `auto` keyword for simple variable declarations, they can be very convenient when variables are declared as the return value of a function (we'll describe this when we cover [functions]((2A)-Functions#the-auto-keyword)).
+
+
 ## Arithmetic operators
 
 C++ (and C, and many other languages!) provide standard *operators* to perform

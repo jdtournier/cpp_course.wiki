@@ -481,6 +481,9 @@ while (std::getline (infile, line)) {
 
 <br>
 
+> [!TIP]
+> In the exercise above, you may find it useful to use the `auto` keyword when declaring the `data` vector in your `main()` function &ndash; assuming you are assigning the return value of your `load_patient_data()` function to that variables when declaring it. This works because the compiler already knows what type the `load_patient_data()` function should return, based on its earlier declaration. This is when the `auto` keyword starts to become more useful: it is considerably easier and less error-prone to write `auto` rather than the full type declaration, without losing much of the code's expressiveness.   
+
 Hopefully, by now you can see how we can use the combination of `std::getline()` and C++ string streams to handle data stored in different ways. 
 
 

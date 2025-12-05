@@ -874,3 +874,8 @@ within the container.
 - `std::transform`: Applying a function to every element and storing the result
   elsewhere (often in a different vector).
 - `std::replace`: Replacing all occurrences of one value with another.
+
+
+
+
+**TODO: make sure to have a small section about `auto`, picking up the thread from previous mentions of the keyword in prior sessions.** 

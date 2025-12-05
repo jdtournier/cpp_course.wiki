@@ -189,6 +189,17 @@ However, we will soon learn about ways to define more complex *compound* data
 types that can be used as containers for more than a single variable, and these
 *can* be used as the return type. We will cover this later on.
 
+#### The `auto` keyword
+
+We saw in the last session that the `auto` keyword can be used to declare a variable while relying on the compiler to deduce its type from the context. This can be very convenient when assigning the return value of a function to a new variable. For example:
+```cpp
+auto bmi = compute_bmi (w, h);
+```
+In the example above, we have already declared the function `compute_bmi()` as returning a `float`. The compiler can therefore deduce that the variable `bmi` should be declared as a `float`. 
+
+While the example above is relatively trivial (we could after all simply look out the function declaration ourselves to work out that it returns a `float`!), it becomes much more useful when dealing with more complex types, as we'll see in subsequent sessions.
+
+
 ### The function name
 
 The function name is the next part of the function declaration, and allows the
