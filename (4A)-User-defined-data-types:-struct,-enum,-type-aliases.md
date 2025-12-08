@@ -1,12 +1,155 @@
 So far, we have been relying on the data types and structures provided to us by the C++ standard: `int`, `float`, `double`, `std::vector`, `std::string`, ... However, C++ encourages us to create our own data types to represent more complex data structures as required by the particular problem we are trying to solve. In this session, we will introduce the various ways we can define our own custom data types.
 
+
+# Enumerations (`enum` and `enum class`)
+
+Many projects require us to operate on *categorical* variables. For example, our `Student` class may have a `status` field:
+```cpp
+struct Student {
+  int ID;
+  std::string name;
+  float GPA;
+  std::array<int,3> dob;
+  int status;
+};
+```
+The status of the student could include *prospective*, *enrolled*, *interrupted*, *withdrawn*, or *completed*. We could simply introduce the *convention* within our code that each of these is represented by a different integer value for `status`: for example, `status=0` corresponds to *prospective*, `status=1` corresponds to *enrolled*, etc. However, this is very error prone:
+- it is not obvious what the status is just by looking at the value (an integer is not easily interpretable, and requires intimate knowledge of what the codes mean)
+- there is no way to enforce that the values used are always valid (what if someone sets the `status` to the integer value `1012`, which has no corresponding interpretation?).
+
+Enumeration types are designed for this purpose. We can define a *type* that can only take on values from the specific set we provide. These values are represented by human-readable *names*, rather than "magic numbers". For example, this is how we would declare the student status:
+```cpp
+enum Status {
+  Prospective, 
+  Enrolled, 
+  Interrupted, 
+  Withdrawn, 
+  Completed
+};
+``` 
+which we can then use as the *type* for our `status` variable:
+```cpp
+struct Student {
+  int ID = 0;
+  std::string name;
+  float GPA = 0.0;
+  std::array<int,3> dob = { 0, 0, 0 };
+  Status status = Prospective;
+};
+```
+In the above, we've set the default status to `Prospective`. 
+
+Behind the scenes, these `enum` types are actually implemented as regular integers. However, by declaring them this way, we assign a meaningful interpretation to each value, making the code more readable. 
+
+However, this way of declaring enumerations was introduced to the C language back in 1989, and is now considered outdated and comparatively unsafe. Modern C++ introduces an improved version: the `enum class`. To use this, we only need to insert the `class` keyword (or equivalently, `struct`) after `enum`:
+
+```cpp
+enum class Status {
+  Prospective, 
+  Enrolled, 
+  Interrupted, 
+  Withdrawn, 
+  Completed
+};
+``` 
+which we can then use as before:
+```cpp
+struct Student {
+  int ID = 0;
+  std::string name;
+  float GPA = 0.0;
+  std::array<int,3> dob = { 0, 0, 0 };
+  Status status = Status::Prospective;
+};
+```
+In the above, you'll note that we prefixed the value `Prospective` with the `Status` enum scope. This is because the value names for an `enum class` variables are now restricted to *scope* of that type (not the global scope as is the case with traditional `enum`). The advantage of this approach is that it reduces the risk of [name collisions]((3B)-Multi-file-projects#why-do-we-need-namespaces) (maybe even between different `enum` variables). For example, we may have a completely different `enum` in our codebase (maybe introduced by including an external library) that declares an `enum RequestStatus`, whose possible values include `Completed`: this would clash with our `enum`. This is no longer an issue when using an `enum class`.
+
+A further advantage of `enum class` is that it is more [type-safe](https://en.wikipedia.org/wiki/Type_safety). It is not possible to convert an `enum class` to its underlying integer, or compare its value to an integer (both of which are allowed using regular `enum`s). This ensures that the values in our variable can only be set using one of its specified values. It also ensures that we cannot compare two different `enum` variables of different types: for example, we cannot compare our student `Status` variable to a different variable of type `RequestStatus` if either of them is declared as an `enum class`, whereas this would be acceptable using regular `enum`s, even if it makes little sense from our program's point of view.
+
+For these reasons, it is strongly recommended to use `enum class` in your own code. 
+
+<br>
+
+> ▶️ enum example. 
+>
+> [🔍 check your answer](TODO)
+
+<br>
+
+> ▶️ amend code with a different enum and allow comparison between them. Use enums that have similar interpretations, but values in different orders, to demonstrate that comparison is completely meaningless. Introduce name conflict, see what happens. 
+>
+> [🔍 check your answer](TODO)
+
+<br>
+
+> ▶️ amend code using `enum class` and check that it avoids such errors. Demonstrate that it is not possible to convert it to `int`. Add code to convert from enum to string and vice-versa. 
+>
+> [🔍 check your answer](TODO)
+
+<br>
+
+
+# Type Aliases (`typedef` and `using`)
+
+It is sometimes useful to define a [type alias]() for a type you use throughout your code. There are two main reasons for doing this:
+- The type has a complex declaration, for example `std::vector<std::vector<float>>`, which is cumbersome to write, difficult to remember, and does not carry any obvious meaning as to what it is supposed to represent.
+- The type is subject to change in the future. For example, we may be using `float` as the default type for our computations, but it is not unlikely that we may need to switch to `double` at some point if we encounter issues with machine precision. 
+
+To deal with this, we can define a *type alias*. These effectively allow us to declare another *name* for the same type &ndash; one that is more expressive and more closely tied to its intended purpose. These come in two forms:
+
+
+## The `typedef` keyword (legacy)
+
+The traditional way to declare a type alias is using the `typedef` keyword, for example:
+
+```cpp
+typedef float ctype;
+```
+This means that we can now declare variables of type `ctype`, which the compiler will now understand to actually mean `float`.
+
+As another example: 
+
+```cpp
+typedef std::vector<std::vector<float>> PatientList;
+```
+Similarly, this means we can declare variables of type `PatientList`, and the compiler will understand that we actually mean `std::vector<std::vector<float>>`. 
+
+
+## The `using` keyword 
+
+While you will encounter uses of the `typedef` keyword in older code, it is no longer recommended. Modern C++ instead relies on the `using` keyword. These are the equivalent modern versions for the type aliases declared above:
+```cpp
+using ctype = float;
+```
+or:
+```cpp
+using PatientList = std::vector<std::vector<float>>;
+```
+While the syntax is sligtly different (note in particular the different order of declaration: the name of the alias now precedes what it represents), they have essentially the same effect. However, the `using` declaration is more flexible, particularly when dealing with templates (we will cover this later on in the course), and is the recommended approach.
+
+## Why use type aliases?
+
+In the first example above, we can use `ctype` instead of `float` as the type for all the variables involved in our computations, which could span multiple files and many functions. If we ever wish to switch to using `double`, we only need to change that type alias (a one-line change), and recompile the code. The alternative is to search through the entire codebase for all occurrences of the keyword `float`, check whether or not each occurrence is involved in one of the relevant computations (we can't change *all* occurrences, many of them will be in unrelated code!), and replace all relevant occurrences &ndash; a process that is both laborious and error-prone (depending on the size of the project).
+
+In the second example, we can declare our functions as returning a `PatientList`, or declare a new list of patient data using that type. This is much more expressive and less error-prone than using the full original type. 
+
+
+<br>
+
+> ▶️ amend your `compute_mean` project to make use of type aliases to declare the type used to hold the data values read from file, and the type used to represent the full set of patient data.
+>
+> [🔍 check your answer](TODO)
+
+<br>
+
+
 # Structures (`struct`)
 
-The concept of a `struct` is common to almost all languages. We can define a `struct` as a way to group related data items of potentially different types into a single unit. For example, we can think of a structure as a complete record, grouping a student's ID, name, and GPA together into a single unit. Let's illustrate with an example.
+The concept of a *struct* is common to almost all languages (MatLab, Python, C, C++, C#, Java, Go, Rust, ...). We can define a *struct* as a way to group related data items of potentially different types into a single unit. For example, we can think of a structure as a complete record, grouping a student's ID, name, and GPA together into a single unit. Let's illustrate with an example.
 
-## Declaring a `struct`
+## Declaring a struct
 
-We can declare a `struct` using the `struct` keyword, followed by the *name* of the struct, and its contents within braces:
+We can declare a *struct* using the `struct` keyword, followed by the *name* of the struct, and its contents within braces:
 ```cpp
 struct Student {
   int ID;
@@ -24,14 +167,14 @@ We can declare new variables of type `Student`:
 Student first_student;
 ```
 
-Note that we can also use our new `struct` in more complex structures, as we would any other type. For example, we can create a `std::vector` of `Student`:
+Note that we can also use our new *struct* in more complex data structures, as we would any other type. For example, we can create a `std::vector` of `Student`:
 ```cpp
 std::vector<Student> year1_students;
 ```
 
 ## Accessing members of a `struct`
 
-As we have already seen in other contexts, we can access members of our `struct` using the [dot operator](https://www.geeksforgeeks.org/dot-operator-in-cpp/). We can use this to set or get our member variables:
+As we have already seen in other contexts, we can access members of our *struct* using the [dot operator](https://www.geeksforgeeks.org/dot-operator-in-cpp/). We can use this to set or get our member variables:
 ```cpp
 first_student.ID = 2349423;
 first_student.name = "Jane Doe";
@@ -44,10 +187,11 @@ std::cout << "student 1 is \"" << first_student.name << "\", born "
 ```
 ## Initialiasing or assigning using aggregate initialisation
 
-We can also use [aggregate initialisation](https://www.geeksforgeeks.org/aggregate-initialization-in-cpp-20/) to initialise the members of our `struct`. To do this, we place the desired values for each of member of our `struct`, in the order of their declaration within the `struct`, within braces:
+We can also use [aggregate initialisation](https://www.geeksforgeeks.org/aggregate-initialization-in-cpp-20/) to initialise the members of our *struct*. To do this, we place the desired values for each of member of our *struct*, in the order of their declaration within the *struct*, within braces, separated by commas:
 ```cpp
 Student other_student = { 2948532, "John Smith", 3.4, { 28, 4, 2005 } };
 ```
+Note in the above that the initialisation of the `dob` member variable itself uses aggregate initialisation &ndash; in this case *nested* within the broader initialisation of its parent `struct`.
 
 Note that this syntax can also be used after the initial declaration to assign new values to our `struct`:
 ```cpp
@@ -92,7 +236,7 @@ void print (const Student& s)
 ```
 This passes a [reference]((2A)-Functions#introducing-references) to the function, which is just another name for the same variable. This avoids the need to create a copy. The use of the `const` keyword then guarantees that our function will not modify that variable. 
 
-Of course, in cases where we wish to modify the variable, we can pass the value by reference. For example, the following example ensures all the values in our Student record are sensible (maybe to avoid crashing the system if the values are used in subsequent operations):
+Of course, in cases where we wish to modify the contents of the original variable, we can pass the value by reference. For example, the following function makes sure that all the values in our Student record are sensible by modifying them if required (maybe to avoid crashing the system if the values are used in subsequent operations):
 ```cpp
 void sanitise (Student& s)
 {
@@ -113,7 +257,7 @@ void sanitise (Student& s)
 
 ## Returning `struct` variables from functions
 
-Again, variables of some `struct` type can be returned by a function. For example:
+Variables of some `struct` type can also be returned by a function. For example:
 ```cpp
 Student enter_new_record() 
 {
@@ -136,7 +280,7 @@ You can see from the code above that the function will create a local variable o
 auto new_student = enter_new_record();
 ```
 
-In the above call, the local variable `s` in our `enter_new_record()` function *should* be copied into the *different* variable `new_student` in the invoking code. Thankfully, all modern compilers are able to optimise this out by performing [copy elision](https://www.geeksforgeeks.org/cpp/copy-elision-in-cpp/). This means that in practice, there is no loss of performance due to copying the return value &ndash; we don't need to worry about this. 
+In the above call, the local variable `s` in our `enter_new_record()` function *should* be copied into the *different* variable `new_student` in the invoking code. Thankfully, all modern compilers are able to optimise out this copy operation by performing [copy elision](https://www.geeksforgeeks.org/cpp/copy-elision-in-cpp/). This means that in practice, there is no loss of performance due to copying the return value &ndash; we don't need to worry about this. 
  
 <br>
 
@@ -156,151 +300,48 @@ In the above call, the local variable `s` in our `enter_new_record()` function *
 > When we need to return multiple values from a function, it is often better to define a new `struct` for our return type, and return that: when using this function, it is *much* clearer what is an input and what is an output, and results in fewer surprises for anyone using our function (again, including our future selves) or reading our code. 
 
 
-# Enumerations (`enum` and `enum class`)
+# Classes (`class`)
 
-Many projects require us to operate on *categorical* variables. For example, our `Student` class may have a `status` field:
-```cpp
-struct Student {
-  int ID;
-  std::string name;
-  float GPA;
-  std::array<int,3> dob;
-  int status;
-};
-```
-The status of the student could include *prospective*, *enrolled*, *interrupted*, *withdrawn*, or *completed*. We could simply introduce the *convention* within our code that each of these is represented by a different integer value for `status`: `status=0` corresponds to *prospective*, `status=1` corresponds to *enrolled*, etc. However, this is very error prone:
-- it is not obvious what the status is just by looking at the value (an integer is not easily interpretable, and requires intimate knowledge of what the codes mean)
-- there is no way to enforce that the values used are always valid (what if someone sets the `status` to the integer value `1012`, which has no corresponding interpretation?).
+Classes extend the concept of structures by introducing the concept of *member functions* (also known as *methods*) to interact with the member variables, and *access specifiers* to limit access to some or all member variables. 
 
-- Concept and Purpose: Defining a type that consists of a set of named integer
-  constants (enumerators).
-  - Goal: To improve readability and replace "magic numbers" with descriptive names.
-
-- Traditional Enumerations (`enum`):
-  - Syntax and basic usage.
-  - The issue of "scoping pollution" (enumerator names leaking into the
-    surrounding scope).
-  - Implicit conversion of enumerators to `int` and the resulting safety
-    concerns.
-
-- Scoped Enumerations (`enum class` - Recommended Modern C++):
-  - Introducing the `enum class` syntax.
-  - Demonstrating how it prevents scope pollution, requiring the scope
-    resolution operator (e.g., `Color::Red`).
-  - Highlighting that scoped `enums` are strongly typed, preventing implicit
-    conversion to `int`.
-
-- Underlying Type: Specifying the underlying integer type for an enumeration
-  (e.g., `enum class Status : short { ... };`).
-
-
-# Type Aliases (`typedef` and `using`)
-
-- Concept and Purpose: Creating a simpler or more descriptive alias
-  (alternative name) for a complex or existing type.
-  - Goal: To improve code clarity and maintainability.
-
-- The `typedef` Keyword (Legacy):
-  - Syntax and common use cases (e.g., aliasing pointer types, function
-    pointers).
-
-- The `using` Keyword (Modern C++):
-  - Introducing the preferred modern syntax: `using NewName = ExistingType;`.
-  - Demonstrating how `using` is cleaner and more powerful than `typedef`,
-    especially with templates (though template usage can be kept simple for an
-    introductory course).
-
-- Practical Applications: Using aliases to simplify standard library types
-  (e.g., `std::vector<std::string>` to `StringList`).
-
----
-
----
-
-# C++ classes
-
-Classes can be thought of an extension of structures
-- indeed, in C++, `struct` are also classes!
-
-Classes are user-defined data types that can be used to group data, but also:
-- allow the class to provide *member functions* to interact with the data
-- provide *access specifiers* to limit access to some or all member variables
-
-Classes are central to Object-Oriented Programming
-- a class is essentially a *blueprint* for objects of that type
-- a class is used to represent a broadly independent aspect of our program 
-- an instance of a class is also referred to as an *object*
-
-We have already used a number of standard classes:
-- `std::string`, `std::vector`, `std::ifstream`, ...
-
+Classes are central to Object-Oriented Programming, and are available across [many programming languages](https://en.wikipedia.org/wiki/List_of_programming_languages_by_type#Object-oriented_class-based_languages) (including Java, Python, C++, C#, and even MatLab). A class is essentially a *blueprint* for *objects* of that type, and is used to represent a broadly independent *component* of our program. In this context, an instance of a class is also referred to as an *object*. You have already used a number of standard classes: `std::string`, `std::vector`, `std::ifstream`, ...
 
 ## Class member functions or methods
 
-*Methods* or *member functions* are functions that are accessed via an existing *instance* of a class using the [dot operator]((https://www.geeksforgeeks.org/dot-operator-in-cpp/)
-
-You have already been using methods throughout the course so far:
+*Methods* or *member functions* are functions that can be invoked via an existing *instance* of a class using the [dot operator](https://www.geeksforgeeks.org/dot-operator-in-cpp/). You have already been using methods throughout the course so far:
 - `s.size();`
 - `v.size();`
 - `v.push_back();`
 - `v.insert();`
 - ...
 
-These are a feature of C++ classes
-- you can define your own methods for your own classes
+These are a feature of C++ classes. You can define your own methods for your own classes, as we will see shortly. As you've already seen, methods can be used to *query* or *set* properties of their *object*, or manipulate them in some way. They provide a way to specify the *interface* that users of our class are expected to use in their own code.
 
 ## Access specifiers
 
-Member variables or functions can be declared as *public* or *private*
+Member variables or functions can be declared as *public* or *private*. When **public**, the corresponding variable or function can be accessed from outside the class &ndash; in can be considered to be part of the *interface* of our class, which users of our class have access to. In contrast, when **private**, the variable or function can only be used within another member function of the same class. It constitutes part of the *implementation* of the class, necessary for the class to perform its intended function, but not intended to be part of the *interface* that users would be expected to use.
 
-When **public**, the corresponding variable or function can be used from outside
-the class
+To illustrate this concept, a car is expected to have a steering wheel: this is part of its *public interface*, allowing the driver to make use of the car as intended. However, the *implementation* of how the steering actually works might require other internal components (depending on whether the car features electric or hydraulic power steering, or steer-by-wire, etc), which the driver is not expected to interfere with: these are kept *private*.
 
-When **private**, the variable or function can only be used within another member
-function of the same class
+The ability to protect members in this way supports [*encapsulation*](https://www.geeksforgeeks.org/encapsulation-in-cpp/) and [*abstraction*](https://www.geeksforgeeks.org/abstraction-in-cpp/). Because *private* data can only be modified using *public* methods, the author of the class can ensure the *consistency* of the internal state of their class: this supports *encapsulation*. Users of the class only need to understand the *abstract* interface provided via the *public* methods: this supports *abstraction*. 
 
-The ability to protect members in this way supports
-[*encapsulation*](https://www.geeksforgeeks.org/encapsulation-in-cpp/) and
-[*abstraction*](https://www.geeksforgeeks.org/abstraction-in-cpp/)
-- *private* data can only be modified using *public* methods:
-  - the author of the class can then ensure the *consistency* of the
-    internal state of their class (encapsulation)
-  - users of the class only need to understand the *abstract*
-    interface provided via the *public* methods (abstraction) 
-
-Encapsulation and abstraction are [fundamental features of Object-Oriented
-Programming](https://www.geeksforgeeks.org/object-oriented-programming-in-cpp/)
-- we will cover them in more detail later in the course, when they will make
-  more sense
+Encapsulation and abstraction are [fundamental features of Object-Oriented Programming](https://www.geeksforgeeks.org/object-oriented-programming-in-cpp/). We will cover them in more detail later in the course, when they will make more sense.
 
 ## Difference between `struct` and `class`
 
-In C++, there is actually very little *practical* difference between `struct` and `class`
-- there is however a big *conceptual* difference!
+In C++, there is actually very little *practical* difference between `struct` and `class`. As far as the compiler is concerned, `struct` & `class` are essentially the
+same thing. The only *actual* difference between the two is that *unless otherwise   specified*, members of a `struct` are *public* by default, whereas members of a `class` are *private* by default.
 
-As far as the compiler is concerned, `struct` & `class` are essentially the
-same thing
-- the only *actual* difference between the two is that *unless otherwise
-  specified*:
-  - members of a `struct` are *public* by default
-  - members of a `class` are *private* by default
-
-Nonetheless, you are encouraged to reserve the use of `struct` for small, lightweight containers with public data members only
-- for example, as a way of grouping variables into a single entity that can be
-  returned from a function
-- do not use a `struct` for anything that should provide an abstract interface, and/or
-  where maintaining consistency between member variables is important
-
-&rArr; In general, prefer to define a `class`
+However, there is a big *conceptual* difference between the two! You are encouraged to reserve the use of `struct` for small, lightweight containers with public data members only. For example, you could use a `struct` as a way of grouping variables into a single entity that can be returned from a function. But you should do not use a `struct` for anything that should provide an abstract interface, and/or where maintaining consistency between member variables is important. In general, if in doubt, define a `class` rather than a `struct`.
 
 ## Using classes in our project
 
-We already use plenty of classes in our project:
+We have already used plenty of *standard* classes in our projects so far:
 - `std::string`
 - `std::vector`
 - `std::vector<std:string>`
 
-These already provide all the functionality we need for our program to function
+These already provide all the basic functionality we needed for our simple programs. 
 
 But what if we need to use our DNA shotgun sequencing algorithm as part of a
 broader project?
@@ -315,6 +356,9 @@ class ShotgunSequencer {
 
 };
 ```
+
+C++ classes are declared similarly to `struct`s &ndash; indeed, in C++, `struct` are almost the same as classes (there is only one very minor difference, which we'll cover later).
+
 - a class is declared using the keyword `class` 
   - this is similar to declaring a `struct`
 - we provide a suitable name for the class
