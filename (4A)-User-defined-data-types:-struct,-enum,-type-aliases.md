@@ -78,21 +78,21 @@ For these reasons, it is strongly recommended to use `enum class` in your own co
 > 
 > Amend your `ProbeType` to also list the type `Single`. Is this is a problem for your program? 
 >
-> *[🔍 check your answer](../tree/4B_enum_example/4A/enum_example) (or check the [diff](../commit/4B_enum_example))*
+> *[🔍 check your answer](../blob/4B_enum_example/4A/enum_example/enum.cpp)*
 
 <br>
 
 > ▶️ Amend the code you wrote in the previous example to use `enum class` instead. Does this help to allow the code to compile? Does it help to avoid nonsense comparisons?  
 >
-> *[🔍 check your answer](../tree/4B_enum_class_example/4A/enum_example) (or check the [diff](../commit/4B_enum_class_example))*
+> *[🔍 check your answer](../blob/4B_enum_class_example/4A/enum_example/enum.cpp) (or check the [diff](../commit/4B_enum_class_example))*
 
 <br>
 
 > ▶️ A few sessions ago, we wrote a small program to output the days of the week, given a number from 1 to 7. Modify this example to use a type alias for the `Weekday`. Add a function to return the `Weekday` given an `int`, and another function to return a human-readable string given a `Weekday`. 
 >
-> To get started, you'll find the [original code here](../tree/4B_weekday_initial/4A/weekday). 
+> To get started, you'll find the [original code here](../blob/4B_weekday_initial/4A/weekday/weekday.cpp). 
 >
-> *[🔍 check your answer](../tree/4B_weekday_with_enum/4A/weekday) (or check the [diff](../commit/4B_weekday_with_enum))*
+> *[🔍 check your answer](../blob/4B_weekday_with_enum/4A/weekday/weekday.cpp) (or check the [diff](../commit/4B_weekday_with_enum))*
 
 <br>
 
