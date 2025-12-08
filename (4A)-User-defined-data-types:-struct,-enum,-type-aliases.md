@@ -146,7 +146,9 @@ In the second example, we can declare our functions as returning a `PatientList`
 
 > ▶️ amend your `compute_mean` project to make use of type aliases to declare the type used to hold the data values read from file, and the type used to represent the full set of patient data.
 >
-> [🔍 check your answer](TODO)
+> Try changing the type used to represent the data value to `double` instead of `float`. Check that your code still work as expected. 
+>
+> *[🔍 check your answer](../tree/exercise_answers/4A/process_patient_data) (or check the [diff](../commit/4B_compute_mean_with_type_aliases))*
 
 <br>
 
