@@ -975,7 +975,7 @@ This differs from header-only and static libraries, where all the required funct
 
 We would like to plot the data we are operating on, so we can verify that it has been loaded correctly, or the operation we have just performed has been applied correctly, etc. One way to do this is to output the data to file, and display it using a different program. For example, we could write the values to a file, load that file in Matlab or Excel, and plot it from there. But that can rapidly become cumbersome. Thankfully, we can use our [terminal_graphics library](https://github.com/jdtournier/terminal_graphics) instead.
 
-This library consists of a single header, which has already been installed on the systems you are using on this course. All we need to do is to `#include <terminal_graphics.h>`, and then invoke plotting commands as required. 
+This library consists of a single header, which has already been installed on the systems you are using on this course. All we need to do is to `#include <termviz.h>`, and then invoke plotting commands as required. 
 
 For now, we are going to stick to plotting vectors of data, which can be done using the `termviz::figure()` statement and related functionality. You can refer to the [online documentation](https://jdtournier.github.io/terminal_graphics/) for additional details. However, the following examples will hopefully illustrate the main features.
 
