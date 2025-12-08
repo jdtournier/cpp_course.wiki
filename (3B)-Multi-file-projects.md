@@ -1022,6 +1022,20 @@ termviz::figure (800,256)
   .plot (vec2,3);
 ```
 
+If necessary, we can also create a *named* instance of the figure, and invoke methods as required in separate statements. This is useful for example if we want to add multiple plots to the figure, but we don't know how many we're going to add ahead of time. This can be done like this:
+```cpp
+// let's assume our data consists of a list (vector) of vectors:
+std::vector<std::vector<float>> list_of_data; 
+
+...
+
+auto fig = termviz::figure();
+for (const auto& y : list_of_data)
+  fig.plot (y);
+fig.show();
+```
+In the above, note that the final `.show()` call can typically be left out: this will be called anyway as soon as the `fig` variable goes out of scope (when the variable is destroyed). 
+
 <br>
 
 > ▶️ Modify the plotting call to also plot the data for all the other patients in the file.
