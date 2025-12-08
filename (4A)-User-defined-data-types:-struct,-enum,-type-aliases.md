@@ -70,21 +70,29 @@ For these reasons, it is strongly recommended to use `enum class` in your own co
 
 <br>
 
-> ▶️ enum example. 
+> ▶️ Write a program to declare two `enum` using the legacy `enum` declaration: 
+> - The first one should represent `MaritalStatus`, with possible values `Single`, `Married`, `Divorced`, and `Widowed`. 
+> - The second one should represent `ProbeType`, with possible values `Twin`, `Complex`, and `Array`. 
 >
-> [🔍 check your answer](TODO)
+> Write code to create one instance of each of these, and to compare them in an `if` statement. What does the compiler say? Does the program run? Does the result of the comparison make sense? 
+> 
+> Amend your `ProbeType` to also list the type `Single`. Is this is a problem for your program? 
+>
+> *[🔍 check your answer](../tree/4B_enum_example/4A/enum_example) (or check the [diff](../commit/4B_enum_example))*
 
 <br>
 
-> ▶️ amend code with a different enum and allow comparison between them. Use enums that have similar interpretations, but values in different orders, to demonstrate that comparison is completely meaningless. Introduce name conflict, see what happens. 
+> ▶️ Amend the code you wrote in the previous example to use `enum class` instead. Does this help to allow the code to compile? Does it help to avoid nonsense comparisons?  
 >
-> [🔍 check your answer](TODO)
+> *[🔍 check your answer](../tree/4B_enum_class_example/4A/enum_example) (or check the [diff](../commit/4B_enum_class_example))*
 
 <br>
 
-> ▶️ amend code using `enum class` and check that it avoids such errors. Demonstrate that it is not possible to convert it to `int`. Add code to convert from enum to string and vice-versa. 
+> ▶️ A few sessions ago, we wrote a small program to output the days of the week, given a number from 1 to 7. Modify this example to use a type alias for the `Weekday`. Add a function to return the `Weekday` given an `int`, and another function to return a human-readable string given a `Weekday`. 
 >
-> [🔍 check your answer](TODO)
+> To get started, you'll find the [original code here](../tree/4B_weekday_initial/4A/weekday). 
+>
+> *[🔍 check your answer](../tree/4B_weekday_with_enum/4A/weekday) (or check the [diff](../commit/4B_weekday_with_enum))*
 
 <br>
 
@@ -125,7 +133,7 @@ or:
 ```cpp
 using PatientList = std::vector<std::vector<float>>;
 ```
-While the syntax is sligtly different (note in particular the different order of declaration: the name of the alias now precedes what it represents), they have essentially the same effect. However, the `using` declaration is more flexible, particularly when dealing with templates (we will cover this later on in the course), and is the recommended approach.
+While the syntax is sligtly different (note in particular the different order of declaration: the name of the alias now precedes what it represents), they have essentially the same effect. However, the `using` declaration is more flexible, particularly when dealing with templates (we will encounter them later on in the course), and is the recommended approach.
 
 ## Why use type aliases?
 
