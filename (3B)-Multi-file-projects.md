@@ -977,11 +977,11 @@ We would like to plot the data we are operating on, so we can verify that it has
 
 This library consists of a single header, which has already been installed on the systems you are using on this course. All we need to do is to `#include <terminal_graphics.h>`, and then invoke plotting commands as required. 
 
-For now, we are going to stick to plotting vectors of data, which can be done using the `termviz::plot()` statement and related functionality. You can refer to the [online documentation](https://jdtournier.github.io/terminal_graphics/) for additional details. However, the following examples will hopefully illustrate the main features.
+For now, we are going to stick to plotting vectors of data, which can be done using the `termviz::figure()` statement and related functionality. You can refer to the [online documentation](https://jdtournier.github.io/terminal_graphics/) for additional details. However, the following examples will hopefully illustrate the main features.
 
 We can plot a `std::vector` of data with this line:
 ```cpp
-termviz::plot().line (vec);
+termviz::figure().plot (vec);
 ```
 
 <br>
@@ -996,35 +996,31 @@ This is what the above exercise should produce:
 
 ![terminal graphics, single line](assets/single_plot.png)
 
-We can provide arguments to the main `termviz::plot()` call to provide the size of the plotting area, in pixels:
+We can provide arguments to the main `termviz::figure()` call to provide the size of the plotting area, in pixels:
 ```cpp
-termviz::plot(800,256).line (vec);
+termviz::figure(800,256).plot (vec);
 ```
-We can also add more lines to the plot with additional `.line()` calls:
+We can also add more lines to the plot with additional `.plot()` calls:
 ```cpp
-termviz::plot(800,256).line(vec).line(vec2,3);
+termviz::figure(800,256).plot(vec).plot(vec2,3);
 ```
-The `.line()` call accepts additional arguments to set the colour and other attributes if necessary. The colours are *indexed*: 0 for the background colour, 1 for the colour of the axes and text, 2 for the default plot colour, and higher numbers represent different colours. 
+The `.plot()` call accepts additional arguments to set the colour and other attributes if necessary. The colours are *indexed*: 0 for the background colour, 1 for the colour of the axes and text, 2 for the default plot colour, and higher numbers represent different colours. 
 
-For clarity, we can split this over multiple lines. This is perfectly valid
-since in C++, statements end with a semicolon (`;`): the newline has no special
-meaning. This is what this might look like:
+For clarity, we can split this over multiple lines. This is perfectly valid since in C++, statements end with a semicolon (`;`): the newline has no special meaning. This is what this might look like:
 ```cpp
-termviz::plot(800,256)
-  .line(vec)
-  .line(vec2,3);
+termviz::figure(800,256)
+  .plot(vec)
+  .plot(vec2,3);
 ```
 
-We can also set the *limits* on the axes using the `.xlim()` and `.ylim()` methods, which should be called before any of the `.add_lines()` calls.
+We can also set the *limits* on the axes using the `.xlim()` and `.ylim()` methods:
 
 ```cpp
-termviz::plot (800,256)
+termviz::figure (800,256)
   .ylim (80, 120)
-  .line (vec)
-  .line (vec2,3);
+  .plot (vec)
+  .plot (vec2,3);
 ```
-
-By default, the limits are set based on the first line plotted, which may not be suitable for the subsequent lines.
 
 <br>
 
