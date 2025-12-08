@@ -312,9 +312,9 @@ In the above call, the local variable `s` in our `enter_new_record()` function *
 
 # Classes (`class`)
 
-Classes extend the concept of structures by introducing the concept of *member functions* (also known as *methods*) to interact with the member variables, and *access specifiers* to limit access to some or all member variables. 
+Classes extend the concept of structures by introducing *member functions* (also known as *methods*) to interact with the member variables, and *access specifiers* to limit access to some or all member variables. 
 
-Classes are central to Object-Oriented Programming, and are available across [many programming languages](https://en.wikipedia.org/wiki/List_of_programming_languages_by_type#Object-oriented_class-based_languages) (including Java, Python, C++, C#, and even MatLab). A class is essentially a *blueprint* for *objects* of that type, and is used to represent a broadly independent *component* of our program. In this context, an instance of a class is also referred to as an *object*. You have already used a number of standard classes: `std::string`, `std::vector`, `std::ifstream`, ...
+Classes are central to Object-Oriented Programming, and are available across [many programming languages](https://en.wikipedia.org/wiki/List_of_programming_languages_by_type#Object-oriented_class-based_languages) (including Java, Python, C++, C#, and even MatLab). A class is a *type*, and can be viewed as a *blueprint* for *objects* of that type. A class is used to represent a broadly independent *component* of our program. In this context, an instance of a class is also referred to as an *object*. You have already used a number of standard classes: `std::string`, `std::vector`, `std::ifstream`, ...
 
 ## Class member functions or methods
 
@@ -352,6 +352,12 @@ We have already used plenty of *standard* classes in our projects so far:
 - `std::vector<std:string>`
 
 These already provide all the basic functionality we needed for our simple programs. 
+
+---
+
+---
+
+
 
 But what if we need to use our DNA shotgun sequencing algorithm as part of a
 broader project?
