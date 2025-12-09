@@ -307,7 +307,7 @@ In the code above, we invoked the `close()` method explicitly, but there is no n
 
 > ▶️ Modify the code above to compute and display the mean value of the data in the file.
 > 
-> *[🔍 check your answer](../blob/exercise_answers/3A/compute_mean_from_data_in_file/main.cpp)*
+> *[🔍 check your answer](../blob/3A/compute_mean_from_data_in_file/main.cpp)*
 
 <br>
 
@@ -320,7 +320,7 @@ So far, we have seen how to read the data one (or a few) variable(s) at a time, 
 
 > ▶️ Modify the code above to load the data into a vector, and report the size of the vector on the terminal.
 > 
-> *[🔍 check your answer](../blob/exercise_answers/3A/load_data_from_file/main.cpp)*
+> *[🔍 check your answer](../blob/3A/load_data_from_file/main.cpp)*
 
 <br>
 
@@ -330,9 +330,9 @@ Since loading data of this nature is something we are likely to use repeatedly, 
 
 > ▶️ Write a C++ function to load the data from the file, whose filename will be provided as an argument, and return the loaded data as a suitable data structure.
 >
-> Modify your `main()` to make use of this function, and test it by loading a data file and reporting the size of the data on the terminal.
+> Modify your `main()` to make use of this function, and test it by loading a data file and reporting the number of entries in the file.
 > 
-> *[🔍 check your answer](../blob/exercise_answers/3A/load_data_from_file_using_a_function/main.cpp)*
+> *[🔍 check your answer](../blob/3A/load_data_from_file_using_a_function/main.cpp)*
 
 <br>
 
@@ -378,9 +378,9 @@ In practice, we will want to write more complex data than just a line of text: w
 
 <br>
 
-> ▶️ Modify your code by adding in the data loading function you wrote in the exercise before the last one. Use it to load the data from the `data.txt` file, and then write back to the output file the pair-wise difference between the values in the input file.
+> ▶️ Modify your code by adding in the data loading function you wrote in the exercise before the last one. Use it to load the data from the `data.txt` file, and then write back to the output file the pair-wise difference between the consecutive values in the input file (i.e. the output should consist of the $x_{n+1}-x{n}$ for $n = 1 \rightarrow N-1$).
 >
-> *[🔍 check your answer](../blob/exercise_answers/3A/write_modified_data_to_file/main.cpp)*
+> *[🔍 check your answer](../blob/3A/write_modified_data_to_file/main.cpp)*
  
 <br>
 
@@ -392,7 +392,7 @@ As before, this kind of operation is likely one that we will perform many times:
 >
 > Modify your `main()` to make use of this function, and test it by loading a data file (using your data loading function), computing the pairwise difference between the input values, then writing these values to file using your data writing function. 
 > 
-> *[🔍 check your answer](../blob/exercise_answers/3A/write_data_to_file_using_a_function/main.cpp)*
+> *[🔍 check your answer](../blob/3A/write_data_to_file_using_a_function/main.cpp)*
 
 <br>
 
@@ -469,7 +469,7 @@ while (std::getline (infile, line)) {
 
 > ▶️ Modify your code using the code snippet above, and extend it to count the number of measurements for each patient (the number of integers on the same line *after* the patient ID). Compile it and verify that it works as expected.
 >
-> *[🔍 check your answer](../blob/exercise_answers/3A/read_data_line_by_line/main.cpp)*
+> *[🔍 check your answer](../blob/3A/read_data_line_by_line/main.cpp)*
 
 <br>
 
@@ -477,7 +477,7 @@ while (std::getline (infile, line)) {
 > 
 > Now modify your `main()` function to make use of this function to compute and display the mean value of the measurements for each patient.
 >
-> *[🔍 check your answer](../blob/exercise_answers/3A/read_data_line_by_line_using_a_function/main.cpp)*
+> *[🔍 check your answer](../blob/3A/read_data_line_by_line_using_a_function/main.cpp)*
 
 <br>
 
@@ -540,7 +540,7 @@ As you can see, this allows us to provide information such as the filename of th
 >
 > What happens if you run your program *without* an argument? For your program to be *robust*, it should be able to gracefully handle this case, which means it needs to check that it has *at least* the number of arguments required (you may also wish to ensure it has *exactly* the number of arguments expected, this depends on exactly what the program is intended to do). Modify your code to check this before trying to open the file. 
 > 
-> *[🔍 check your answer](../blob/exercise_answers/3A/using_command_line_arguments_to_read_file/main.cpp)*
+> *[🔍 check your answer](../blob/3A/using_command_line_arguments_to_read_file/main.cpp)*
  
 <br>
 
@@ -679,7 +679,7 @@ Note that in the event of an error, we only need to `throw` an instance of `std:
 
 > ▶️ Modify the code you wrote earlier to load a simple file to throw an exception as shown above. Compile it and test it by providing an non-existent file. What happens? 
 > 
-> *[🔍 check your answer](../blob/exercise_answers/3A/throwing_exceptions/main.cpp)*
+> *[🔍 check your answer](../blob/3A/throwing_exceptions/main.cpp)*
 
 <br>
 

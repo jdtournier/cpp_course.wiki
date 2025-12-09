@@ -78,21 +78,21 @@ For these reasons, it is strongly recommended to use `enum class` in your own co
 > 
 > Amend your `ProbeType` to also list the type `Single`. Is this is a problem for your program? 
 >
-> *[🔍 check your answer](../blob/4B_enum_example/4A/enum_example/enum.cpp)*
+> *[🔍 check your answer](../blob/4A_enum_example/enum_example/enum.cpp)*
 
 <br>
 
 > ▶️ Amend the code you wrote in the previous example to use `enum class` instead. Does this help to allow the code to compile? Does it help to avoid nonsense comparisons?  
 >
-> *[🔍 check your answer](../blob/4B_enum_class_example/4A/enum_example/enum.cpp) (or check the [diff](../commit/4B_enum_class_example))*
+> *[🔍 check your answer](../blob/4A_enum_class_example/enum_example/enum.cpp) (or check the [diff](../commit/4A_enum_class_example))*
 
 <br>
 
 > ▶️ A few sessions ago, we wrote a small program to output the days of the week, given a number from 1 to 7. Modify this example to use a type alias for the `Weekday`. Add a function to return the `Weekday` given an `int`, and another function to return a human-readable string given a `Weekday`. 
 >
-> To get started, you'll find the [original code here](../blob/4B_weekday_initial/4A/weekday/weekday.cpp). 
+> To get started, you'll find the [original code here](../blob/4A_weekday_initial/weekday/weekday.cpp). 
 >
-> *[🔍 check your answer](../blob/4B_weekday_with_enum/4A/weekday/weekday.cpp) (or check the [diff](../commit/4B_weekday_with_enum))*
+> *[🔍 check your answer](../blob/4A_weekday_with_enum/weekday/weekday.cpp) (or check the [diff](../commit/4A_weekday_with_enum))*
 
 <br>
 
@@ -148,7 +148,7 @@ In the second example, we can declare our functions as returning a `PatientList`
 >
 > Try changing the type used to represent the data value to `double` instead of `float`. Check that your code still work as expected. 
 >
-> *[🔍 check your answer](../tree/exercise_answers/4A/process_patient_data) (or check the [diff](../commit/4B_compute_mean_with_type_aliases))*
+> *[🔍 check your answer](../tree/exercise_answers/4A_compute_mean_with_type_aliases/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_type_aliases))*
 
 <br>
 
@@ -294,15 +294,25 @@ In the above call, the local variable `s` in our `enter_new_record()` function *
  
 <br>
 
-> ▶️ In a previous exercise, we wrote a function with two separate return values: the result of the calculation, and the number of iterations required to converge to this result. Modify this function to return both values together as a single `struct` type.
+> ▶️ In a previous exercise, we wrote a function to request the length of the three sides of a triangle, with three separate values to be returned. Modify this function to return all three values together as a single `struct` type.
 >
-> [🔍 check your answer](TODO)
+> **[Click here to access the initial project files](../blob/4A_area_of_triangle_init/area_of_triangle/area_triangle.cpp)**
+>
+> *[🔍 check your answer](../blob/4A_area_of_triangle_with_struct/area_of_triangle/area_triangle.cpp) (or check the [diff](../commit/4A_area_of_triangle_with_struct))*
 
 <br>
 
-> ▶️ Our code to process patient data currently ignores the patient ID, which is listed as the first entry on each line in the input file. Modify your code by declaring a new `struct` to allow this information to be stored in the program and used to display the patient ID corresponding to each computed mean and standard deviation. 
+> ▶️ In a previous exercise, we wrote a function to compute the square root, with two separate values to be returned: the result of the calculation, and the number of iterations required to converge to this result. Modify this function to return both values together as a single `struct` type.
 >
-> [🔍 check your answer](TODO)
+> **[Click here to access the initial project files](../blob/4A_babylonian_sqrt_init/babylonian_sqrt/babylonian_sqrt.cpp)**
+>
+> *[🔍 check your answer](../blob/4A_babylonian_sqrt_with_struct/babylonian_sqrt/babylonian_sqrt.cpp) (or check the [diff](../commit/4A_babylonian_sqrt_with_struct))*
+
+<br>
+
+> ▶️ Our `compute_mean` code to process patient data currently ignores the patient ID, which is listed as the first entry on each line in the input file. Modify your code by declaring a new `struct` to allow this information to be stored in the program and used to display the patient ID corresponding to each computed mean and standard deviation. 
+>
+> *[🔍 check your answer](../tree/exercise_answers/4A_compute_mean_with_struct/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_struct))*
 
 <br>
 

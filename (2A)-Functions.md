@@ -106,7 +106,7 @@ value `1.1571`.
 >
 > $$ r = \sqrt{ \frac{2\pi}{|x|} } \exp{\left( 2 \sin^2{(0.1 x)}\right) }$$
 >
-> *[🔍 check your answer](../blob/exercise_answers/2A/using_functions/main.cpp)*
+> *[🔍 check your answer](../blob/2A/using_functions/main.cpp)*
 
 <br>
 
@@ -248,7 +248,7 @@ In addition, there are several *conventions* that are widely followed:
 > - `get_area()`
 > - `compute_area_of_triangle()`
 >
-> *[🔍 check your answer](../blob/exercise_answers/2A/function_names.md)*
+> *[🔍 check your answer](../blob/2A/function_names.md)*
 
 <br>
 
@@ -375,7 +375,7 @@ expected!
 >
 > Add a `main()` function to test and demonstrate your function.
 >
-> *[🔍 check your answer](../blob/exercise_answers/2A/function_to_get_value_from_user/main.cpp)*
+> *[🔍 check your answer](../blob/2A/function_to_get_value_from_user/main.cpp)*
 
 <br>
 
@@ -384,7 +384,7 @@ expected!
 >
 > Add a `main()` function to test and demonstrate your function.
 >
-> *[🔍 check your answer](../blob/exercise_answers/2A/function_to_square_input/main.cpp)*
+> *[🔍 check your answer](../blob/2A/function_to_square_input/main.cpp)*
 
 <br>
 
@@ -393,7 +393,7 @@ expected!
 >
 > Add a `main()` function to identify and print out the first 50 prime numbers.
 > 
-> *[🔍 check your answer](../blob/exercise_answers/2A/function_to_check_for_prime/main.cpp)*
+> *[🔍 check your answer](../blob/2A/function_to_check_for_prime/main.cpp)*
 
 <br>
 
@@ -408,7 +408,7 @@ expected!
 >
 > Add a `main()` function to test and demonstrate your function.
 > 
-> *[🔍 check your answer](../blob/exercise_answers/2A/function_to_compute_sinc/main.cpp)*
+> *[🔍 check your answer](../blob/2A/function_to_compute_sinc/main.cpp)*
 
 <br>
 
@@ -420,7 +420,7 @@ expected!
 >
 > Add a `main()` function to test and demonstrate your function.
 > 
-> *[🔍 check your answer](../blob/exercise_answers/2A/function_to_report_heart_rate/main.cpp)*
+> *[🔍 check your answer](../blob/2A/function_to_report_heart_rate/main.cpp)*
 
 <br>
 
@@ -1017,7 +1017,7 @@ int main ()
 > - write a `main()` that makes use of both functions to request these 3 values
 >   from the user and print the area of the corresponding triangle
 > 
-> *[🔍 check your answer](../blob/exercise_answers/2A/pass_by_reference/main.cpp)*
+> *[🔍 check your answer](../blob/2A/pass_by_reference/main.cpp)*
 
 As you can see, passing an argument by reference provides a way for the
 function to modify the original argument, and effectively allows a function to
@@ -1186,7 +1186,7 @@ and we would then need to make sure to use the correct one in the appropriate co
 > the user to control the level of precision. Verify that your function works
 > as expected using different numbers of elements. 
 >
-> *[🔍 check your answer](../blob/exercise_answers/2A/function_overloading/main.cpp)*
+> *[🔍 check your answer](../blob/2A/function_overloading/main.cpp)*
 
 <br>
 
@@ -1288,7 +1288,7 @@ values for these arguments when we need to use non-default values.
 > achieve the same outcome. You should be able to achieve this without
 > modifying the code in your `main()` function. 
 >
-> *[🔍 check your answer](../blob/exercise_answers/2A/default_arguments/main.cpp)*
+> *[🔍 check your answer](../blob/2A/default_arguments/main.cpp)*
 
 <br>
 
@@ -1524,7 +1524,7 @@ You will also note that there are a few requirements for recursion to work:
 > Use this function within `main()` to prompt the user for a number and display
 > its factorial on the terminal.
 >
-> *[🔍 check your answer](../blob/exercise_answers/2A/factorial_using_recursion/main.cpp)*
+> *[🔍 check your answer](../blob/2A/factorial_using_recursion/main.cpp)*
 
 <br>
 
@@ -1542,7 +1542,7 @@ You will also note that there are a few requirements for recursion to work:
 > elements to display, and print out the corresponding sequence on the
 > terminal.
 >
-> *[🔍 check your answer](../blob/exercise_answers/2A/fibonacci_using_recursion/main.cpp)*
+> *[🔍 check your answer](../blob/2A/fibonacci_using_recursion/main.cpp)*
 
 <br>
 
@@ -1565,14 +1565,14 @@ You will also note that there are a few requirements for recursion to work:
 > ▶️ Modify the code you wrote to compute the factorial of the number *n*
 > so that it works *without recursion*.
 > 
-> *[🔍 check your answer](../blob/exercise_answers/2A/factorial_without_recursion/main.cpp)*
+> *[🔍 check your answer](../blob/2A/factorial_without_recursion/main.cpp)*
 
 <br>
 
 > ▶️ Modify the code you wrote to compute the Fibonacci sequence so that it
 > works *without recursion*.
 > 
-> *[🔍 check your answer](../blob/exercise_answers/2A/fibonacci_without_recursion/main.cpp)*
+> *[🔍 check your answer](../blob/2A/fibonacci_without_recursion/main.cpp)*
 
 <br>
 
