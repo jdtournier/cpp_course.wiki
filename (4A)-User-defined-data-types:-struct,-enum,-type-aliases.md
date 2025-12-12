@@ -246,7 +246,7 @@ void print (const Student& s)
 ```
 This passes a [reference]((2A)-Functions#introducing-references) to the function, which is just another name for the same variable. This avoids the need to create a copy. The use of the `const` keyword then guarantees that our function will not modify that variable. 
 
-Of course, in cases where we wish to modify the contents of the original variable, we can pass the value by reference. For example, the following function makes sure that all the values in our Student record are sensible by modifying them if required (maybe to avoid crashing the system if the values are used in subsequent operations):
+Of course, in cases where we wish to modify the contents of the original variable, we can pass the variable by reference. For example, the following function makes sure that all the values in our Student record are sensible by modifying them if required (maybe to avoid crashing the system if the values are used in subsequent operations):
 ```cpp
 void sanitise (Student& s)
 {
@@ -310,23 +310,27 @@ In the above call, the local variable `s` in our `enter_new_record()` function *
 
 <br>
 
+> [!TIP]
+> When we need to return multiple values from a function, it is often better to define a new `struct` for our return type, and return that: when using this function, it is *much* clearer what is an input and what is an output, and results in fewer surprises for anyone using our function (again, including our future selves) or reading our code. 
+
+<br>
+
 > ▶️ Our `compute_mean` code to process patient data currently ignores the patient ID, which is listed as the first entry on each line in the input file. Modify your code by declaring a new `struct` to allow this information to be stored in the program and used to display the patient ID corresponding to each computed mean and standard deviation. 
 >
 > *[🔍 check your answer](../tree/exercise_answers/4A_compute_mean_with_struct/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_struct))*
 
 <br>
 
-> [!TIP]
-> When we need to return multiple values from a function, it is often better to define a new `struct` for our return type, and return that: when using this function, it is *much* clearer what is an input and what is an output, and results in fewer surprises for anyone using our function (again, including our future selves) or reading our code. 
-
 
 # Classes (`class`)
 
 Classes extend the concept of structures by introducing *member functions* (also known as *methods*) to interact with the member variables, and *access specifiers* to limit access to some or all member variables. 
 
+## Overview
+
 Classes are central to Object-Oriented Programming, and are available across [many programming languages](https://en.wikipedia.org/wiki/List_of_programming_languages_by_type#Object-oriented_class-based_languages) (including Java, Python, C++, C#, and even MatLab). A class is a *type*, and can be viewed as a *blueprint* for *objects* of that type. A class is used to represent a broadly independent *component* of our program. In this context, an instance of a class is also referred to as an *object*. You have already used a number of standard classes: `std::string`, `std::vector`, `std::ifstream`, ...
 
-## Class member functions or methods
+### Class member functions or methods
 
 *Methods* or *member functions* are functions that can be invoked via an existing *instance* of a class using the [dot operator](https://www.geeksforgeeks.org/dot-operator-in-cpp/). You have already been using methods throughout the course so far:
 - `s.size();`
@@ -337,7 +341,7 @@ Classes are central to Object-Oriented Programming, and are available across [ma
 
 These are a feature of C++ classes. You can define your own methods for your own classes, as we will see shortly. As you've already seen, methods can be used to *query* or *set* properties of their *object*, or manipulate them in some way. They provide a way to specify the *interface* that users of our class are expected to use in their own code.
 
-## Access specifiers
+### Access specifiers
 
 Member variables or functions can be declared as *public* or *private*. When **public**, the corresponding variable or function can be accessed from outside the class &ndash; in can be considered to be part of the *interface* of our class, which users of our class have access to. In contrast, when **private**, the variable or function can only be used within another member function of the same class. It constitutes part of the *implementation* of the class, necessary for the class to perform its intended function, but not intended to be part of the *interface* that users would be expected to use.
 
@@ -347,14 +351,14 @@ The ability to protect members in this way supports [*encapsulation*](https://ww
 
 Encapsulation and abstraction are [fundamental features of Object-Oriented Programming](https://www.geeksforgeeks.org/object-oriented-programming-in-cpp/). We will cover them in more detail later in the course, when they will make more sense.
 
-## Difference between `struct` and `class`
+### Difference between `struct` and `class`
 
 In C++, there is actually very little *practical* difference between `struct` and `class`. As far as the compiler is concerned, `struct` & `class` are essentially the
 same thing. The only *actual* difference between the two is that *unless otherwise   specified*, members of a `struct` are *public* by default, whereas members of a `class` are *private* by default.
 
 However, there is a big *conceptual* difference between the two! You are encouraged to reserve the use of `struct` for small, lightweight containers with public data members only. For example, you could use a `struct` as a way of grouping variables into a single entity that can be returned from a function. But you should do not use a `struct` for anything that should provide an abstract interface, and/or where maintaining consistency between member variables is important. In general, if in doubt, define a `class` rather than a `struct`.
 
-## Using classes in our project
+## How to use classes
 
 We have already used plenty of *standard* classes in our projects so far:
 - `std::string`
@@ -362,6 +366,275 @@ We have already used plenty of *standard* classes in our projects so far:
 - `std::vector<std:string>`
 
 These already provide all the basic functionality we needed for our simple programs. 
+
+We can define a class in exactly the same way as we define a `struct`. Let's illustrate by converting our `Student` example (previously a `struct`) to a `class`:
+```cpp
+class Student {
+    int m_ID = 0;
+    std::string m_name;
+    float m_GPA = 0.0;
+    std::array<int,3> m_dob = { 0, 0, 0, };
+};
+```
+
+The only difference (so far!) is that we used the keyword `class` instead of `struct`. We can then create an instance of our class (a `myClass` object ) as we would any other variable:
+```cpp
+int main () 
+{
+  Student s;
+
+  return 0;
+}
+```
+
+<br>
+
+> ▶️ Set up a new project, and create a new `classes.cpp` file, including the class declaration and minimal `main()` function shown above. Ensure that the code compiles without errors. 
+>
+> Modify your code to print the value of our private `m_name` variable (or any other member of our class) from your `main()` function, for example:
+> ```cpp
+>   std::cout << "value = " << s.m_name << "\n";
+> ```
+> Does this work as expected?
+>
+> Try replacing the keyword `class` with `struct`. Does this allow the code to compile? 
+
+<br>
+
+In the above example, the members of our `Student` class are *private*. As mentioned previously, this is the main difference between a `class` and a `struct`: `class` members are private by default. This means we cannot access it directly from any code that is not also a member of our class.
+
+### Access specifiers: public / private
+
+With classes, we have to be more explicit about which members are *public*, and which are *private*. In general, it is common practice to keep our data members private, and provide public *methods* to access and manipulate the different aspects of our object. 
+
+To declare members as public or private, we use the `public` or `private` keyword *within* our class declaration, followed by a colon (`:`) to signal that any member declaration after than point are public or private respectively. To illustrate:
+
+```cpp
+class Student {
+  private:
+    int m_ID = 0;
+    std::string m_name;
+    float m_GPA = 0.0;
+    std::array<int,3> m_dob = { 0, 0, 0, };
+};
+```
+In the example above, adding the `private:` line as shown means all the data members declared after it are now considered private to the class. Since this is already the default for classes, adding that line makes no actual difference to our class. However, it is good practice to be *explicit* about which members are private or public &ndash; you are encouraged to always add this information. 
+
+<br>
+
+> ▶️ Modify your code to add the `private:` line as shown. Does the code compile? 
+>
+> Now try changing the `private` to `public`. Does this allow the code to compile and run?
+>
+> What if you move the `public:` line in between the declarations of `m_name` and `m_GPA`, i.e.:
+> ```cpp
+> class Student {
+>    int m_ID = 0;
+>    std::string m_name;
+>  public:
+>    float m_GPA = 0.0;
+>    std::array<int,3> m_dob = { 0, 0, 0, };
+>};
+>```
+> Does this still allow you to print out the `m_name` member within the `main()` function? If not, can you understand why?
+
+<br>
+
+In the above example, note that marking all members as `public` effectively means our class is now effectively identical to the equivalent `struct`!
+
+### Member functions (methods)
+
+To be able to interact with our classes, we need to also provide *member functions* (also known as *methods*). Methods can be used to perform all kinds of different operations, and can themselves be *public* (and hence part of the interface that other parts of the code can use), or *private* (and hence only accessible within other member functions).
+
+There are two very common types of methods: *getters* and *setters* (also known as *accessors* and *mutators*), whose purpose to provide access to the data (without allowing any modification to the class contents), or to modify the data (e.g. set some property).
+
+### Getters / accessors
+
+Member functions are commonly provided to allow reading the values in our class. These are often referred to as *getters* or *accessors*. They are by necessity *public*, and declared `const` to explicitly declare their non-modifying nature (which will then be enforced by the compiler). Here is our class with a method to get the student ID:
+```cpp
+class Student {
+  public:
+    int get_ID () const { return m_ID; }
+
+  private:
+    int m_ID = 0;
+    std::string m_name;
+    float m_GPA = 0.0;
+    std::array<int,3> m_dob = { 0, 0, 0 };
+};
+```
+
+We can then use this method in our code like this:
+```cpp
+  std::cout << "Student ID = " << s.get_ID() << "\n";
+```
+<br>
+
+There a few things to note in the above:
+
+#### Implicit inline member functions
+
+In the above example, you'll note that we declared *and defined* the `get_ID()` method at the same time. When we define a member function within its class, it is implicitly understood to be `inline`. This is useful when declaring lightweight methods such as getters and setters. We will see how to define methods separately later on.
+
+
+#### `const` methods
+
+In the declaration for the `get_ID()` method, you'll note the addition of the keyword `const` immediately after the argument list. This is how we declare a `const` method. A `const` method only makes sense in the context of a *class*: it means that calling this function will not modify the *contents* of its class. We can safely call this (and other `const`) method as many times as we need to without worrying about it having any impact on its object. 
+
+To illustrate, if we declare an instance of our `Student` class (as declared above), and call our new method on it:
+```cpp
+Student s;
+auto id = s.get_ID();
+```
+The fact that `get_ID()` is declared `const` means that the specific instance of the class on which it is invoked (`s` in this example) cannot be modified during the execution of `get_ID()`.
+
+In contrast, non-`const` methods may (and typically will) modify data members in some way, as we'll see in the next section.
+
+> [!NOTE]
+> If we don't define the method at the same time, the `const` keyword should still appear in the declaration, before the closing semicolon:
+> ```cpp
+> class Student:
+>   public:
+>     int get_ID () const;
+>    ...
+> ```
+
+#### Accessing members within methods
+
+In the implementation of the `get_ID()` method, we are able to access the data member `m_ID` directly. This is one of the aspects of working with classes that can be confusing for beginners, so it's worth spending some time to understand what is going on. 
+
+Remember that the class declaration only declares a *type* &ndash; it provide a *blueprint* for objects of this type. Let's look at our `Student` class as an example:
+```cpp
+class Student {
+  public:
+    int get_ID () const { return m_ID; }
+
+  private:
+    int m_ID = 0;
+    std::string m_name;
+    float m_GPA = 0.0;
+    std::array<int,3> m_dob = { 0, 0, 0 };
+};
+```
+At this point, there is no instance of `Student` &ndash; there is no memory set aside to hold any of the member variables. We have defined what a `Student` would look like in our program, but we do not yet have any `Student` objects. 
+
+Having declared our class, we can now create as many instances of it as we need:
+```cpp
+Student s1;
+Student s2;
+Student s3;
+...
+```
+Each of these objects now has dedicated memory to hold that object's member variables. There will therefore be a variable to hold `s1.m_ID` which is *different* from the corresponding `s2.m_ID` or `s3.m_ID` variables. These variables have the same name within the class, but belong to different *instances* of that class. 
+
+In our methods, we have direct access to the members of our class, but it is important to bear in mind that the actual variable we might be interacting with is the version that belongs to the particular instance of our class that our method has been invoked on. 
+
+In the above example, our `get_ID()` method is defined as returning the `m_ID` member variable &ndash; but no such variable actually exists yet. But once we have created an instance of our class, we also have an instance of that variable &ndash; in fact, we will have one instance of `m_ID` for every instance of the `Student` class. When we invoke the `get_ID()` method, we must do so using an existing instance of our class (`s1` in the above example). This is how the compiler knows which specific instance of the `m_ID` variable we are referring to:
+```cpp
+Student s1;
+std::cout << s1.get_ID() << "\n";   // <- returns the m_ID variable that belongs to s1
+``` 
+
+Therefore, even though we refer to `m_ID` in the member function definition, because this is a member variable, it is implicitly understood to refer to the `m_ID` that belongs to the specific *instance* of our class that our method has been invoked on.
+
+<br>
+
+> ▶️ Modify your code to add methods to access all member variables, using the approach shown above. Use these methods to print all the information about the student to the terminal. 
+>
+> *[🔍 check your answer](../tree/exercise_answers/4A_student_with_getters/student_class) (or check the [diff](../commit/4A_student_with_getters))*
+
+<br>
+
+
+As you can see, *getters* provide read-only access to your class's data members. Note that you don't need to provide access to *all* data members &ndash; only those that are relevant to the users of your class. It is up to *you* as the developer to decide which aspects of your class need to be accessible, and which are internal to its operation, and can hence be kept entirely private. We'll discuss this in more detail in the next session.
+
+
+
+### Setters / mutators
+
+Member functions are also commonly provided to allow *setting* the values in our class. These are often referred to as *setters* or *mutators*. They are also by necessity *public*, but this time cannot be declared `const` since they are designed to *modify* the contents of the class.   
+```cpp
+class Student {
+  public:
+    int get_ID () const { return m_ID; }
+    ...
+
+    void set_GPA (float GPA) { m_GPA = GPA; }    // <- a setter method
+
+  private:
+    int m_ID = 0;
+    std::string m_name;
+    float m_GPA = 0.0;
+    std::array<int,3> m_dob = { 0, 0, 0 };
+};
+```
+Again, we can now use our setter method in our code like this:
+```cpp
+Student s1;
+...
+s1.set_GPA (3.5);
+```
+You can verify for yourself that invoking the `set_GPA()` method does indeed modify the GPA value for the object is was invoked on (`s1` in this example):
+```cpp
+std::cout << "GPA: " << s1.get_GPA() << "\n";
+```
+As before, it is very common to declare these methods inline within the class, since they are normally very simple operations &ndash; but there is no requirement to do so. We will see how to declare them outside the class later on.
+
+<br>
+
+> ▶️ Modify your code to add *setter* methods to set all member variables, using the approach shown above. Use these methods to initialise all members of the class to sensible values, and print all the information about the student to the terminal. 
+>
+> *[🔍 check your answer](../tree/exercise_answers/4A_student_with_setters/student_class) (or check the [diff](../commit/4A_student_with_setters))*
+
+<br>
+
+> ▶️ It might not make sense to allow basic properties of your class to be modified once they've been set. For example, the student ID should not modified after the student has been ewhilentered on the system, unless in exceptional circumstances (for example, an error was made when first registering the student). Other properties are expected to change more regularly (the grade point average, for example). 
+> 
+> Modify your code to remove the setter methods you added in the previous exercise, leaving only the `set_GPA()` setter. Instead, add a `init()` method to initialise your class, allowing the name, DOB and ID of the student to be set at the same time, with the option to also set the GPA (which should default to zero). 
+>
+> Use this method to initialise all members of the class to sensible values, and print all the information about the student to the terminal. 
+>
+> *[🔍 check your answer](../tree/exercise_answers/4A_student_with_init/student_class) (or check the [diff](../commit/4A_student_with_init))*
+
+<br>
+
+
+## Naming conventions
+
+As [mentioned in previous sessions]((2A)-Functions#the-function-name), there are different conventions guiding the choice of names. Many of the same restrictions apply to class, member and method names as apply to functions. There are however many different conventions, which can vary between different projects. As always, when working on an existing project, you should always adhere to that project's conventions, and avoid introducing inconsistencies in the style of the code. For new projects however, we recommend the following conventions: 
+
+### class Name
+
+Class names are *types*, and are often written using [PascalCase](https://www.freecodecamp.org/news/snake-case-vs-camel-case-vs-pascal-case-vs-kebab-case-whats-the-difference/). Their name should be chosen to convey what they are meant to represent as unambiguously as possible, while remaining concise. What constitutes a suitable name will vary between different projects, depending on context and the problem domain.
+
+To illustrate: we want to declare a class to represent per-subject data, which might consist of (for example): age, sex, demographic information, resting heart rate, treatment group, age at diagnosis, etc. 
+- `Data`: far too vague to be readily understood.
+- `Subject`: not clear this contains study-specific data
+- `SubjectInfo`: OK
+- `PerSubjectClinicalInformation`: might be OK *if* there is scope for confusion with other types of per-subject data objects &ndash; a bit too long otherwise!
+
+### Data members
+
+Member variables represent *data*, and should be named accordingly. They are typically written using [`snake_case`](https://www.freecodecamp.org/news/snake-case-vs-camel-case-vs-pascal-case-vs-kebab-case-whats-the-difference/), and should also convey what they are meant to represent unambiguously and concisely. However, in this case we can take advantage of the fact that they are declared *within their parent class*: this already provides a lot of context to help make sense of them. 
+
+For example, a variable `ID` might not be sufficiently clear on its own, but when placed within the scope of the `Student` class, it is clear that it represents the student's ID &ndash; and that is likely clear enough for our purposes!
+
+In the previous exercises, you'll also note that we have prefixed our member variables with `m_`. It is common practice to label our member variables (especially *private* variables) in some way to distinguish them from arguments and other local variables in our member functions. There are no strong guidelines about this, but it is not uncommon to use the `m_` prefix to identify these variables as *member* variables. This is useful particularly in cases such as the following:
+```cpp
+class Student:
+  public:
+    void set_ID (int ID) { ID = ID; }  // <- which one is which ?!?
+  private:
+    int ID;
+};
+```
+
+### Methods
+
+Member functions are typically (but not always!) named according the *action* they are meant to perform. They are also typically written using [`snake_case`](https://www.freecodecamp.org/news/snake-case-vs-camel-case-vs-pascal-case-vs-kebab-case-whats-the-difference/), although many projects use [CamelCase]() instead.
+They should also convey what they are supposed to do unambiguously and concisely. In our previous examples, you'll have seen examples such `set_ID()` and `get_name()`, along with other examples such as `init()`. All of these are named after their corresponding *action*.
+
+
 
 ---
 

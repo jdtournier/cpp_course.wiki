@@ -230,7 +230,7 @@ In addition, there are several *conventions* that are widely followed:
   pieces of data.
 - Different projects often use different conventions for how function names are
   formatted. On this course, we will tend to use so-called
-  [`snake_case`](hps://www.freecodecamp.org/news/snake-case-vs-camel-case-vs-pascal-case-vs-kebab-case-whats-the-difference/)
+  [`snake_case`](https://www.freecodecamp.org/news/snake-case-vs-camel-case-vs-pascal-case-vs-kebab-case-whats-the-difference/)
   (lowercase, with words separated by underscores), which is probably the most
   widely used convention. However, other conventions exist, such as `camelCase`
   or `PascalCase`. In general, use whichever convention is used by the project
