@@ -621,7 +621,7 @@ For example, a variable `ID` might not be sufficiently clear on its own, but whe
 
 In the previous exercises, you'll also note that we have prefixed our member variables with `m_`. It is common practice to label our member variables (especially *private* variables) in some way to distinguish them from arguments and other local variables in our member functions. There are no strong guidelines about this, but it is not uncommon to use the `m_` prefix to identify these variables as *member* variables. This is useful particularly in cases such as the following:
 ```cpp
-class Student:
+class Student {
   public:
     void set_ID (int ID) { ID = ID; }  // <- which one is which ?!?
   private:
@@ -634,6 +634,68 @@ class Student:
 Member functions are typically (but not always!) named according the *action* they are meant to perform. They are also typically written using [`snake_case`](https://www.freecodecamp.org/news/snake-case-vs-camel-case-vs-pascal-case-vs-kebab-case-whats-the-difference/), although many projects use [CamelCase]() instead.
 They should also convey what they are supposed to do unambiguously and concisely. In our previous examples, you'll have seen examples such `set_ID()` and `get_name()`, along with other examples such as `init()`. All of these are named after their corresponding *action*.
 
+## Defining methods outside the class declaration
+
+The simplest way to define a method is inline within the class declaration, as we've done in the examples above. However, this is only really appropriate for small operations. In general, we will need to define our methods outside the class, typically in a separate `cpp` file to allow it to be compiled separately. The same principles apply as when defining functions separately from their declaration, with one big difference: the method is declared within the scope of its parent class, and this is reflected in its name. 
+
+To illustrate, we will update our `Student` class to also keep track of the modules taken by the student so far, along with their weighting towards the final GPA, and the student's mark. To hold this information, we can define a small `struct` for each module:
+```cpp
+struct ModuleMark
+{
+   const std::string description;
+   float mark, weighting;
+};
+```
+We can then store all the module marks for each student as a `std::vector`:
+```cpp
+class Student {
+    ...
+  private:
+    ...
+    std::vector<ModuleMark> m_marks;
+};
+```
+To make use of this, we need to add a method to add the marks for each module:
+```cpp
+class Student {
+  public:
+    ...
+    void add_module_mark (const std::string& module_description, float mark, float weighting);
+};
+```
+We should also remove the `set_GPA()` method: the GPA should be computed from the weighted average, it should not be possible to set it manually to a value that is inconsistent with the module marks! Likewise, the `init()` method should not allow the GPA to be set to any value other than zero, and will need to be modified accordingly.
+
+We can now focus on defining the `add_module_marks()` method. To ensure that the computed GPA remains consistent with the module marks, we should make sure that the GPA is updated every time we add module marks. 
+
+To define the method outside of the class, we use the following syntax:
+```cpp
+void Student::add_module_mark (const std::string& module_description, float mark, float weighting) 
+{
+  // member function goes here
+}
+```
+Note that the full method name is `Student::add_module_mark()`: this makes it clear that `add_module_mark()` is a member function of the `Student` class. 
+
+> [!TIP]
+> A common mistake is to forget to specify the class name, which effectively attempts to define a different standalone function. In our example, if we had written:
+> ```cpp
+> void add_module_mark (const std::string& module_description, float mark, float weighting) 
+> { // ^ this is not a member of Student!
+> }
+> ```
+> The compiler would interpret this as defining a regular function called `add_module_mark()`, completely unrelated to the `Student` class. This can lead to many different types of errors:
+> - If the `add_module_mark()` function does not attempt to access member variables of the `Student` class, it may compile without error. But when performing the final linking stage, there will be no `Student::add_module_mark()` member function defined anywhere, and the linker will issue an 'undefined reference' error. 
+> - If the `add_module_mark()` function does attempt to access member variables of the `Student` class, the compiler will complain of variables 'not declared in this scope'. 
+
+<br>
+
+> ▶️ Modify your code as suggested above, placing the declaration of the `Student` class within its own `student.h` header, and the definition of the `Student::add_module_mark()` within the corresponding `student.cpp` file. 
+>
+> Write the implementation for the `Student::add_module_mark()` to add the module marks to the list, and compute the updated GPA. 
+>
+> *[🔍 check your answer](../tree/exercise_answers/4A_student_add_module_mark/student_class) (or check the [diff](../commit/4A_student_add_module_mark))*
+
+<br>
 
 
 ---
