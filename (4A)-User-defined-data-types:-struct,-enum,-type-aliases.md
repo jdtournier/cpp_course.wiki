@@ -353,8 +353,9 @@ Encapsulation and abstraction are [fundamental features of Object-Oriented Progr
 
 ### Difference between `struct` and `class`
 
-In C++, there is actually very little *practical* difference between `struct` and `class`. As far as the compiler is concerned, `struct` & `class` are essentially the
-same thing. The only *actual* difference between the two is that *unless otherwise   specified*, members of a `struct` are *public* by default, whereas members of a `class` are *private* by default.
+In C++, there is actually very little *practical* difference between `struct` and `class`. As far as the compiler is concerned, `struct` & `class` are essentially the same thing. The only *actual* differences between the two are that:
+- *Unless otherwise specified*, members of a `struct` are *public* by default, whereas members of a `class` are *private* by default.
+- If the class contains any *private* data members, it is no longer possible to use [aggregate initialisation](#initialiasing-or-assigning-using-aggregate-initialisation).
 
 However, there is a big *conceptual* difference between the two! You are encouraged to reserve the use of `struct` for small, lightweight containers with public data members only. For example, you could use a `struct` as a way of grouping variables into a single entity that can be returned from a function. But you should do not use a `struct` for anything that should provide an abstract interface, and/or where maintaining consistency between member variables is important. In general, if in doubt, define a `class` rather than a `struct`.
 
@@ -437,10 +438,12 @@ In the example above, adding the `private:` line as shown means all the data mem
 >};
 >```
 > Does this still allow you to print out the `m_name` member within the `main()` function? If not, can you understand why?
+>
+> Try to initialise the member of our class using [aggregate initialisation](#initialiasing-or-assigning-using-aggregate-initialisation). Does this work when all members are *public*? What if they're *private*? What if even one of member is *private*?
 
 <br>
 
-In the above example, note that marking all members as `public` effectively means our class is now effectively identical to the equivalent `struct`!
+In the above example, note that marking all members as `public` means our class is now effectively identical to the equivalent `struct`!
 
 ### Member functions (methods)
 
@@ -694,6 +697,17 @@ Note that the full method name is `Student::add_module_mark()`: this makes it cl
 > Write the implementation for the `Student::add_module_mark()` to add the module marks to the list, and compute the updated GPA. 
 >
 > *[🔍 check your answer](../tree/4A_student_add_module_mark/student_class) (or check the [diff](../commit/4A_student_add_module_mark))*
+
+<br>
+
+> [!NOTE]
+> The above example illustrates some of the rationale motivating the design of classes, and the use of *abstraction* and *encapsulation*:
+>
+> Our `Student` class has properties that should not be modified once set (name, ID, DOB). We can set these as *private*, and only provide *methods* to access these variables as *read-only* (using getters). With a regular `struct`, it would not be possible to protect these variables in the same way. 
+>
+> We also have one property, the grade-point average (GPA) that depends on other information (the marks & weightings for each module completed). The GPA should *only* be computed from this information, and never modified any other way. By declaring the `GPA` variable as *private*, we can protect it from unintended modification, and by providing a `const` method, we can provide a *getter* to allow the rest of the code to query the GPA. But it can only be modified by adding the marks and weighting for each module, which allows us (as the developers of the class) to control exactly when & how the `GPA` is updated.
+>
+> This demonstrates the concept of *abstraction* (providing an interface to interact with our object), and *encapsulation* (protecting our class from unintended modification and ensuring the information it contains remains self-consistent). We will cover this in more detail in the next session.
 
 <br>
 
