@@ -1,4 +1,161 @@
-In the previous section, we introduced the concept of *classes*. These are the defining feature of *Object-Oriented Programming*, and features heavily as core part of many programming languages (C++, C#, Java, Python, Ruby, TypeScript, Kotlin, Swift, R, and even Matlab). They provide a *framework* that allows us to arrange our code into relatively independent, but interacting *objects* to represent the different components of our program.
+In the previous section, we introduced the concept of *classes*. These are the defining feature of *Object-Oriented Programming*, and are a core part of many programming languages (C++, C#, Java, Python, Ruby, TypeScript, Kotlin, Swift, R, and even Matlab). They provide a *framework* that allows us to arrange our code into relatively independent, but interacting *objects* to represent the different components of our program.
+
+In this session, we will cover classes in more detail, and go over some fundamentals principles of Object-Oriented Programming.
+
+
+# Classes in mode detail
+
+The concept of classes and objects can seem very abstract at first. To make effective use of classes (and hence OOP), it is important to get a sense of what types of components they can represent, and how these components can be combined to solve more complex problems.
+
+A class is a blueprint for one of our components.
+  - Analogy: The class is the cookie cutter, and the objects are the cookies.
+
+- An object is an instance of a class
+- Class are made up of data and methods. 
+- Access specifiers control access to public interface and private implementation details.
+
+
+## Defining and Using Classes (recap)
+
+- Class Definition: Syntax for defining a class (using the class keyword).
+  - Members: Defining Data Members (attributes) and Member Functions (methods/behavior).
+  - Creating Objects: Declaring variables (instances) of a class type.
+  - Accessing Members: Using the dot operator (.) and arrow operator (->) with objects and object pointers.
+
+- Access Specifiers:
+  - `public`: Members are accessible from outside the class.
+  - `private`: Members are only accessible from within the class (the mechanism for data hiding).
+  - `protected` (Brief mention, covered fully with Inheritance).
+
+## Methods, getters and setters (recap)
+
+- Accessor Functions (Getters): Public methods used to safely retrieve the values of private data members.
+
+- Mutator Functions (Setters): Public methods used to safely modify the values of private data members, often including validation logic.
+
+- The `const` Keyword: Using `const` to mark member functions that do not modify the object's state, improving safety and flexibility.
+
+
+## The class constructor
+
+- Constructors:
+  - Special member functions called automatically when an object is created.
+  - Purpose: Initialize the object's data members.
+  - Default Constructor: A constructor that takes no arguments.
+  - Parameterized Constructor: Constructors that take arguments to initialize data.
+  - The Initialization List: Using the member initializer list for efficient and explicit member initialization.
+
+<br>
+
+> ▶️ Example of default constructor
+
+<br>
+
+> ▶️ Example of constructor with argument(s)
+
+<br>
+
+> ▶️ Example of constructor with default argument(s)
+
+<br>
+
+> ▶️ Example of constructor overloading
+
+<br>
+
+The compiler will automatically generate a default constructor when none has been specified. This 'default' default constructor will invoke the default constructor for each of our data members. If our class contains other `class` or `struct` data members, their own constructor should perform some sensible initialisation, and our class's default constructor should behave as expected. However, plain old data types (`int`, `float`, etc.) have *trivial* constructors that perform no action, leaving their values uninitialised &ndash; it is not a good idea to have uninitialised values anywhere! In any case, you can often rely on this default constructor that is provided by default, unless you need to explicitly initialise certain members to different default values.
+
+- Use of `= default` to explicitly insert a default constructor when it would otherwise be omitted (because another non-default constructor has been provided). https://www.geeksforgeeks.org/cpp/explicitly-defaulted-deleted-functions-c-11/
+- Use of `= delete` to explicitly prevent the default constructor from being automatically added by the compiler. 
+
+
+### Constructor delegation
+
+Where one constructor can invoke one of our class's *other* constructors: https://www.geeksforgeeks.org/cpp/constructor-delegation-c/
+
+
+## Copy constructor and assignment operator
+
+- What they are, and when they are invoked
+
+<br>
+
+> ▶️ Example with multiple constructors, including copy constructor, and assignment operator with logging calls in each of them. The get students to write simple statements in `main()` to see what gets called and in what order. 
+
+<br>
+
+> [!TIP]
+> If you only use well-behaved standard types, it is rarely necessary to explicitly write the copy constructor or copy assignment operator: the default action will typically behave as expected. For this reason, you are strongly encouraged use standard STL containers where possible. 
+>
+> We will illustrate some of the situations where these are required later on in the course.
+
+
+- can also use `= default` or `= delete` for copy constructors and copy assignment operators too. Can be useful to ensure a class cannot be copied, for example. 
+
+
+> [!NOTE]
+> C++11 introduced the concept of [move semantics](https://www.geeksforgeeks.org/cpp/stdmove-in-utility-in-c-move-semantics-move-constructors-and-move-assignment-operators/), which allows for construction or assignment from another instance of the same class by *transferring ownership* of resources (memory, files, active connections, etc). This can significantly help with performance and memory usage by avoiding needless copies. 
+>
+> With the introduction of move semantics, classes were extended with additional [move constructors](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/) and a [move assignment operators](https://www.geeksforgeeks.org/cpp/move-assignment-operator-in-cpp-11/). 
+
+
+## The class destructor
+
+- Destructors:
+  - Special member functions called automatically when an object is destroyed (goes out of scope).
+  - Purpose: Clean up any resources acquired by the object (e.g., memory, files).
+  - Introduce concept of RAII (Resource Acquisition Is Initialisation)
+
+<br>
+
+> ▶️ Example of destructor to log class destruction
+
+<br>
+
+> ▶️ Example of destructor to manage DB connection (or similar)
+
+<br>
+
+> ▶️ Example of destructor to flush buffer to file or finalise some operation in destructor
+
+<br>
+
+
+- Rule of Zero/Three/Five (Brief Note): A gentle introduction to the idea that if you define a destructor, you often need to define copy/move operations.
+
+Emphasize that destructor and/or copy operations rarely need to be defined if you use well-defined types, including the C++ standard types. Only an issue when holding pointers / references, or other manually managed resources.
+
+# How to split a class over multiple files
+
+- Declaration in header, method definitions in `cpp`
+- Like regular functions, but watch out for the more complex naming scheme, using the scope resolution operator: `Class::method ()`.
+
+- Implementation in Multiple Files: Reinforcing the previous topic by implementing class declarations in a header file (.h) and definitions in a source file (.cpp).
+
+
+# The `this` pointer: referring to the current instance
+
+- The `this` Pointer: Understanding the implicit pointer to the current object within a member function, particularly useful in chained method calls.
+
+<br>
+
+> ▶️ Example of using `this->` to disambiguate between method arguments and data members that might have the same name. 
+>
+> Noting that this shouldn't be necessary if adhering to a naming convention where data members are clearly named differently (e.g. using the `m_` prefix as advocated on this course).
+
+<br>
+
+> ▶️ Example of returning `*this` to allow [method chaining](https://en.wikipedia.org/wiki/Method_chaining), which allows designs such as a [fluent interface](https://en.wikipedia.org/wiki/Fluent_interface).
+>
+> Ideally include the `terminal_graphics` library in this example, given that this is precisely how it works.
+
+<br>
+
+
+
+- TBD: Not sure we should mention this at all... 
+  Pointers to Objects: Declaring and using pointers to class objects, and the relationship between the `.` and `->` operators.
+
 
 # OOP core principles
 
@@ -30,7 +187,7 @@ TODO: Example, the `PatientData` class that we set up for our `compute_mean` pro
 - this provides an intuitive way to access individual pixels by providing their coordinates
 - even though the pixels are stored in a one-dimensional `std::vector` internally
 
-TODO: The `Student` class. various segments in the robot arm projects also provide a level of abstraction
+TODO: The `Student` class. Various segments in the robot arm projects also provide a level of abstraction
 - the `tip_position()` method provides the position without the need to worry
   about how it was computed
 
@@ -153,68 +310,9 @@ As an analogy, consider this simple interface:
 
 ![music player buttons](assets/music_buttons.png)
 
-Hopefully, you can all recognise this as the interface you would expect to see on any music player. We can think of this as the *interface* that any music player must implement. We can then define more specific types of music players (e.g. CD, MP3, online streaming, etc.), each of which must provide the same *interface*, but also the specific *implementation* for what each button actually does. 
+Hopefully, you can all recognise this as the interface you would expect to see on any music player. We can think of this as the *interface* that any music player must implement. We can then define more specific types of music players (e.g. CD, MP3, online streaming, etc.), each of which must provide the same *interface*, but also the specific *implementation* for what each button actually does. In this example, the *base* describes the expected interface, without necessarily providing any specific implementation for what the buttons actually do. Then, for any specific type of music player, *derived* classes can *inherit* from the *base* class and *override* the relevant methods, providing concrete implementations for each of these buttons. 
 
 We will cover this in more detail in later sessions. 
-
-
-# Classes in mode detail
-
-The concept of classes and objects can seem very abstract at first. To make effective use of classes (and hence OOP), it is important to get a sense of what types of components they can represent, and how these components can be combined to solve more complex problems.
-
-A class is a blueprint for one of our components.
-  - Analogy: The class is the cookie cutter, and the objects are the cookies.
-
-An object is an instance of a class (though definition is blurry).
-Class are made up of data and methods. 
-Access specifiers control access to public interface and private implementation details.
-
-- Access Specifiers:
-  - `public`: Members are accessible from outside the class.
-  - `private`: Members are only accessible from within the class (the mechanism for data hiding).
-  - `protected` (Brief mention, covered fully with Inheritance).
-
-
-## Defining and Using Classes (recap)
-
-- Class Definition: Syntax for defining a class (using the class keyword).
-  - Members: Defining Data Members (attributes) and Member Functions (methods/behavior).
-  - Creating Objects: Declaring variables (instances) of a class type.
-  - Accessing Members: Using the dot operator (.) and arrow operator (->) with objects and object pointers.
-
-## Methods, getters and setters (recap)
-
-- Accessor Functions (Getters): Public methods used to safely retrieve the values of private data members.
-
-- Mutator Functions (Setters): Public methods used to safely modify the values of private data members, often including validation logic.
-
-- The `const` Keyword: Using `const` to mark member functions that do not modify the object's state, improving safety and flexibility.
-
-
-## Constructors and Destructors
-
-- Constructors:
-  - Special member functions called automatically when an object is created.
-  - Purpose: Initialize the object's data members.
-  - Default Constructor: A constructor that takes no arguments.
-  - Parameterized Constructor: Constructors that take arguments to initialize data.
-  - The Initialization List: Using the member initializer list for efficient and explicit member initialization.
-
-- Destructors:
-  - Special member functions called automatically when an object is destroyed (goes out of scope).
-  - Purpose: Clean up any resources acquired by the object (e.g., memory, files).
-
-- Rule of Zero/Three/Five (Brief Note): A gentle introduction to the idea that if you define a destructor, you often need to define copy/move operations.
-
-# Integration and Advanced Syntax
-
-- Implementation in Multiple Files: Reinforcing the previous topic by implementing class declarations in a header file (.h) and definitions in a source file (.cpp).
-
-- The `this` Pointer: Understanding the implicit pointer to the current object within a member function, particularly useful in chained method calls.
-
-- TBD: Pointers to Objects: Declaring and using pointers to class objects, and the relationship between the `.` and `->` operators.
-
-**TODO: add lots of exercises...**
 
 ---
 
@@ -291,19 +389,10 @@ Inheritance (also known as *generalisation*) is the strongest form of relationsh
 
 Example of inheritance include:
 
-- a computer screen is-a general type of display, and the computer will need to know how to interact with it in a generic way
-  - but actual computer screens may use different technologies (LCD, LED, plasma, CRT, ...)
-  - or use different connectors (VGA, DisplayPort, HDMI, Thunderbolt, ...)
-  - and provide different native resolutions and refresh rates, etc. 
-
-- `Dog` is-a `Animal`
-  - So is `Cat`, `Mouse`, `Pangolin`, ...
-
-- `4WheelDrive` is-a `Car`
-  - So is `FrontWheelDrive`, `RearWheelDrive`, `Formula1`, ...
-
-- `BluetoothMouse` is-a `Mouse`
-  - So is `USBMouse`, `PS/2Mouse`, `TouchPad`, `TouchScreen`, ...
+- a computer screen is-a general type of display, and the computer will need to know how to interact with it in a generic way. But actual computer screens may use different technologies (LCD, LED, plasma, CRT, ...), and/or use different connectors (VGA, DisplayPort, HDMI, Thunderbolt, ...), and/or provide different native resolutions and refresh rates, etc. 
+- `Dog` is-a `Animal`, and so is `Cat`, `Mouse`, `Pangolin`, ...
+- `4WheelDrive` is-a `Car`, and so is `FrontWheelDrive`, `RearWheelDrive`, `Formula1`, ...
+- `BluetoothMouse` is-a `Mouse`, and so is `USBMouse`, `PS/2Mouse`, `TouchPad`, `TouchScreen`, ...
 
 We will see more example of inheritance when we cover this in later sessions.
 
