@@ -396,3 +396,7 @@ Example of inheritance include:
 
 We will see more example of inheritance when we cover this in later sessions.
 
+# Program design
+
+**TODO: examples and exercises to think about how to break up a problem into classes.**
+
