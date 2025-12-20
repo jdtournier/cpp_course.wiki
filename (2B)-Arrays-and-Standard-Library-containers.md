@@ -661,6 +661,11 @@ tools to tackle most tasks. For full details, have a look online
 [GeeksForGeeks](https://www.geeksforgeeks.org/strings-in-cpp/), ...)
 
 
+### Better string formatting: `std::format()`
+
+**TODO**
+
+
 ## The `std::vector` class
 
 The `std::vector` class is used to store a *dymically-sized* array of items of
@@ -868,6 +873,7 @@ or size.
 Next, introduce algorithms that change the order or values of the elements
 within the container.
 
+- `std::erase`: necessary to remove elements from a vector.
 - `std::sort`: The foundational sorting algorithm for efficient ordering of
   elements.
 - `std::reverse`: Reversing the order of elements in a range.
