@@ -386,8 +386,10 @@ This instructs `g++` to take all the input `.o` files and produce the output (`-
 > ▶️ Our code currently also contains a function `compute_mean()`, which we have left in the main `compute_mean.cpp` file. As our code grows, we will probably find that we have many such functions (maybe to compute the standard deviation, or the median, etc). It would be a good idea to group these functions into their own header file & matching `cpp` file to allow them to be re-used in other parts of the project. 
 >
 > Split off the `compute_mean()` function into another header file called `stats.h`, with a matching `stats.cpp` file, as shown above. Then compile each `cpp` file separately and link the resulting objects together to produce your final executable. Run it and verify it works as expected.
+>
+> To get started, you'll find the [original code here](../tree/main/examples/3B/process_patient_data).
 > 
-> *[🔍 check your answer](../tree/3B_split_compute_mean_function/process_patient_data) (or check the [diff](../commit/3B_split_compute_mean_function))*
+> *[🔍 check your answer](../tree/3B_split_compute_mean_function/examples/3B/process_patient_data) (or check the [diff](../commit/3B_split_compute_mean_function))*
 
 <br>
 
@@ -514,58 +516,58 @@ $ build -help
 
 > ▶️ We have a program that loads arrays of values from two separate text files, adds the values element-by-element to produce a new array of values, and stores the values produced in another text file. The program is currently written as a single file. Your task is to split it over multiple files in a suitable structure, as shown above.
 > 
-> **[Click here to access the initial project files](../tree/3B_initial_add_array/split_single_file)**
+> **[Click here to access the initial project files](../tree/main/examples/3B/split_single_file)**
 >
-> *[🔍 check your answer](../tree/3B_split_program/split_single_file) (or check the [diff](../commit/3B_split_program))*
+> *[🔍 check your answer](../tree/3B_split_program/examples/3B/split_single_file) (or check the [diff](../commit/3B_split_program))*
 
 <br>
 
 > ▶️ We have been given a project to list prime numbers up to 100. The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
 >
-> **[Click here to access the initial project files](../tree/3B_primes_with_compile_error/fix_compile_error1)**
+> **[Click here to access the initial project files](../tree/main/examples/3B/fix_compile_error1)**
 > 
-> *[🔍 check your answer](../tree/3B_primes_with_fix/fix_compile_error1) (or check the [diff](../commit/3B_primes_with_fix))*
+> *[🔍 check your answer](../tree/3B_primes/examples/3B/fix_compile_error1) (or check the [diff](../commit/3B_primes))*
 
 <br>
 
 > ▶️ We have a program to compute the square root of a number using the Babylonian method. The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
 >
-> **[Click here to access the initial project files](../tree/3B_babylonian_sqrt_with_compile_error/fix_compile_error2)**
+> **[Click here to access the initial project files](../tree/main/examples/3B/fix_compile_error2)**
 > 
-> *[🔍 check your answer](../tree/3B_babylonian_sqrt_with_fix/fix_compile_error2) (or check the [diff](../commit/3B_babylonian_sqrt_with_fix))*
+> *[🔍 check your answer](../tree/3B_babylonian_sqrt/examples/3B/fix_compile_error2) (or check the [diff](../commit/3B_babylonian_sqrt))*
 
 <br>
 
 
 > ▶️ We have a program to compute $log(1+x)$ using its Maclaurin series. The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
 >
-> **[Click here to access the initial project files](../tree/3B_log_one_plus_x_with_error/fix_compile_error3)**
+> **[Click here to access the initial project files](../tree/main/examples/3B/fix_compile_error3)**
 > 
-> *[🔍 check your answer](../tree/3B_log_one_plus_x_with_fix/fix_compile_error3) (or check the [diff](../commit/3B_log_one_plus_x_with_fix))*
+> *[🔍 check your answer](../tree/3B_log_one_plus_x/examples/3B/fix_compile_error3) (or check the [diff](../commit/3B_log_one_plus_x))*
 
 <br>
 
 > ▶️ We have a program to evaluate the Normal distribution. The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
 > 
-> **[Click here to access the initial project files](../tree/3B_normal_with_error/fix_compile_error4)**
+> **[Click here to access the initial project files](../tree/main/examples/3B/fix_compile_error4)**
 > 
-> *[🔍 check your answer](../tree/3B_normal_with_fix/fix_compile_error4) (or check the [diff](../commit/3B_normal_with_fix))*
+> *[🔍 check your answer](../tree/3B_normal_distribution/examples/3B/fix_compile_error4) (or check the [diff](../commit/3B_normal_distribution))*
 
 <br>
 
 > ▶️ We have a program to compute the mean of its command-line arguments. The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
 > 
-> **[Click here to access the initial project files](../tree/3B_compute_mean_with_error/fix_link_error1)**
+> **[Click here to access the initial project files](../tree/main/examples/3B/fix_link_error1)**
 > 
-> *[🔍 check your answer](../tree/3B_compute_mean_with_fix/fix_link_error1) (or check the [diff](../commit/3B_compute_mean_with_fix))*
+> *[🔍 check your answer](../tree/3B_compute_argument_mean/examples/3B/fix_link_error1) (or check the [diff](../commit/3B_compute_argument_mean))*
 
 <br>
 
 > ▶️ We have a program to print each of its arguments backwards in upper case. The program doesn't work. Find out what is wrong, and apply any fixes required to make it work correctly.
 > 
-> **[Click here to access the initial project files](../tree/3B_reverse_args_with_error/fix_link_error2)**
+> **[Click here to access the initial project files](../tree/main/examples/3B/fix_link_error2)**
 > 
-> *[🔍 check your answer](../tree/3B_reverse_args_with_fix/fix_link_error2) (or check the [diff](../commit/3B_reverse_args_with_fix))*
+> *[🔍 check your answer](../tree/3B_reverse_args/examples/3B/fix_link_error2) (or check the [diff](../commit/3B_reverse_args))*
 
 <br>
 
@@ -598,13 +600,13 @@ where $\bar{x}$ is the mean.
 
 <br> 
 
-> ▶️ Write a function called `pow2()` to compute the square of a `float`. Place the declaration inside your `stats.h` file, and the definition inside your `stats.cpp` file.
+> ▶️ Starting from the current version of your `compute_mean()` program, write a function called `pow2()` to compute the square of a `float`. Place the declaration inside your `stats.h` file, and the definition inside your `stats.cpp` file.
 > 
 > Now write a function called `compute_stddev()` to compute the standard devation given an input `std::vector<float>`. Your function should make use of your existing `compute_mean()` function and your new `pow2()` function, and also be declared in the `stats.h` header file, and defined in the `stats.cpp` file. 
 >
 > Modify your `main()` function to display both the mean and standard deviation for each patient in the input file.
 >
-> *[🔍 check your answer](../tree/3B_compute_std_dev/process_patient_data) (or check the [diff](../commit/3B_compute_std_dev))*
+> *[🔍 check your answer](../tree/3B_compute_std_dev/examples/3B/process_patient_data) (or check the [diff](../commit/3B_compute_std_dev))*
 
 <br>
 
@@ -618,7 +620,7 @@ For this to work, the compiler needs to know what code to substitute in place of
 > 
 > Now add the `inline` keyword directly in front of the function signature for your `pow2()` function, as the first word on the same line. Can you compile your project now?
 >
-> *[🔍 check your answer](../tree/3B_declare_pow2_inline/process_patient_data) (or check the [diff](../commit/3B_declare_pow2_inline))*
+> *[🔍 check your answer](../tree/3B_declare_pow2_inline/examples/3B/process_patient_data) (or check the [diff](../commit/3B_declare_pow2_inline))*
 
 <br>
 
@@ -717,13 +719,13 @@ You'll note that your program is stuck in a loop and keeps printing values to th
 
 > ▶️ Having identified the issue, modify your code to detect when this issue is going to happen, in which case it should stop execution and provide a helpful error message to the user with some suggestion as to what to do.
 >
-> *[🔍 check your answer](../blob/3B_cubic_roots_check_zero_gradient/find_roots/main.cpp) (or check the [diff](../commit/3B_cubic_roots_check_zero_gradient))*
+> *[🔍 check your answer](../blob/3B_cubic_roots_check_zero_gradient/examples/3B/find_roots/main.cpp) (or check the [diff](../commit/3B_cubic_roots_check_zero_gradient))*
 
 <br>
 
 > ▶️ Modify your code to allow the user to specify the initial guess as the first command-line argument. If unspecified, the initial guess should be left at zero. 
 >
-> *[🔍 check your answer](../blob/3B_cubic_roots_initial_guess_as_first_argument/find_roots/main.cpp) (or check the [diff](../commit/3B_cubic_roots_initial_guess_as_first_argument))*
+> *[🔍 check your answer](../blob/3B_cubic_roots_initial_guess_as_first_argument/examples/3B/find_roots/main.cpp) (or check the [diff](../commit/3B_cubic_roots_initial_guess_as_first_argument))*
 
 <br>
 
@@ -775,7 +777,7 @@ One way to fix this problem is to check for changes in the value of `x` *after* 
 
 > ▶️ Modify the program to terminate when there is no difference between `x` and its previous value. Verify that this does resolve the issue.
 >
-> *[🔍 check your answer](../blob/3B_cubic_roots_update_convergence_check/find_roots/main.cpp) (or check the [diff](../commit/3B_cubic_roots_update_convergence_check))*
+> *[🔍 check your answer](../blob/3B_cubic_roots_update_convergence_check/examples/3B/find_roots/main.cpp) (or check the [diff](../commit/3B_cubic_roots_update_convergence_check))*
 
 <br>
 
@@ -847,7 +849,7 @@ int main (int argc, char* argv[])
 >
 > Spend some time to make sure you understand how this all works!
 >
-> *[🔍 check your answer](../tree/3B_check_for_cmdline_option/process_patient_data) (or check the [diff](../commit/3B_check_for_cmdline_option))*
+> *[🔍 check your answer](../tree/3B_check_for_cmdline_option/examples/3B/process_patient_data) (or check the [diff](../commit/3B_check_for_cmdline_option))*
 
 <br>
 
@@ -871,7 +873,7 @@ It would make sense to print out information about the file we are loading when 
 
 > ▶️ Modify your code to include the `debug.h` header file in your `load_data.cpp` file, and to print out information about the file you're about to load when in verbose mode. Also print out information about the file you have just loaded before returning from your data loading function. 
 >
-> *[🔍 check your answer](../tree/3B_add_verbose_mode/process_patient_data) (or check the [diff](../commit/3B_add_verbose_mode))*
+> *[🔍 check your answer](../tree/3B_add_verbose_mode/examples/3B/process_patient_data) (or check the [diff](../commit/3B_add_verbose_mode))*
 
 <br>
 
@@ -922,7 +924,7 @@ To ease the process of printing logging information when verbose mode is enabled
 > 
 > In this case, it makes sense to declare this function `inline`, since most of the time our program will not be running in debug mode, and the function should essentially do nothing. If the compiler can inline our function, the only runtime performance overhead will be a simple `if` statement, rather than a full-blown function call.
 >
-> *[🔍 check your answer](../tree/3B_add_logging_function/process_patient_data) (or check the [diff](3B_add_logging_function))*
+> *[🔍 check your answer](../tree/3B_add_logging_function/examples/3B/process_patient_data) (or check the [diff](../commit/3B_add_logging_function))*
 
 <br>
 
@@ -988,7 +990,7 @@ termviz::figure().plot (vec);
 
 > ▶️ Modify the code we have been working on so far to plot the data for the first patient in the file.
 >
-> *[🔍 check your answer](../tree/3B_plot_patient_data/process_patient_data) (or check the [diff](../commit/3B_plot_patient_data))*
+> *[🔍 check your answer](../tree/3B_plot_patient_data/examples/3B/process_patient_data) (or check the [diff](../commit/3B_plot_patient_data))*
 
 <br>
 
@@ -1040,7 +1042,7 @@ In the above, note that the final `.show()` call can typically be left out: this
 
 > ▶️ Modify the plotting call to also plot the data for all the other patients in the file.
 >
-> *[🔍 check your answer](../tree/3B_plot_all_patient_data/process_patient_data) (or check the [diff](../commit/3B_plot_all_patient_data))*
+> *[🔍 check your answer](../tree/3B_plot_all_patient_data/examples/3B/process_patient_data) (or check the [diff](../commit/3B_plot_all_patient_data))*
 
 <br>
 
@@ -1115,9 +1117,9 @@ However, when accessing our variable or function from *outside* of the `debug` n
 
 <br>
 
->▶️ Modify your `debug.h` header file as above. Now make any further changes to your code necessary for your program to compile and run correctly.
+> ▶️ Modify the `debug.h` header file for your current version of the `compute_mean()` project to declare all debugging and logging functionality within the `debug` namespace. Now make any further changes to your code necessary for your program to compile and run correctly.
 >
-> *[🔍 check your answer](../tree/3B_add_debug_namespace/process_patient_data) (or check the [diff](../commit/3B_add_debug_namespace))* 
+> *[🔍 check your answer](../tree/3B_add_debug_namespace/examples/3B/process_patient_data) (or check the [diff](../commit/3B_add_debug_namespace))* 
 
 <br>
 
@@ -1172,7 +1174,7 @@ The general recommendation is to avoid the `using namespace` directive &ndash; e
 We have covered a lot of ground in this session, and made a lot of recommendations! To help going forward, we recommend you use the structure set up at the link below when starting new projects. It includes the debugging tools, logging functions with verbose mode, and exception handling framework all set up and ready to go, allowing you to focus on the additional functionality required for your program. 
 
 
-**[Click here for our recommended structure for new projects](../tree/3B_recommended_skeleton/recommended_structure)**
+**[Click here for our recommended structure for new projects](../tree/main/examples/3B/recommended_structure)**
 
 > [!TIP]
 > Bear in mind that there are many ways to set up software projects, and the recommended structure provided above will not always be suitable by any means! This is a simple structure meant as a starting point for simple command-line projects on this course. If you do anything more complicated in C++, you will no doubt be using different structures and external libraries, etc. 

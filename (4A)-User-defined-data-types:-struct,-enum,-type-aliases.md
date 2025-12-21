@@ -78,13 +78,13 @@ For these reasons, it is strongly recommended to use `enum class` in your own co
 > 
 > Amend your `ProbeType` to also list the type `Single`. Is this is a problem for your program? 
 >
-> *[🔍 check your answer](../blob/4A_enum_example/enum_example/enum.cpp)*
+> *[🔍 check your answer](../blob/4A_enum_example/examples/4A/enum_example/enum.cpp)*
 
 <br>
 
 > ▶️ Amend the code you wrote in the previous example to use `enum class` instead. Does this help to allow the code to compile? Does it help to avoid nonsense comparisons?  
 >
-> *[🔍 check your answer](../blob/4A_enum_class_example/enum_example/enum.cpp) (or check the [diff](../commit/4A_enum_class_example))*
+> *[🔍 check your answer](../blob/4A_enum_class_example/examples/4A/enum_example/enum.cpp) (or check the [diff](../commit/4A_enum_class_example))*
 
 <br>
 
