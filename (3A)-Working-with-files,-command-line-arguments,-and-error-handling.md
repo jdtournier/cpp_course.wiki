@@ -1,36 +1,28 @@
 # File Input/Output (I/O)
 
-An essential aspect of any program is the ability to handle *data*, and data
-are typically stored in *files*. For our programs to become genuinely useful,
-we need to be able to load data from file and write data back to file. In C++,
-file input and output is done through [C++
-streams](https://www.geeksforgeeks.org/cpp/file-handling-c-classes/).
+An essential aspect of any program is the ability to handle *data*, and data are typically stored in *files*. For our programs to become genuinely useful, we need to be able to load data from file and write data back to file. In C++, file input and output is done through [C++ streams](https://www.geeksforgeeks.org/cpp/file-handling-c-classes/).
 
-C++ provides several such streams, which all share many aspects of their
-interface. We have already been using two such streams extensively: `std::cout`
-and `std::cin`. To interact with files, we can use:
+C++ provides several such streams, which all share many aspects of their interface. We have already been using two such streams extensively: `std::cout` and `std::cin`. To interact with files, we can use:
 - `std::ifstream`: an object representing an *input file* stream.
 - `std::ofstream`: an object representing an *output file* stream.
-- `std::fstream`: an object representing a more general *file* stream (rarely
-  used in practice).
+- `std::fstream`: an object representing a more general *file* stream (rarely used in practice).
 
-To illustrate the use of C++ streams, we are going to write a small program to
-load a vector of values from a file with the following content:
+To illustrate the use of C++ streams, we are going to write a small program to load a vector of values from a file with the following content:
 ```
 87 79 83 103 72 109 102 106 96 83 109 102 105 95 94 85 77 89 86 95 90 109 80 95 77 74 105
 ```
+<br>
 
-> ▶️ Create an empty file, and copy the sequence of numbers above into it. Save
-> it under a suitable name, such as `data.txt`. 
+> ▶️ Create an empty file, and copy the sequence of numbers above into it. Save it under a suitable name, such as `data.txt`. 
 >
-> Verify that you have created the file successfully using the `cat` command in
-> the terminal. For example, if your file was called `data.txt`, type:
+> Verify that you have created the file successfully using the `cat` command in the terminal. For example, if your file was called `data.txt`, type:
 > ```sh
 > cat data.txt
 > ```
 
-To make use of C++ *file* streams, we need to `#include` the `<fstream>` header
-file:
+<br>
+
+To make use of C++ *file* streams, we need to `#include` the `<fstream>` header file:
 ```cpp
 #include <fstream>
 ```
@@ -39,40 +31,27 @@ file:
 
 ### Opening a file for reading
 
-The first step when interacting with files is *open* the file. This
-essentially asks the operating system to locate the file based on the filename
-provided, and assuming the file exists and we have permissions to access it,
-set things up for us to start reading the data in the file, starting from the
-beginning of the file.
+The first step when interacting with files is *open* the file. This essentially asks the operating system to locate the file based on the filename provided, and assuming the file exists and we have permissions to access it, set things up for us to start reading the data in the file, starting from the beginning of the file.
 
 The code below illustrates how to do this:
 ```cpp
 std::ifstream infile;
 infile.open ("data.txt");
 ```
-In the above, the first line creates an *instance* of an input file stream.
-The second line asks the stream to open the file "data.txt". 
+In the above, the first line creates an *instance* of an input file stream. The second line asks the stream to open the file "data.txt". 
 
 > [!TIP]
-> This can be done in a single statement, using the [`std::ifstream` class
-> constructor]() (we will see more about class constructors in later sessions):
+> This can be done in a single statement, using the [`std::ifstream` class constructor]() (we will see more about class constructors in later sessions):
 > ```cpp
 > std::ifstream infile ("data.txt");
 > ```
 > This form is very widely used in practice.
 
-However, whenever we interact with files, there is always scope for [runtime
-errors](https://www.geeksforgeeks.org/dsa/runtime-errors/) to occur: the file
-may not exist, or maybe we mistyped the name. Maybe we don't have the right
-permissions to open it. Or maybe it's in a different folder from our current
-working directory. However we look at it, it's always a good idea to check
-whether the file was successfully opened before trying to do anything further!
+However, whenever we interact with files, there is always scope for [runtime errors](https://www.geeksforgeeks.org/dsa/runtime-errors/) to occur: the file may not exist, or maybe we mistyped the name. Maybe we don't have the right permissions to open it. Or maybe it's in a different folder from our current working directory. However we look at it, it's always a good idea to check whether the file was successfully opened before trying to do anything further!
 
 #### Checking for errors
 
-C++ streams provide a lot of functionality to check for errors. However, in
-practice it is generally sufficient to use the stream as a *condition* in an
-`if` statement, like so:
+C++ streams provide a lot of functionality to check for errors. However, in practice it is generally sufficient to use the stream as a *condition* in an `if` statement, like so:
 ```cpp
 if (!infile) {
   // an error occurred!
@@ -84,19 +63,11 @@ if (infile) {
 ```
 
 > [!TIP]
-> For the *very* motivated reader: this is achieved through overloading the
-> [NOT `!` logical
-> operator](https://www.geeksforgeeks.org/cpp/cpp-logical-operator-overloading/)
-> and the [`bool` conversion
-> operator](https://www.learncpp.com/cpp-tutorial/overloading-typecasts/)
-> &ndash; both of which are beyond the scope of this course!
+> For the *very* motivated reader: this is achieved through overloading the [NOT `!` logical operator](https://www.geeksforgeeks.org/cpp/cpp-logical-operator-overloading/) and the [`bool` conversion operator](https://www.learncpp.com/cpp-tutorial/overloading-typecasts/) &ndash; both of which are beyond the scope of this course!
 
-If an error did occur, there is no point in proceeding with the subsequent
-steps! The error needs to be handled gracefully. At the very least, the program
-needs to report the failure to the user, providing as much information as is
-reasonable to allow the user to understand the mistake and rectify it. After
-that, in most cases, the only sensible course of action is to abort the
-program, and let the user try again with (for example) a different filename.
+If an error did occur, there is no point in proceeding with the subsequent steps! The error needs to be handled gracefully. At the very least, the program needs to report the failure to the user, providing as much information as is reasonable to allow the user to understand the mistake and rectify it. After that, in most cases, the only sensible course of action is to abort the program, and let the user try again with (for example) a different filename.
+
+<br>
 
 > ▶️ Create a C++ program with the following content:
 > ```cpp
@@ -119,40 +90,21 @@ program, and let the user try again with (for example) a different filename.
 >   return 0;
 > }
 > ```
-> Compile your program, and verify that you are able to load the file. Note
-> that you may need to amend the filename to match the one you used for your
-> data. 
+> Compile your program, and verify that you are able to load the file. Note that you may need to amend the filename to match the one you used for your data. 
 >
-> Try changing the name of the file, and running the program again: does
-> your program correctly identify the error? What if you move the file to a
-> different folder?
+> Try changing the name of the file, and running the program again: does your program correctly identify the error? What if you move the file to a different folder?
+
+<br>
+
 
 #### A note about the exit code
 
-In the above example, you will have noticed that when an error occurred, we
-halt the execution of the program by returning a non-zero value. There are two
-things to point out here:
-- Returning from the `main()` function is how our program finishes its
-  execution normally (i.e. without crashing or some other uncontrolled exit).
-  This only applies to `main()`: returning from any other function will
-  obviously not have the same effect (it simply returns control to the caller of
-  our function).
-- The value that we return (an `int`) is used to signal success or failure to
-  the operating system. By convention, a status of zero indicates successful
-  completion. Any other value indicates failure of some nature. There are no
-  fixed conventions regarding the *meaning* of non-zero exit codes, though some
-  programs do use different exit codes to signal different types of failures.
-  In general, it is sufficient to return with an exit code of one to indicate
-  failure (you are welcome to use other exit codes if you find you have a need
-  for them!). 
+In the above example, you will have noticed that when an error occurred, we halt the execution of the program by returning a non-zero value. There are two things to point out here:
+- Returning from the `main()` function is how our program finishes its execution normally (i.e. without crashing or some other uncontrolled exit).  This only applies to `main()`: returning from any other function will obviously not have the same effect (it simply returns control to the caller of our function).
+- The value that we return (an `int`) is used to signal success or failure to the operating system. By convention, a status of zero indicates successful completion. Any other value indicates failure of some nature. There are no fixed conventions regarding the *meaning* of non-zero exit codes, though some programs do use different exit codes to signal different types of failures.  In general, it is sufficient to return with an exit code of one to indicate failure (you are welcome to use other exit codes if you find you have a need for them!). 
 
 > [!TIP]
-> We can [query the exit code of the last
-> command](https://www.geeksforgeeks.org/linux-unix/how-to-use-exit-code-to-read-from-terminal-from-script-and-with-logical-operators/)
-> that we ran on the terminal by requesting the value of the special shell
-> variable `$?` using the [echo
-> command](https://www.geeksforgeeks.org/linux-unix/bash-scripting-bash-echo-command/).
-> For example:
+> We can [query the exit code of the last command](https://www.geeksforgeeks.org/linux-unix/how-to-use-exit-code-to-read-from-terminal-from-script-and-with-logical-operators/) that we ran on the terminal by requesting the value of the special shell variable `$?` using the [echo command](https://www.geeksforgeeks.org/linux-unix/bash-scripting-bash-echo-command/). For example:
 > ```sh
 > @user ➜ /workspaces/oop_codespace (codespace) $ ./main
 > ERROR: failed to open file "wrong_file.txt" for reading - aborting
@@ -161,61 +113,33 @@ things to point out here:
 > ```
 
 > [!TIP]
-> For readers interested in becoming command-line power users: the shell
-> provides constructs that allow us to execute one command based on whether
-> the previous command completed successfully. This can be used to compile and
-> run our code *if it compiled successfully* all on a single line, for example:
+> For readers interested in becoming command-line power users: the shell provides constructs that allow us to execute one command based on whether the previous command completed successfully. This can be used to compile and run our code *if it compiled successfully* all on a single line, for example:
 > ```sh
 > @user ➜ /workspaces/oop_codespace (codespace) $ g++ main.cpp -o main && ./main
 > ```
-> You are encouraged to get familiar with and make use of this construct in
-> this course, as it mean you can recompile and run your code after making some
-> modifications to it simply by pressing the up ⬆ arrow in the terminal (to
-> recall the previous command) and pressing return ↵. 
+> You are encouraged to get familiar with and make use of this construct in this course, as it mean you can recompile and run your code after making some modifications to it simply by pressing the up ⬆ arrow in the terminal (to recall the previous command) and pressing return ↵. 
 >
-> The use of the `&&` [chaining
-> operator](https://www.geeksforgeeks.org/linux-unix/chaining-commands-in-linux/)
-> means that the first command (before the `&&` operator) is run, and *if its
-> exit code is zero*, the second command (after the `&&` operator) is invoked.
-> There are other operators available, which you can look up online if
-> interested.
+> The use of the `&&` [chaining operator](https://www.geeksforgeeks.org/linux-unix/chaining-commands-in-linux/) means that the first command (before the `&&` operator) is run, and *if its exit code is zero*, the second command (after the `&&` operator) is invoked.  There are other operators available, which you can look up online if interested.
 
 
 #### A note about standard output and standard error
 
-In the above example, you may also have noticed that rather than printing out
-to terminal using the `std::cout` standard output stream, we have instead used
-the `std::cerr` *standard error* stream. To understand this, we need to
-explain a bit more about the [standard
-streams](https://en.wikipedia.org/wiki/Standard_streams).
+In the above example, you may also have noticed that rather than printing out to terminal using the `std::cout` standard output stream, we have instead used the `std::cerr` *standard error* stream. To understand this, we need to explain a bit more about the [standard streams](https://en.wikipedia.org/wiki/Standard_streams).
 
-On Unix-like systems, all programs start with three standard streams: standard
-input, standard output and standard error. In C++, these are made available for
-use within our program via the `std::cin`, `std::cout` and `std::cerr` C++
-stream objects. Note however that *any* program will have these standard
-streams, regardless of which programming language is used: this applies equally
-to programs written in C, Java, Fortran, Python, or BASH scripts!
+On Unix-like systems, all programs start with three standard streams: standard input, standard output and standard error. In C++, these are made available for use within our program via the `std::cin`, `std::cout` and `std::cerr` C++ stream objects. Note however that *any* program will have these standard streams, regardless of which programming language is used: this applies equally to programs written in C, Java, Fortran, Python, or BASH scripts!
 
 By default:
-- Standard input is connected to the terminal, and allows programs to
-read input typed in by the user, as we have seen in earlier examples. 
-- Standard output is also connected to the terminal, but in the other
-  direction, and allows programs to display their output in text form. Again,
-  we have seen plenty of examples of this already.
-- Standard error is *also* connected to the terminal, similarly to standard
-  output. Consequently, anything we print on the standard error stream will (by
-  default) also appear on the terminal. 
+- Standard input is connected to the terminal, and allows programs to read input typed in by the user, as we have seen in earlier examples. 
+- Standard output is also connected to the terminal, but in the other direction, and allows programs to display their output in text form. Again, we have seen plenty of examples of this already.
+- Standard error is *also* connected to the terminal, similarly to standard output. Consequently, anything we print on the standard error stream will (by default) also appear on the terminal. 
 
-There are subtle differences in the way that the standard output and standard
-error streams work, but the main difference lies in their *intended purpose*:
-standard output is intended to be used for the *expected output* of the program (e.g. the result of some computation), while standard error is intended to be used for error and progress reporting. 
+There are subtle differences in the way that the standard output and standard error streams work, but the main difference lies in their *intended purpose*: standard output is intended to be used for the *expected output* of the program (e.g. the result of some computation), while standard error is intended to be used for error and progress reporting. 
 
 It may seem odd to separate these into two distinct streams when both end up being printed on the terminal. The rationale behind that choice is that any of the standard streams can be *redirected* to or from a file, or to or from some other program, etc. (you can read about it online if you're *really* interested, e.g. [on this page](https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-i-o-redirection)). While this is beyond the scope of this course, **it is nonetheless good practice to use `std::cerr` to report errors, and `std::cout` to print out the expected output**.
 
 ### Reading the data
 
-Once the file stream is open, we can use it in much the same way we have been
-using `std::cin` so far: with the stream extraction operator (`>>`):
+Once the file stream is open, we can use it in much the same way we have been using `std::cin` so far: with the stream extraction operator (`>>`):
 ```cpp
 int n;
 infile >> n;
@@ -227,17 +151,11 @@ infile >> a >> b >> c;
 ```
 <br>
 
-> ▶️ Modify your C++ program to read the first three values, and print them out
-> to the terminal to verify.
+> ▶️ Modify your C++ program to read the first three values, and print them out to the terminal to verify.
 
 <br>
 
-After every operation, we can check for errors in the same way as before.
-Genuine errors are rare in this context, but one very common reason for the
-stream to report a `false` status here is that we have reached the end of the file:
-there is no data left to read from the file. We can use this to keep reading all
-the values one after the other until the end of file. The code snippet below
-reads each value from the file and prints it out on the terminal, one at a
+After every operation, we can check for errors in the same way as before.  Genuine errors are rare in this context, but one very common reason for the stream to report a `false` status here is that we have reached the end of the file: there is no data left to read from the file. We can use this to keep reading all the values one after the other until the end of file. The code snippet below reads each value from the file and prints it out on the terminal, one at a
 time:
 ```cpp
 int n;
@@ -256,18 +174,12 @@ while (infile >> n)
 ```
 
 > [!NOTE]
-> For the interested reader: as we'll see in later sessions when we cover [operator
-> overloading](5A-operator-overloading), this works because `infile >> n`
-> returns (a reference to) the `infile` stream, so that it can be used again
-> for the next operation. This allows us to test whether the stream is still
-> error-free immediately *after* the attempt to read the next value, which is
-> exactly what we need for this to work!
+> For the interested reader: as we'll see in later sessions when we cover [operator overloading](5A-operator-overloading), this works because `infile >> n` returns (a reference to) the `infile` stream, so that it can be used again for the next operation. This allows us to test whether the stream is still error-free immediately *after* the attempt to read the next value, which is exactly what we need for this to work!
 
 
 ### Closing the stream
 
-Once we are done reading from the file, we can use the stream object's `close()` method to explicitly close the file:
-```cpp
+Once we are done reading from the file, we can use the stream object's `close()` method to explicitly close the file: ```cpp
 infile.close();
 ```
 It is good practice to close any open files as soon as we are done reading from them, since our program can only hold a limited number of files open at the same time. Holding too many files open means we may encounter an error such as "Too many open files".
@@ -307,7 +219,7 @@ In the code above, we invoked the `close()` method explicitly, but there is no n
 
 > ▶️ Modify the code above to compute and display the mean value of the data in the file.
 > 
-> *[🔍 check your answer](../blob/3A/compute_mean_from_data_in_file/main.cpp)*
+> *[🔍 check your answer](../blob/3A_answers/examples/3A/compute_mean_from_data_in_file/main.cpp)*
 
 <br>
 
@@ -320,7 +232,7 @@ So far, we have seen how to read the data one (or a few) variable(s) at a time, 
 
 > ▶️ Modify the code above to load the data into a vector, and report the size of the vector on the terminal.
 > 
-> *[🔍 check your answer](../blob/3A/load_data_from_file/main.cpp)*
+> *[🔍 check your answer](../blob/3A_answers/examples/3A/load_data_from_file/main.cpp)*
 
 <br>
 
@@ -332,7 +244,7 @@ Since loading data of this nature is something we are likely to use repeatedly, 
 >
 > Modify your `main()` to make use of this function, and test it by loading a data file and reporting the number of entries in the file.
 > 
-> *[🔍 check your answer](../blob/3A/load_data_from_file_using_a_function/main.cpp)*
+> *[🔍 check your answer](../blob/3A_answers/examples/3A/load_data_from_file_using_a_function/main.cpp)*
 
 <br>
 
@@ -380,7 +292,7 @@ In practice, we will want to write more complex data than just a line of text: w
 
 > ▶️ Modify your code by adding in the data loading function you wrote in the exercise before the last one. Use it to load the data from the `data.txt` file, and then write back to the output file the pair-wise difference between the consecutive values in the input file (i.e. the output should consist of the $x_{n+1}-x{n}$ for $n = 1 \rightarrow N-1$).
 >
-> *[🔍 check your answer](../blob/3A/write_modified_data_to_file/main.cpp)*
+> *[🔍 check your answer](../blob/3A_answers/examples/3A/write_modified_data_to_file/main.cpp)*
  
 <br>
 
@@ -392,7 +304,7 @@ As before, this kind of operation is likely one that we will perform many times:
 >
 > Modify your `main()` to make use of this function, and test it by loading a data file (using your data loading function), computing the pairwise difference between the input values, then writing these values to file using your data writing function. 
 > 
-> *[🔍 check your answer](../blob/3A/write_data_to_file_using_a_function/main.cpp)*
+> *[🔍 check your answer](../blob/3A_answers/examples/3A/write_data_to_file_using_a_function/main.cpp)*
 
 <br>
 
@@ -469,7 +381,7 @@ while (std::getline (infile, line)) {
 
 > ▶️ Modify your code using the code snippet above, and extend it to count the number of measurements for each patient (the number of integers on the same line *after* the patient ID). Compile it and verify that it works as expected.
 >
-> *[🔍 check your answer](../blob/3A/read_data_line_by_line/main.cpp)*
+> *[🔍 check your answer](../blob/3A_answers/examples/3A/read_data_line_by_line/main.cpp)*
 
 <br>
 
@@ -477,7 +389,7 @@ while (std::getline (infile, line)) {
 > 
 > Now modify your `main()` function to make use of this function to compute and display the mean value of the measurements for each patient.
 >
-> *[🔍 check your answer](../blob/3A/read_data_line_by_line_using_a_function/main.cpp)*
+> *[🔍 check your answer](../blob/3A_answers/examples/3A/read_data_line_by_line_using_a_function/main.cpp)*
 
 <br>
 
@@ -540,7 +452,7 @@ As you can see, this allows us to provide information such as the filename of th
 >
 > What happens if you run your program *without* an argument? For your program to be *robust*, it should be able to gracefully handle this case, which means it needs to check that it has *at least* the number of arguments required (you may also wish to ensure it has *exactly* the number of arguments expected, this depends on exactly what the program is intended to do). Modify your code to check this before trying to open the file. 
 > 
-> *[🔍 check your answer](../blob/3A/using_command_line_arguments_to_read_file/main.cpp)*
+> *[🔍 check your answer](../blob/3A_answers/examples/3A/using_command_line_arguments_to_read_file/main.cpp)*
  
 <br>
 
@@ -679,7 +591,7 @@ Note that in the event of an error, we only need to `throw` an instance of `std:
 
 > ▶️ Modify the code you wrote earlier to load a simple file to throw an exception as shown above. Compile it and test it by providing an non-existent file. What happens? 
 > 
-> *[🔍 check your answer](../blob/3A/throwing_exceptions/main.cpp)*
+> *[🔍 check your answer](../blob/3A_answers/examples/3A/throwing_exceptions/main.cpp)*
 
 <br>
 
