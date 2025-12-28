@@ -90,9 +90,9 @@ For these reasons, it is strongly recommended to use `enum class` in your own co
 
 > ▶️ A few sessions ago, we wrote a small program to output the days of the week, given a number from 1 to 7. Modify this example to use a type alias for the `Weekday`. Add a function to return the `Weekday` given an `int`, and another function to return a human-readable string given a `Weekday`. 
 >
-> To get started, you'll find the [original code here](../blob/4A_weekday_initial/weekday/weekday.cpp). 
+> To get started, you'll find the [original code here](../blob/main/examples/4A/weekday/weekday.cpp). 
 >
-> *[🔍 check your answer](../blob/4A_weekday_with_enum/weekday/weekday.cpp) (or check the [diff](../commit/4A_weekday_with_enum))*
+> *[🔍 check your answer](../blob/4A_weekday_with_enum/examples/4A/weekday/weekday.cpp) (or check the [diff](../commit/4A_weekday_with_enum))*
 
 <br>
 
@@ -148,7 +148,7 @@ In the second example, we can declare our functions as returning a `PatientList`
 >
 > Try changing the type used to represent the data value to `double` instead of `float`. Check that your code still work as expected. 
 >
-> *[🔍 check your answer](../tree/4A_compute_mean_with_type_aliases/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_type_aliases))*
+> *[🔍 check your answer](../tree/4A_compute_mean_with_type_aliases/examples/4A/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_type_aliases))*
 
 <br>
 
@@ -296,17 +296,17 @@ In the above call, the local variable `s` in our `enter_new_record()` function *
 
 > ▶️ In a previous exercise, we wrote a function to request the length of the three sides of a triangle, with three separate values to be returned. Modify this function to return all three values together as a single `struct` type.
 >
-> **[Click here to access the initial project files](../blob/4A_area_of_triangle_init/area_of_triangle/area_triangle.cpp)**
+> **[Click here to access the initial project files](../blob/main/examples/4A/area_of_triangle/area_triangle.cpp)**
 >
-> *[🔍 check your answer](../blob/4A_area_of_triangle_with_struct/area_of_triangle/area_triangle.cpp) (or check the [diff](../commit/4A_area_of_triangle_with_struct))*
+> *[🔍 check your answer](../blob/4A_area_of_triangle_with_struct/examples/4A/area_of_triangle/area_triangle.cpp) (or check the [diff](../commit/4A_area_of_triangle_with_struct))*
 
 <br>
 
 > ▶️ In a previous exercise, we wrote a function to compute the square root, with two separate values to be returned: the result of the calculation, and the number of iterations required to converge to this result. Modify this function to return both values together as a single `struct` type.
 >
-> **[Click here to access the initial project files](../blob/4A_babylonian_sqrt_init/babylonian_sqrt/babylonian_sqrt.cpp)**
+> **[Click here to access the initial project files](../blob/main/examples/4A/babylonian_sqrt/babylonian_sqrt.cpp)**
 >
-> *[🔍 check your answer](../blob/4A_babylonian_sqrt_with_struct/babylonian_sqrt/babylonian_sqrt.cpp) (or check the [diff](../commit/4A_babylonian_sqrt_with_struct))*
+> *[🔍 check your answer](../blob/4A_babylonian_sqrt_with_struct/examples/4A/babylonian_sqrt/babylonian_sqrt.cpp) (or check the [diff](../commit/4A_babylonian_sqrt_with_struct))*
 
 <br>
 
@@ -317,7 +317,7 @@ In the above call, the local variable `s` in our `enter_new_record()` function *
 
 > ▶️ Our `compute_mean` code to process patient data currently ignores the patient ID, which is listed as the first entry on each line in the input file. Modify your code by declaring a new `struct` to allow this information to be stored in the program and used to display the patient ID corresponding to each computed mean and standard deviation. 
 >
-> *[🔍 check your answer](../tree/4A_compute_mean_with_struct/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_struct))*
+> *[🔍 check your answer](../tree/4A_compute_mean_with_struct/examples/4A/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_struct))*
 
 <br>
 
@@ -544,7 +544,7 @@ Therefore, even though we refer to `m_ID` in the member function definition, bec
 
 > ▶️ Modify your code to add methods to access all member variables, using the approach shown above. Use these methods to print all the information about the student to the terminal. 
 >
-> *[🔍 check your answer](../blob/4A_student_with_getters/student_class/student_records.cpp) (or check the [diff](../commit/4A_student_with_getters))*
+> *[🔍 check your answer](../blob/4A_student_with_getters/examples/4A/student_class/student_records.cpp) (or check the [diff](../commit/4A_student_with_getters))*
 
 <br>
 
@@ -587,7 +587,7 @@ As before, it is very common to declare these methods inline within the class, s
 
 > ▶️ Modify your code to add *setter* methods to set all member variables, using the approach shown above. Use these methods to initialise all members of the class to sensible values, and print all the information about the student to the terminal. 
 >
-> *[🔍 check your answer](../blob/4A_student_with_setters/student_class/student_records.cpp) (or check the [diff](../commit/4A_student_with_setters))*
+> *[🔍 check your answer](../blob/4A_student_with_setters/examples/4A/student_class/student_records.cpp) (or check the [diff](../commit/4A_student_with_setters))*
 
 <br>
 
@@ -597,7 +597,7 @@ As before, it is very common to declare these methods inline within the class, s
 >
 > Use this method to initialise all members of the class to sensible values, and print all the information about the student to the terminal. 
 >
-> *[🔍 check your answer](../blob/4A_student_with_init/student_class/student_records.cpp) (or check the [diff](../commit/4A_student_with_init))*
+> *[🔍 check your answer](../blob/4A_student_with_init/examples/4A/student_class/student_records.cpp) (or check the [diff](../commit/4A_student_with_init))*
 
 <br>
 
@@ -696,7 +696,7 @@ Note that the full method name is `Student::add_module_mark()`: this makes it cl
 >
 > Write the implementation for the `Student::add_module_mark()` to add the module marks to the list, and compute the updated GPA. 
 >
-> *[🔍 check your answer](../tree/4A_student_add_module_mark/student_class) (or check the [diff](../commit/4A_student_add_module_mark))*
+> *[🔍 check your answer](../tree/4A_student_add_module_mark/examples/4A/student_class) (or check the [diff](../commit/4A_student_add_module_mark))*
 
 <br>
 
@@ -713,7 +713,7 @@ Note that the full method name is `Student::add_module_mark()`: this makes it cl
 
 > ▶️ Go back to our `compute_mean` project, and modify your code to replace the `struct` we introduced earlier with a `class`, including methods toinitialise its contents, and to return the mean and standard deviation of the data. Make use of these methods within the `load_data()` and `main()` functions.
 >
-> *[🔍 check your answer](../tree/4A_compute_mean_with_class/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_class))*
+> *[🔍 check your answer](../tree/4A_compute_mean_with_class/examples/4A/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_class))*
 
 <br>
 
