@@ -1,49 +1,325 @@
-In the previous section, we introduced the concept of *classes*. These are the defining feature of *Object-Oriented Programming*, and are a core part of many programming languages (C++, C#, Java, Python, Ruby, TypeScript, Kotlin, Swift, R, and even Matlab). They provide a *framework* that allows us to arrange our code into relatively independent, but interacting *objects* to represent the different components of our program.
+In the previous section, we introduced the concept of *classes*. These are the defining feature of *Object-Oriented Programming* (OOP), and are a core part of many programming languages (C++, C#, Java, Python, Ruby, TypeScript, Kotlin, Swift, R, and even Matlab). They provide a *framework* that allows us to arrange our code into relatively independent, but interacting *objects* to represent the different components of our program.
 
 In this session, we will cover classes in more detail, and go over some fundamentals principles of Object-Oriented Programming.
 
 
-# Classes in mode detail
+# Classes in more detail
 
 The concept of classes and objects can seem very abstract at first. To make effective use of classes (and hence OOP), it is important to get a sense of what types of components they can represent, and how these components can be combined to solve more complex problems.
 
-A class is a blueprint for one of our components.
-  - Analogy: The class is the cookie cutter, and the objects are the cookies.
+In the context of object-oriented programming, an object consists of:
+- *attributes* or *data members*
+- *methods* or *member functions* to perform *actions* with these attributes
 
-- An object is an instance of a class
-- Class are made up of data and methods. 
-- Access specifiers control access to public interface and private implementation details.
+*Access specifiers* (*public*, *private*) provide a means to control access to each object's *attributes* and *methods*. Typically, *public methods* provide a set of *actions* that the class designer has decided to make available: these constitute the *public interface* necessary to interact with the object in an intuitive way. The *attributes* are typically kept *private* as they are considered to form the internal *implementation* of the object: users of the class should not need to know about the details of the implementation. In this way, the *public interface* can ensure allow users to use the object safely, while ensuring the integrity and self-consistency of the object's internal data structure (sometimes referred to as its *state*).
 
+The class is a *type*: it provides a *blueprint* for *objects* of that type. In this context, an *object* typically refers to an *instance* of that class. As an analogy, a class is like a cookie cutter, while objects of that type are the cookies created from that cookie cutter.
+
+A large part of the art of object-oriented programming is the ability to identify semi-independent components of a larger problem, and express them as different objects that interact in well-defined and controlled ways.
+
+Before going any further, let's go over the main principles again.
 
 ## Defining and Using Classes (recap)
 
-- Class Definition: Syntax for defining a class (using the class keyword).
-  - Members: Defining Data Members (attributes) and Member Functions (methods/behavior).
-  - Creating Objects: Declaring variables (instances) of a class type.
-  - Accessing Members: Using the dot operator (.) and arrow operator (->) with objects and object pointers.
+### Class Definition
 
-- Access Specifiers:
-  - `public`: Members are accessible from outside the class.
-  - `private`: Members are only accessible from within the class (the mechanism for data hiding).
-  - `protected` (Brief mention, covered fully with Inheritance).
+A class is defined using the `class` keyword, followed by the name of the class (remember this is the name of the *type*), and the class contents within braces, with a final closing semicolon:
+```cpp
+class MyClass {   // <- class declaration with its name
+  public:    // <- access specifier: following declarations are public
 
-## Methods, getters and setters (recap)
+    void  init (float data, int n);         // <- method (member function)
+    void  set_data (float data) { m_data = data; }  // <- setter method, with inline definition
+    float get_data () const { return m_data; }      // <- const getter method, with inline definition
 
-- Accessor Functions (Getters): Public methods used to safely retrieve the values of private data members.
+  private:    // <- access specifier: following declarations are private
 
-- Mutator Functions (Setters): Public methods used to safely modify the values of private data members, often including validation logic.
+    float m_data;    // <- attributes
+    int   m_number;  // <- attributes can be different types
+};
+```
+- Data members are declared as they would be elsewhere: type following by name.
+- We can have as many *attributes* (data members) as required.
+- Member functions or *methods* are declared as regular functions, but within the *scope* of the class.
+- As for regular functions, methods can have any return type, and take any number of arguments.
+- Methods can be defined *inline* within the class declaration itself, or separately, either within the same header (if suitably labelled as `inline`) or within a separate `cpp` file.
+- Within a method, class members can be accessed directly, and refer to current object's specific members.
+- Methods can also be designated as `const` to signal that invoking the method will not modify any of the corresponding object's attributes &ndash; a guarantee that is enforced by the compiler. This is done by placing the `const` keyword after the method's prototype (after the argument list, but before the closing semicolon or definition if inline).
+- *Accessor* or *getter* methods refer to public methods whose purpose is to safely retrieve the values of private data members. These will typically be designated as `const` methods.
+- *Mutator* or *setter* methods refer to public methods used to safely modify the values of private data members, often including validation logic. These cannot be `const` methods as they are explicitly designed to modify the object's *state*.
 
-- The `const` Keyword: Using `const` to mark member functions that do not modify the object's state, improving safety and flexibility.
+### Using classes
+
+An *instance* of a class can be declared as any other type, and given a suitable name:
+```cpp
+MyClass obj;
+```
+Public members (*attributes* or *methods*) can be accessed or invoked using the [dot operator](https://www.geeksforgeeks.org/dot-operator-in-cpp/) for any instance, but *not* private members:
+```cpp
+obj.set_data (1.2);          // <- OK, invokes setter method
+auto val = obj.get_data();   // <- OK, invokes const getter method, leaves obj unmodified
+std::cout << obj.m_name;     // <- ERROR: m_name is private and cannot be accessed in this context
+```
 
 
 ## The class constructor
 
-- Constructors:
-  - Special member functions called automatically when an object is created.
-  - Purpose: Initialize the object's data members.
-  - Default Constructor: A constructor that takes no arguments.
-  - Parameterized Constructor: Constructors that take arguments to initialize data.
-  - The Initialization List: Using the member initializer list for efficient and explicit member initialization.
+When designing classes, we also need to pay close attention to what happens when an object is first instantiated (created), when it is copied, and when it is destroyed. Object-oriented programming allows the programmer to specify exactly what happens by defining special methods that are implicitly invoked when required.
+
+The first such method is the class constructor. It is implicitly invoked when the object is first created (instantiated), as soon as the memory required to hold its content has been allocated:
+```cpp
+MyClass obj;     // <- implicitly calls the default constructor
+```
+
+### The default constructor
+
+The default constructor's primary purpose is to initialise the class attributes to sensible default values, ensuring that the object starts in a state that we know is self-consistent and as expected. It is declared like this:
+```cpp
+class MyClass {
+  public:
+
+    // default constructor:
+    MyClass ()
+      : m_data (0.0), m_number (0)    // <- member initialiser list (optional)
+      {
+        // Body of constructor:
+        // any other action that might be required can go here
+      }
+
+    ...
+  private:
+    float m_data;
+    int   m_number;
+};
+```
+Note:
+
+- The default constructor is declared as a method with *no return type*, bearing the name of its class, with an *empty argument list*.
+
+- Immediately before the body of the constructor, we can use an *initialiser list* to initialise each attribute of the object.
+  - The initialiser list starts with a colon (`:`), followed by a comma-separated list of attributes, each with their target values specified in brackets.
+  - Attributes must be initialised in the same order as they are declared in the class
+  - We can initialise as many attributes as required: not all attributes might need to be initialised.
+  - The initialiser list is optional and can be omitted altogether. However, if members do need to be initialised, it is best practice to do so in the initialiser list if possible.
+
+- The body of the constructor can contain code like any other method. This can be used to perform initialisations that might require some logic or computation, and might therefore be too complex for the list initialiser.
+  - We can `return` from the constructor, but without a value: it does not return anything.
+
+Having defined the constructor, we can now use objects of that type in the knowledge that its attributes start with known, sensible values:
+
+```cpp
+MyClass obj;
+std::cout << obj.get_data() << "\n";     // <- will print out 0 as expected
+```
+
+### Parameterised constructors
+
+In addition to the default constructor, OOP also allows other constructors to be defined, which provides a way to pass arguments to our constructor. To illustrate, the following example defines an additional constructor that allows both attributes to be set:
+```cpp
+class MyClass {
+  public:
+    // default constructor:
+    MyClass () : m_data (0.0), m_number (0) { }
+
+    // parameterised constructor;
+    MyClass (float data, int number)       // <- accepts to arguments of type float & int
+      : m_data (data), m_number (number)   // <- arguments can be used in initialiser list
+      { }                                  // <- body of constructor can be left empty, or used for more complex logic if required
+
+   ...
+};
+```
+
+The example above defines both a default constructor, *and* a [parameterised constructor](https://www.geeksforgeeks.org/cpp/parameterized-constructor-in-cpp/) (an example of *function overloading*) to allow us to set both of our object attributes immediately at the point of instantiation:
+
+```cpp
+MyClass obj (1.4, 3);     // <- uses the parameterised constructor
+```
+
+### Parameterised constructor with default arguments
+
+Parameterised constructors can also be combined with default arguments, as [introduced in earlier sessions for regular functions]((2A)-Functions#default-arguments). Where relevant, this allows us to define a single constructor instead of two or more. For example, imagine we have 3 constructors for our `MyClass` class:
+- default constructor (no argument)
+- parameterised constructor with a single `float` argument
+- parameterised constructor with 2 arguments, `float` & `int`
+
+This might look like this:
+```cpp
+class MyClass {
+  public:
+    MyClass () : m_data (0.0), m_number (0) { }
+    MyClass (float data) : m_data (data), m_number (0) { }
+    MyClass (float data, int number) : m_data (data), m_number (number) { }
+
+  ...
+};
+```
+This can be simplified using default arguments, while providing the same functionality:
+```cpp
+class MyClass {
+  public:
+    MyClass (float data = 0.0, int number = 0) : m_data (data), m_number (number) { }
+
+  ...
+};
+```
+
+### Default value initialisation vs. constructors
+
+[As was the case with `struct` types]((4A)-User-defined-data-types:-struct,-enum,-type-aliases#specifying-default-values-for-struct-members), default values can also be specified for specific attributes within the class declaration, for example:
+```cpp
+class MyClass {
+  ...
+
+  private:
+    float m_data = 0.0;
+    int   m_number = 0;
+};
+```
+Unless otherwise specified, these are the values that these attributes will be initialised to when constructing an object of this type. If one or more constructor is also declared, it can override these default values in its initialiser list (the constructor's value takes precedence). On the other hand, if any of these members are not listed in the initialiser list, the default values specified in-class will be used.
+
+### The implicitly-declared default constructor
+
+If we do not declare any constructors for our class, a default constructor will nonetheless be automatically generated for us: this is the implicitly-declared default constructor. It performs the bare minimum actions: it takes each attribute in the order declared in the class, and default-constructs each member. For plain old data types (e.g. `int`, `float`, etc), this will leave their values uninitialised (unless default values have been provided in-class, as above). For more complex data types that are themselves `struct` or `class` types, they will be initialised using their own default constructor (e.g. `std::string`, `std::vector`, ...). Hence, if our class contains only well-behaved data types with sane default constructors, we can often rely on the implicit-declared default constructor.
+
+If our class contains plain old data types, we can rely on default member initialisation if no further logic or computation is required at the point of initialisation. For example:
+```cpp
+class MyClass {
+  ...
+
+  private:
+    float m_data = 0.0;
+    int   m_number = 0;
+};
+```
+For the above class, we may not need to define a default constructor if the implicitly-declared default constructor is already sufficient for our needs.
+
+> [!NOTE]
+> Declaring *any* constructor for our class disables the generation of the implicitly-declared default constructor. This can be surprising! For example, the following class will have no default constructor:
+> ```cpp
+> class MyClass {
+>   public:
+>     MyClass (float data, int number) : m_data (data), m_number (number) { }
+>
+>   private:
+>     float m_data = 0.0;
+>     int   m_number = 0;
+> };
+> ```
+> You can verify by trying to instantiate an object of this type:
+> ```cpp
+> MyClass obj;   // <- ERROR: will not compile!
+> ```
+> This may be unexpected, especially since the implicitly-declared default constructor would be well-defined in this case. You can get around this by creating an *explicitly defaulted constructor*, as outlined below.
+
+
+### Explicitly defaulted or deleted constructors
+
+In many cases, we would be happy to rely on the implicitly-declared default constructor, but because we have added another parameterised constructor, its generation has been disabled. To get around this, we can explicitly request the addition of the [defaulted default constructor](https://www.geeksforgeeks.org/cpp/explicitly-defaulted-deleted-functions-c-11/):
+```cpp
+class MyClass {
+  public:
+    MyClass () = default;   // <- explicitly defaulted default constructor
+    MyClass (float data, int number) : m_data (data), m_number (number) { }
+
+  private:
+    float m_data = 0.0;
+    int   m_number = 0;
+};
+```
+
+In fact, it is good practice to always do this when we rely on the defaulted default constructor, even when we do not strictly need to (e.g. because no other constructors have been declared): it makes our intention to rely on the defaulted default constructor more explicit.
+
+Likewise, we may at times wish to *disable* the defaulted default constructor. This is rarely required, and only makes sense in situations that are more complex than we have covered so far. Nonetheless, if you did need to disable the default constructor, this would be achieved like this:
+```cpp
+class MyClass {
+  public:
+    MyClass () = delete;   // <- explicitly deleted default constructor
+
+  ...
+};
+```
+
+> [!TIP]
+> the `= default` and `= delete` syntax can be used to force enable or disable the generation of other special methods that we are yet to encounter (copy & move constructors & assignment operators, destructors).
+
+
+### Constructor delegation
+
+In some cases, we may wish to provide constructors that somehow build on functionality provided by another constructor. This can be achieved using [constructor delegation](https://www.geeksforgeeks.org/cpp/constructor-delegation-c/), whereby one constructor invokes another constructor as part of its own execution.
+
+An example might be a class to hold some data. The default constructor can be used to initialise our class to an empty state. Another constructor can be used to initialise our class to hold a vector of data, provided as an argument. This might look like this:
+```cpp
+class MyClass {
+  public:
+    MyClass () = default;   // <- since we can rely on the std::vector constructor
+    MyClass (const std::vector<float>& data) : m_data (data) { }
+
+    void set_data (const std::vector<float>& data) { m_data = data; }
+    ...
+  private:
+    std::vector<float> m_data;
+};
+```
+We might also have a function declared elsewhere to load data from file, for example:
+```cpp
+std::vector<float> load (const std::string& filename)
+{
+  std::ifstream in (filename);
+  std::vector<float> data;
+  float val;
+  while (in >> val)
+    data.push_back (val);
+  return data;
+}
+```
+We can provide another constructor for our class that accepts a *filename* as an argument, whose action would be to load the data from file and use that as the data in our class. We can then load the data using the `load()` function within the body of the constructor:
+```cpp
+    ...
+    MyClass (const std::string& filename) { m_data = load (filename); }
+    ...
+```
+Or better, within the *list initialiser*:
+```cpp
+    ...
+    MyClass (const std::string& filename) : m_data (load (filename)) { }
+    ...
+```
+Or better still, using *constructor delegation* or *constructor chaining*, relying on the *other* constructor that accepts a `std::vector<float>`:
+```cpp
+    ...
+    MyClass (const std::string& filename) : MyClass (load (filename)) { }
+    ...
+```
+In that last case, we use [constructor delegation](https://www.geeksforgeeks.org/cpp/constructor-delegation-c/) to have one constructor build on functionality provided by another constructor. When using this approach, the call to the other constructor must happen as the first entry in the list initialiser.
+
+The above example means that we write simpler code at the point of use. To illustrate, this uses the default constructor only:
+```cpp
+MyClass obj;
+auto data = load (filename);
+obj.set_data (data));
+```
+This uses the first parameterised constructor:
+```cpp
+auto data = load (filename);
+MyClass obj (data);
+```
+
+> [!NOTE]
+> We could also write this as a one-liner:
+> ```cpp
+> MyClass obj (load (filename));
+> ```
+
+Finally, this uses the second parameterised constructor:
+```cpp
+MyClass obj (filename);
+```
+All three of the above code samples produce equivalent results, though the latter is the most concise and elegant, while remaining sufficiently expressive for others developers to immediately understand its intent. 
+
+Bear in mind that the above example has deliberately been kept very simple to illustrate the principle. In practice, our class may have many other attributes that may need to be initialised appropriately &ndash; in such cases, the benefits of constructor delegation may be more evident, as the second constructor can rely on all the initialisation already performed by the first constructor, and does not need to duplicate any of these initialisations (this avoids code duplication, reducing the scope for subtle bugs if any of these initialisations are subsequently modified in one place but not the other, and so increases the maintainability of the code).
+
+### Exercises
 
 <br>
 
@@ -63,20 +339,93 @@ A class is a blueprint for one of our components.
 
 <br>
 
-The compiler will automatically generate a default constructor when none has been specified. This 'default' default constructor will invoke the default constructor for each of our data members. If our class contains other `class` or `struct` data members, their own constructor should perform some sensible initialisation, and our class's default constructor should behave as expected. However, plain old data types (`int`, `float`, etc.) have *trivial* constructors that perform no action, leaving their values uninitialised &ndash; it is not a good idea to have uninitialised values anywhere! In any case, you can often rely on this default constructor that is provided by default, unless you need to explicitly initialise certain members to different default values.
-
-- Use of `= default` to explicitly insert a default constructor when it would otherwise be omitted (because another non-default constructor has been provided). https://www.geeksforgeeks.org/cpp/explicitly-defaulted-deleted-functions-c-11/
-- Use of `= delete` to explicitly prevent the default constructor from being automatically added by the compiler. 
 
 
-### Constructor delegation
+## The copy constructor
 
-Where one constructor can invoke one of our class's *other* constructors: https://www.geeksforgeeks.org/cpp/constructor-delegation-c/
+There is a special type of constructor used when *instantiating* an object as a *copy* of another. For example, both of these examples invoke the [copy constructor]():
+```cpp
+MyClass obj;    // <- existing instance to be copied
 
+MyClass obj2 = obj;    // these two cases are considered
+Myclass obj3 (obj);    // to be strictly equivalent
+```
 
-## Copy constructor and assignment operator
+This is distinct from assigning an object to another *after* it has already been instantiated:
+```cpp
+Myclass obj;
+Myclass obj2;
 
-- What they are, and when they are invoked
+obj2 = obj;    // <- use the assignment operator - NOT the copy constructor!
+```
+The example above relies on the assigment operator, which we will cover shortly. This is because `obj2` has already been default-constructed by the time the assignment happens. 
+
+> [!TIP]
+> It can be confusing that this relies on the copy constructor:
+> ```cpp
+> MyClass obj2 = obj;
+> ```
+> while this relies on the default constructor followed by the assignment operator:
+> ```cpp
+> MyClass obj2;
+> obj2 = obj;
+> ```
+> This is one of those cases where C++ can seem a bit idiosyncratic. The trick is to focus on whether the object is being instantiated within the same statement: if so, then the copy constructor will be used. If in separate statements (i.e. there is a semicolon between the declaration of the object and the `=` sign), then it will use the assignment operator.
+
+The copy constructor is declared like any constructor, but accepts a single argument of the same type as our class &ndash; invariably as a `const` reference:
+```cpp
+class MyClass {
+  public:
+    MyClass () = default;
+    MyClass (float data, int number) : m_data (data), m_number (number) { }
+    
+    // copy constructor:
+    MyClass (const MyClass& other)    // <- expects a single argument of type MyClass
+      : m_data (other.m_data), m_number (other.m_number) { }
+
+  private:
+    float m_data = 0.0;
+    int   m_number = 0;
+};
+```
+
+**TODO: check whether copy constructor argument must be const-ref**
+
+### Implicitly declared copy constructor
+
+As for the default constructor, a default version of the copy constructor is implicitly created if none is explicitly provided. It performs the bare minimum expected actions: each attribute of the new object is copy-constructed from the matching attribute of the object being copied from, in the same order as declared in the class. 
+
+In many cases, the default copy-constructor is sufficient for our needs, and performs exactly what we would have expected. This is true particularly when all the class attributes have well-defined copy constructors, which is the case for plain old data types (e.g. `float`, `int`, ...) and most standard classes (`std::string`, `std::vector`, ...). 
+
+**TODO: check when & whether implicitly declared copy constructor generation is ever disabled**
+
+#### Explicitly defaulted copy constructor
+
+As was the case with the default constructor, we can explicitly request the creation of the default copy constructor if it does what we need it to. This makes our intention to rely on the default copy constructor more explicit. As before, this is achieved using the `= default` construct:
+
+```cpp
+class MyClass {
+  public:
+    MyClass () = default;   // <- explicitly defaulted default constructor
+    MyClass (const MyClass& other) = default;   // <- explicitly defaulted copy constructor
+
+    MyClass (float data, int number) : m_data (data), m_number (number) { }
+    
+  private:
+    float m_data = 0.0;
+    int   m_number = 0;
+};
+```
+
+Also as before, if required, we can disable the implicitly declared copy constructor using the `= delete` construct:
+```cpp
+class MyClass {
+  public:
+    MyClass () = default;   // <- explicitly defaulted default constructor
+    MyClass (const MyClass& other) = delete;   // <- explicitly DELETED copy constructor
+    ...
+```
+This can be useful in situations where we do not want to allow objects of this type to be copied &ndash; though you will not need to worry about this at this stage in your learning!
 
 <br>
 
@@ -84,27 +433,81 @@ Where one constructor can invoke one of our class's *other* constructors: https:
 
 <br>
 
-> [!TIP]
-> If you only use well-behaved standard types, it is rarely necessary to explicitly write the copy constructor or copy assignment operator: the default action will typically behave as expected. For this reason, you are strongly encouraged use standard STL containers where possible. 
->
-> We will illustrate some of the situations where these are required later on in the course.
-
-
-- can also use `= default` or `= delete` for copy constructors and copy assignment operators too. Can be useful to ensure a class cannot be copied, for example. 
-
-
 > [!NOTE]
 > C++11 introduced the concept of [move semantics](https://www.geeksforgeeks.org/cpp/stdmove-in-utility-in-c-move-semantics-move-constructors-and-move-assignment-operators/), which allows for construction or assignment from another instance of the same class by *transferring ownership* of resources (memory, files, active connections, etc). This can significantly help with performance and memory usage by avoiding needless copies. 
 >
 > With the introduction of move semantics, classes were extended with additional [move constructors](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/) and a [move assignment operators](https://www.geeksforgeeks.org/cpp/move-assignment-operator-in-cpp-11/). 
+>
+> As mentioned previously, move semantics are an advanced topic and beyond the scope of this introductory course. We only mention them here to alert readers to the existence of the topic, should they encounter references to this from other sources. 
 
 
 ## The class destructor
 
-- Destructors:
-  - Special member functions called automatically when an object is destroyed (goes out of scope).
-  - Purpose: Clean up any resources acquired by the object (e.g., memory, files).
-  - Introduce concept of RAII (Resource Acquisition Is Initialisation)
+In counterpart to the constructor, the destructor is invoked when an object is destroyed. This happens when it reaches the end of its *lifetime* &ndash; typically when it goes out of scope. For example:
+```cpp
+int main() 
+{
+  MyClass obj;
+  ...
+  
+  if (something) {
+    MyClass other_obj;
+    ...
+    // do something with it
+    ...
+  } // <- other_obj goes out of scope: MyClass destructor invoked here
+  
+  return 0; 
+} // <- obj goes out of scope: MyClass destructor invoked here
+```
+
+The purpose of the destructor is perform any special actions or clean-up required when the object is destroyed. This can include:
+- releasing any resources held by the object, including memory, file handles, open connections to other servers or databases, etc. 
+- finalising any operations that may have been pending (e.g. waiting for the completion of some other job).
+- logging the fact that the object has been destroyed and any resources it might have held have therefore been released (useful for debugging).
+
+Declaring the destructor is done as follows:
+```cpp
+class MyClass {
+  public:
+    MyClass () = default;
+    ...
+
+    // destructor: 
+    ~MyClass () { 
+      // any clean-up or logging operations can be performed here
+    }
+}
+```
+Note that the destructor is named after the class itself, but with a leading tilde (`~`). It takes no arguments, and only one destructor can be defined. It is invoked immediately *before* the memory holding the object's attributes is released.
+
+
+### The implicitly declared destructor
+
+As before, a default constructor is implicitly created if one hasn't been explicitly declared in the class. Again, it performs the bare minimum actions expected: it will invoke the destructor for each of our class's attributes, one after the other &ndash; but this time in *reverse order* of their declaration in the class (this mirrors the actions performed in the constructor, which had constructed the attributes in order of their declaration).
+
+In many cases, the implicitly declared destructor performs exactly the actions we need, and there is no need to write our own version. In such cases, we can simply omit it from our class, or if we wish to be more explicit, we can as before request the use of the defaulted destructor:
+```cpp
+class MyClass {
+  public:
+    MyClass () = default;   // <- explicitly defaulted default constructor
+    MyClass (const MyClass& other) = default;   // <- explicitly defaulted copy constructor
+    
+    ~MyClass () = default;   // <- explicitly defaulted destructor 
+
+    ...
+};
+```
+
+
+At this stage of your learning, you will rarely (if ever) need to write your own destructors, especially when using plain old data types (`int`, `double`, ...) and standard classes with well-defined destructors (`std::string`, `std::vector`, ...). We will encounter cases that require explicit destructors much later on in the course.
+
+> [!NOTE]
+> Constructors and destructors are used to great effect in C++ to manage limited resources such as memory, files, internet connections, etc. The constructor allocates or otherwise acquires the resource, and the destructor releases it, which ensures that resources are always released as soon as they are no longer required, ready for use in other parts of our code, or by other programs.
+>
+> You will find this principle in action in many of the standard classes we have already been using: `std::string` & `std::vector` both manage their own memory regions to hold the corresponding data, requesting more memory when required, and releasing it when destroyed. Likewise, the `std::fstream` family of classes manage their own [file handle](TODO), and will close it in their destructor, ensuring the program does not run out of file handles (an otherwise limited resource). 
+>
+> This is such a common idiom in C++ that it has its own acronym: [RAII (Resource Acquisition is Initialisation)](TODO) &ndash; though the acronym itself is widely acknowledged to be a poor reflection of what it means. This is also known by other names (Constructor Acquired, Destructor Releases, or **TODO**), though RAII remains by far the most common name for this.
 
 <br>
 
@@ -120,22 +523,206 @@ Where one constructor can invoke one of our class's *other* constructors: https:
 
 <br>
 
+## The copy assignment operator
 
-- Rule of Zero/Three/Five (Brief Note): A gentle introduction to the idea that if you define a destructor, you often need to define copy/move operations.
+While the copy constructor is invoked when instantiating a copy of an existing object, the assignment operator is used when copying the contents of an existing object into another existing object. The difference lies in whether the object being copied into is in the process of being instantiated, or whether it already exists. For example:
+```cpp
+MyClass original;
+MyClass copy;
 
-Emphasize that destructor and/or copy operations rarely need to be defined if you use well-defined types, including the C++ standard types. Only an issue when holding pointers / references, or other manually managed resources.
+...
+
+copy = original;   // <- the object 'copy' already exists: invokes the copy assignment operator
+```
+In constrast to the copy constructor, where all attributes are themselves in the process of being initialised, the copy assignment operator may need to dispose of its previous contents and perform any associated clean-up. For example, our class may hold some data that we had previously loaded, and we may need to discard these data before copying over the new data.
+
+The copy assignment operator is declared using this special syntax (this is an example of [operator overloading](TODO), which we will cover in more detail in subsequent sessions):
+```cpp
+class MyClass {
+  public:
+    MyClass () = default;   // <- explicitly defaulted default constructor
+    MyClass (const MyClass& other) = default;   // <- explicitly defaulted copy constructor
+
+    // the copy assignment operator:
+    MyClass& operator= (const MyClass& other) {
+      m_data = other.m_data;      // <- manually copy required attributes 
+      m_number = other.m_number;  // <- from original 
+      return *this;     // <- return a reference to the current instance 
+    }
+
+    ~MyClass () = default;   // <- explicitly defaulted destructor 
+
+    MyClass (float data, int number) : m_data (data), m_number (number) { }
+    
+  private:
+    float m_data = 0.0;
+    int   m_number = 0;
+};
+```
+There are a few things to note here:
+- the name of the copy assignment operator is `operator=`, which is a special form used for [operator overloading]((5A)-Operator-overloading). 
+- it normally returns a non-const reference to the same object it was invoked on. This allows its use in more complex constructs, such as:
+  ```cpp
+  MyClass original;
+  ...
+  MyClass obj;
+  ...
+  
+  // copy original to obj, then pass obj to process_data():
+  process_data (obj = original);
+  ```
+- To return a reference to the current instance, we use the [this pointer](#the-this-pointer-referring-to-the-current-instance). This is a special variable which is implicitly defined for each class, and contains the current object's own memory location. We can convert this pointer to a reference using the [dereferencing operator](https://www.geeksforgeeks.org/cpp/cpp-dereferencing/), which we can then return sa `*this`. We will cover this in more detail in subsequent sessions.
+- the copy assignment operator expects a single argument, of the same class type. This is invariably provided as a `const` reference. 
+- the body of the copy assignment operator needs to copy over the relevant contents, which in many cases simply involves a straight copy onto the current attributes. If any clean-up actions are required, they should be performed before these assignments, when the attributes still contain the information pertaining to the previous contents.
+
+
+### The implicitly declared copy assignment operator
+
+As was the case for the default and copy constructors, and the destructor, if no copy assignment operator is explicitly provided, a default version will implicitly be created. Again, this performs the bare minimum operations expected: it will take each attribute in turn, and invoke that attribute's own copy assignment operator to copy over the matching attribute from the object being copied from, in the order declared in the class. In many cases, this is exactly what we need, particularly when using plain old data types or standard classes with well-defined copy assignment operators. And as before, we can if we wish or need to, explicitly request the creation of the explicitly defaulted copy assignment operator:
+```cpp
+class MyClass {
+  public:
+    MyClass () = default;   // <- explicitly defaulted default constructor
+    MyClass (const MyClass& other) = default;   // <- explicitly defaulted copy constructor
+
+    // explicitly defaulted copy assignment operator:
+    MyClass& operator= (const MyClass& other) = default;
+
+    ~MyClass () = default;   // <- explicitly defaulted destructor 
+    ...
+```
+
+<br>
+
+> ▶️ Example of copy assignment operator???
+
+<br>
+
+
+> [!NOTE]
+> **The rule of five**
+>
+> While you will rarely (if ever) need to declare your own copy constructors, destructors or assignment operators, you will often find that if any one of them needs to be declared, they *all* need to be declared. This is because if any of them *needs* to be defined, this is normally because the class is managing some resource that requires special handling &ndash; and if it needs special handling in the destructor, it will almost always require special handling in the copy constructor and copy assignment operator. 
+>
+> This is known as [the rule of Five](https://www.geeksforgeeks.org/cpp/rule-of-five-in-cpp/), because there are five methods that need to be declared:
+> - copy constructor
+> - copy assignment operator
+> - destructor
+> - *move constructor (not covered on this course)*
+> - *move assignment operator (not covered on this course)*
+>
+> On this course, you will not need to write your own versions of any of these methods &ndash; as long as you rely on well-defined standard types!
+
 
 # How to split a class over multiple files
 
-- Declaration in header, method definitions in `cpp`
-- Like regular functions, but watch out for the more complex naming scheme, using the scope resolution operator: `Class::method ()`.
+So far, we have only seen examples of these special methods defined inline, within the class declaration. While this is perfectly legal, it is sometimes preferable to define these methods separately, in the corresponding `cpp` file. This is particularly true for larger classes, where the amount of work that needs to be is large enough to warrant being compiled separately.
 
-- Implementation in Multiple Files: Reinforcing the previous topic by implementing class declarations in a header file (.h) and definitions in a source file (.cpp).
+We have already seen [how regular methods can be defined separately]((4A)-User-defined-data-types:-struct,-enum,-type-aliases#defining-methods-outside-the-class-declaration). This can also be done for the constructors, copy assignment operator, and destructor. To illustrate, consider this example, where everything is currently declared inline:
+```cpp
+class MyClass {
+  public:
+    MyClass () : 
+        m_data (0.0), 
+        m_number (0) 
+        { }
+
+    MyClass (const MyClass& other) : 
+        m_data (other.m_data),
+        m_number (other.m_number) 
+        { }
+
+    MyClass (float data, int number) : 
+        m_data (data), 
+        m_number (number) 
+        { }
+
+    // the copy assignment operator:
+    MyClass& operator= (const MyClass& other) {
+      m_data = other.m_data;      // <- manually copy required attributes 
+      m_number = other.m_number;  // <- from original 
+      return *this;     // <- return a reference to the current instance 
+    }
+
+    ~MyClass () {
+      std::cerr << "destroying instance\n";
+    }
+
+    void  set_data (float data) { m_data = data; }
+    float get_data () const { return m_data; }
+    
+  private:
+    float m_data = 0.0;
+    int   m_number = 0;
+};
+```
+
+We can split this class into the main declaration, which would be located in a suitably-named header file, e.g. `myclass.h`:
+
+**`myclass.h`**:
+```cpp
+class MyClass {
+  public:
+    MyClass ();
+    MyClass (const MyClass& other);
+    MyClass (float data, int number);
+    MyClass& operator= (const MyClass& other);
+    ~MyClass ();
+
+    void  set_data (float data) { m_data = data; }
+    float get_data () const { return m_data; }
+    
+  private:
+    float m_data = 0.0;
+    int   m_number = 0;
+};
+```
+
+and the method definitions in a matching `cpp` file, named to match:
+
+**`myclass.cpp`**:
+```cpp
+#include "myclass.h"
+
+MyClass::MyClass () : 
+        m_data (0.0), 
+        m_number (0) 
+        { }
+
+MyClass::MyClass (const MyClass& other) : 
+        m_data (other.m_data),
+        m_number (other.m_number) 
+        { }
+
+    MyClass (float data, int number) : 
+        m_data (data), 
+        m_number (number) 
+        { }
+
+    // the copy assignment operator:
+    MyClass& operator= (const MyClass& other) {
+      m_data = other.m_data;      // <- manually copy required attributes 
+      m_number = other.m_number;  // <- from original 
+      return *this;     // <- return a reference to the current instance 
+    }
+
+    ~MyClass () {
+      std::cerr << "destroying instance\n";
+    }
+```
+
+<br>
+
+> ▶️ Example of declaring and defining special methods in separate files
+
+<br>
+
 
 
 # The `this` pointer: referring to the current instance
 
 - The `this` Pointer: Understanding the implicit pointer to the current object within a member function, particularly useful in chained method calls.
+https://www.geeksforgeeks.org/cpp/this-pointer-in-c/
 
 <br>
 

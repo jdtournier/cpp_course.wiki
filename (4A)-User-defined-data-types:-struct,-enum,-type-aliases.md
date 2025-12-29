@@ -88,7 +88,7 @@ For these reasons, it is strongly recommended to use `enum class` in your own co
 
 <br>
 
-> ▶️ A few sessions ago, we wrote a small program to output the days of the week, given a number from 1 to 7. Modify this example to use a type alias for the `Weekday`. Add a function to return the `Weekday` given an `int`, and another function to return a human-readable string given a `Weekday`. 
+> ▶️ A few sessions ago, we wrote a small program to output the days of the week, given a number from 1 to 7. Modify this example to use an enumeration type for the `Weekday`. Add a function to return the `Weekday` given an `int`, and another function to return a human-readable string given a `Weekday`. 
 >
 > To get started, you'll find the [original code here](../blob/main/examples/4A/weekday/weekday.cpp). 
 >
@@ -144,7 +144,7 @@ In the second example, we can declare our functions as returning a `PatientList`
 
 <br>
 
-> ▶️ amend your `compute_mean` project to make use of type aliases to declare the type used to hold the data values read from file, and the type used to represent the full set of patient data.
+> ▶️ Amend your `compute_mean` project to make use of type aliases to declare the type used to hold the data values read from file, and the type used to represent the full set of patient data.
 >
 > Try changing the type used to represent the data value to `double` instead of `float`. Check that your code still work as expected. 
 >
@@ -591,7 +591,7 @@ As before, it is very common to declare these methods inline within the class, s
 
 <br>
 
-> ▶️ It might not make sense to allow basic properties of your class to be modified once they've been set. For example, the student ID should not modified after the student has been ewhilentered on the system, unless in exceptional circumstances (for example, an error was made when first registering the student). Other properties are expected to change more regularly (the grade point average, for example). 
+> ▶️ It might not make sense to allow basic properties of your class to be modified once they've been set. For example, the student ID should not modified after the student has been entered on the system, unless in exceptional circumstances (for example, an error was made when first registering the student). Other properties are expected to change more regularly (the grade point average, for example). 
 > 
 > Modify your code to remove the setter methods you added in the previous exercise, leaving only the `set_GPA()` setter. Instead, add a `init()` method to initialise your class, allowing the name, DOB and ID of the student to be set at the same time, with the option to also set the GPA (which should default to zero). 
 >
@@ -711,7 +711,7 @@ Note that the full method name is `Student::add_module_mark()`: this makes it cl
 
 <br>
 
-> ▶️ Go back to our `compute_mean` project, and modify your code to replace the `struct` we introduced earlier with a `class`, including methods toinitialise its contents, and to return the mean and standard deviation of the data. Make use of these methods within the `load_data()` and `main()` functions.
+> ▶️ Go back to our `compute_mean` project, and modify your code to replace the `struct` we introduced earlier with a `class`, including methods to initialise its contents, and to return the mean and standard deviation of the data. Make use of these methods within the `load_data()` and `main()` functions.
 >
 > *[🔍 check your answer](../tree/4A_compute_mean_with_class/examples/4A/process_patient_data) (or check the [diff](../commit/4A_compute_mean_with_class))*
 
