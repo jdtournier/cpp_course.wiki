@@ -20,22 +20,6 @@ to rapidly get to the point where you can start writing your own code. Not
 everything will immediately make sense - but hang in there: with a bit of
 practice, it will all become clear!
 
-## Teaching team
-
-### Module leads & lecturers
-
-| ![donald](assets/donald.jpg) | ![michela](assets/michela.jpg) | ![toby](assets/toby.jpg) |
-| :---: | :---: | :---: |
-| [J-Donald Tournier](mailto:jacques-donald.tournier@kcl.ac.uk) | [Michela Antonelli](mailto:michela.antonelli@kcl.ac.uk) | [Tobias Wood](mailto:tobias.wood@kcl.ac.uk) |
-
-### Teaching assistants
-
-| ![nashira](assets/nashira.jpg) | ![adriana](assets/adriana.jpg) | ![hasara](assets/hasara.jpg) | ![?](assets/.jpg) |
-| :---: | :---: | :---: | :---: |
-| [Nashira Baena](mailto:paloma.rodriguez_baena@kcl.ac.uk) | [Adriana Namour](mailto:adriana.namour@kcl.ac.uk) | [Dewmini Hasara Wickremasinghe](mailto:dewmini.wickremasinghe@kcl.ac.uk) | |
-| ![abhijit](assets/abhijit.jpg) | ![charel](assets/charel.jpg) | ![yovin](assets/yovin.jpg) | ![jakub](assets/jakub.jpg) |
-| [Abhijit Adhikary](mailto:abhijit.adhikary@kcl.ac.uk) | [Charel Mangama Sindzi](mailto:charel.mangama_sindzi@kcl.ac.uk) | [Yovin Yahathugoda](mailto:yovin.yahathugoda@kcl.ac.uk) | [Jakub Grzelak](mailto:jakub.grzelak@kcl.ac.uk) |
-
 
 ## Structure
 
