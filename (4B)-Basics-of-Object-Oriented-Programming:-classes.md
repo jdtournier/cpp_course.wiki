@@ -23,16 +23,16 @@ Before going any further, let's go over the main principles again.
 
 ### Class Definition
 
-A class is defined using the `class` keyword, followed by the name of the class (remember this is the name of the *type*), and the class contents within braces, with a final closing semicolon:
+A class is defined using the `class` keyword, followed by the name of the class (remember this is a *type* name), and the class contents within braces, with a final closing semicolon:
 ```cpp
 class MyClass {   // <- class declaration with its name
-  public:    // <- access specifier: following declarations are public
+  public:    // <- access specifier: declarations that follow are public
 
     void  init (float data, int n);         // <- method (member function)
     void  set_data (float data) { m_data = data; }  // <- setter method, with inline definition
     float get_data () const { return m_data; }      // <- const getter method, with inline definition
 
-  private:    // <- access specifier: following declarations are private
+  private:    // <- access specifier: declarations that follow are private
 
     float m_data;    // <- attributes
     int   m_number;  // <- attributes can be different types
@@ -43,7 +43,7 @@ class MyClass {   // <- class declaration with its name
 - Member functions or *methods* are declared as regular functions, but within the *scope* of the class.
 - As for regular functions, methods can have any return type, and take any number of arguments.
 - Methods can be defined *inline* within the class declaration itself, or separately, either within the same header (if suitably labelled as `inline`) or within a separate `cpp` file.
-- Within a method, class members can be accessed directly, and refer to current object's specific members.
+- Within a method, class members can be accessed directly, and refer to the current object's specific members.
 - Methods can also be designated as `const` to signal that invoking the method will not modify any of the corresponding object's attributes &ndash; a guarantee that is enforced by the compiler. This is done by placing the `const` keyword after the method's prototype (after the argument list, but before the closing semicolon or definition if inline).
 - *Accessor* or *getter* methods refer to public methods whose purpose is to safely retrieve the values of private data members. These will typically be designated as `const` methods.
 - *Mutator* or *setter* methods refer to public methods used to safely modify the values of private data members, often including validation logic. These cannot be `const` methods as they are explicitly designed to modify the object's *state*.
@@ -66,7 +66,7 @@ std::cout << obj.m_name;     // <- ERROR: m_name is private and cannot be access
 
 When designing classes, we also need to pay close attention to what happens when an object is first instantiated (created), when it is copied, and when it is destroyed. Object-oriented programming allows the programmer to specify exactly what happens by defining special methods that are implicitly invoked when required.
 
-The first such method is the class constructor. It is implicitly invoked when the object is first created (instantiated), as soon as the memory required to hold its content has been allocated:
+The first such method is the class constructor. It is implicitly invoked when the object is first created (instantiated), as soon as the memory required to hold its contents has been allocated:
 ```cpp
 MyClass obj;     // <- implicitly calls the default constructor
 ```
@@ -97,15 +97,16 @@ Note:
 - The default constructor is declared as a method with *no return type*, bearing the name of its class, with an *empty argument list*.
 
 - Immediately before the body of the constructor, we can use an *initialiser list* to initialise each attribute of the object.
-  - The initialiser list starts with a colon (`:`), followed by a comma-separated list of attributes, each with their target values specified in brackets.
+  - The initialiser list starts with a colon (`:`), followed by a comma-separated list of attributes, each with their target values specified in brackets (this actually invokes the *constructor* of each attribute).
   - Attributes must be initialised in the same order as they are declared in the class
   - We can initialise as many attributes as required: not all attributes might need to be initialised.
   - The initialiser list is optional and can be omitted altogether. However, if members do need to be initialised, it is best practice to do so in the initialiser list if possible.
 
 - The body of the constructor can contain code like any other method. This can be used to perform initialisations that might require some logic or computation, and might therefore be too complex for the list initialiser.
   - We can `return` from the constructor, but without a value: it does not return anything.
+  - If an error occurs, the only way of reporting this to the surrounding code is by [throwing an exception]((3A)-Working-with-files,-command-line-arguments,-and-error-handling#throwing-exceptions).
 
-Having defined the constructor, we can now use objects of that type in the knowledge that its attributes start with known, sensible values:
+Having defined the constructor, we can now use objects of that type in the knowledge that its attributes have been initialised to well-defined, sensible values:
 
 ```cpp
 MyClass obj;
@@ -124,13 +125,16 @@ class MyClass {
     // parameterised constructor;
     MyClass (float data, int number)       // <- accepts to arguments of type float & int
       : m_data (data), m_number (number)   // <- arguments can be used in initialiser list
-      { }                                  // <- body of constructor can be left empty, or used for more complex logic if required
+      {
+        // body of constructor can be left empty, 
+        // or used for more complex logic if required
+      }
 
    ...
 };
 ```
 
-The example above defines both a default constructor, *and* a [parameterised constructor](https://www.geeksforgeeks.org/cpp/parameterized-constructor-in-cpp/) (an example of *function overloading*) to allow us to set both of our object attributes immediately at the point of instantiation:
+The example above defines both a default constructor, *and* a [parameterised constructor](https://www.geeksforgeeks.org/cpp/parameterized-constructor-in-cpp/) (an example of [function overloading]((2A)-Functions#function-overloading)) to allow us to set both of our object attributes immediately at the point of instantiation:
 
 ```cpp
 MyClass obj (1.4, 3);     // <- uses the parameterised constructor
@@ -138,7 +142,7 @@ MyClass obj (1.4, 3);     // <- uses the parameterised constructor
 
 ### Parameterised constructor with default arguments
 
-Parameterised constructors can also be combined with default arguments, as [introduced in earlier sessions for regular functions]((2A)-Functions#default-arguments). Where relevant, this allows us to define a single constructor instead of two or more. For example, imagine we have 3 constructors for our `MyClass` class:
+Parameterised constructors can also be combined with [default arguments]((2A)-Functions#default-arguments). Where relevant, this allows us to define a single constructor instead of two or more. For example, imagine we have 3 constructors for our `MyClass` class:
 - default constructor (no argument)
 - parameterised constructor with a single `float` argument
 - parameterised constructor with 2 arguments, `float` & `int`
@@ -176,11 +180,11 @@ class MyClass {
     int   m_number = 0;
 };
 ```
-Unless otherwise specified, these are the values that these attributes will be initialised to when constructing an object of this type. If one or more constructor is also declared, it can override these default values in its initialiser list (the constructor's value takes precedence). On the other hand, if any of these members are not listed in the initialiser list, the default values specified in-class will be used.
+Unless otherwise specified, these are the values that these attributes will be initialised to when constructing an object of this type. If one or more constructor is also declared, it can override these default values in its initialiser list (the constructor's value takes precedence). On the other hand, if any of these members are not listed in the initialiser list, the default values specified in-class will be used. This can be useful to specify default values for some attributes that are common across multiple different constructors, avoiding the need to specify them in the initialised list for every constructor (thus avoiding code duplication and reducing scope for errors).
 
 ### The implicitly-declared default constructor
 
-If we do not declare any constructors for our class, a default constructor will nonetheless be automatically generated for us: this is the implicitly-declared default constructor. It performs the bare minimum actions: it takes each attribute in the order declared in the class, and default-constructs each member. For plain old data types (e.g. `int`, `float`, etc), this will leave their values uninitialised (unless default values have been provided in-class, as above). For more complex data types that are themselves `struct` or `class` types, they will be initialised using their own default constructor (e.g. `std::string`, `std::vector`, ...). Hence, if our class contains only well-behaved data types with sane default constructors, we can often rely on the implicit-declared default constructor.
+If we do not declare any constructors for our class, a default constructor will nonetheless be automatically generated for us: this is the [implicitly-declared default constructor](https://www.learncpp.com/cpp-tutorial/default-constructors-and-default-arguments/). It performs the bare minimum actions: it takes each attribute in the order declared in the class, and default-constructs each member. For plain old data types (e.g. `int`, `float`, etc), this will leave their values uninitialised (unless default values have been provided in-class, as above). For more complex data types that are themselves `struct` or `class` types, they will be initialised using their own default constructor (e.g. `std::string`, `std::vector`, ...). Hence, if our class contains only well-behaved data types with sane default constructors, we can often rely on the implicit-declared default constructor.
 
 If our class contains plain old data types, we can rely on default member initialisation if no further logic or computation is required at the point of initialisation. For example:
 ```cpp
@@ -252,7 +256,7 @@ An example might be a class to hold some data. The default constructor can be us
 ```cpp
 class MyClass {
   public:
-    MyClass () = default;   // <- since we can rely on the std::vector constructor
+    MyClass () = default;   // <- OK since we can rely on the std::vector constructor
     MyClass (const std::vector<float>& data) : m_data (data) { }
 
     void set_data (const std::vector<float>& data) { m_data = data; }
@@ -291,7 +295,7 @@ Or better still, using *constructor delegation* or *constructor chaining*, relyi
     MyClass (const std::string& filename) : MyClass (load (filename)) { }
     ...
 ```
-In that last case, we use [constructor delegation](https://www.geeksforgeeks.org/cpp/constructor-delegation-c/) to have one constructor build on functionality provided by another constructor. When using this approach, the call to the other constructor must happen as the first entry in the list initialiser.
+In that last case, we use [constructor delegation](https://www.geeksforgeeks.org/cpp/constructor-delegation-c/) to have one constructor build on functionality provided by another constructor. When using this approach, the call to the other constructor must be the *only* entry in the list initialiser.
 
 The above example means that we write simpler code at the point of use. To illustrate, this uses the default constructor only:
 ```cpp
@@ -356,7 +360,7 @@ This is distinct from assigning an object to another *after* it has already been
 Myclass obj;
 Myclass obj2;
 
-obj2 = obj;    // <- use the assignment operator - NOT the copy constructor!
+obj2 = obj;    // <- uses the assignment operator - NOT the copy constructor!
 ```
 The example above relies on the assigment operator, which we will cover shortly. This is because `obj2` has already been default-constructed by the time the assignment happens. 
 
@@ -372,7 +376,7 @@ The example above relies on the assigment operator, which we will cover shortly.
 > ```
 > This is one of those cases where C++ can seem a bit idiosyncratic. The trick is to focus on whether the object is being instantiated within the same statement: if so, then the copy constructor will be used. If in separate statements (i.e. there is a semicolon between the declaration of the object and the `=` sign), then it will use the assignment operator.
 
-The copy constructor is declared like any constructor, but accepts a single argument of the same type as our class &ndash; invariably as a `const` reference:
+The copy constructor is declared like any constructor, but accepts a single argument of the same type as our class &ndash; passed as a `const` reference:
 ```cpp
 class MyClass {
   public:
@@ -389,15 +393,15 @@ class MyClass {
 };
 ```
 
-**TODO: check whether copy constructor argument must be const-ref**
-
 ### Implicitly declared copy constructor
 
 As for the default constructor, a default version of the copy constructor is implicitly created if none is explicitly provided. It performs the bare minimum expected actions: each attribute of the new object is copy-constructed from the matching attribute of the object being copied from, in the same order as declared in the class. 
 
 In many cases, the default copy-constructor is sufficient for our needs, and performs exactly what we would have expected. This is true particularly when all the class attributes have well-defined copy constructors, which is the case for plain old data types (e.g. `float`, `int`, ...) and most standard classes (`std::string`, `std::vector`, ...). 
 
-**TODO: check when & whether implicitly declared copy constructor generation is ever disabled**
+> [!NOTE]
+> Sometimes, the compiler is not able to generate an implicit copy constructor. This can happen if for example any of our attributes don't themselves have a usable copy constructor. This won't generally cause any issues, *unless* we write code that happens to rely on the existence of a copy constructor.
+
 
 #### Explicitly defaulted copy constructor
 
@@ -438,7 +442,7 @@ This can be useful in situations where we do not want to allow objects of this t
 >
 > With the introduction of move semantics, classes were extended with additional [move constructors](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/) and a [move assignment operators](https://www.geeksforgeeks.org/cpp/move-assignment-operator-in-cpp-11/). 
 >
-> As mentioned previously, move semantics are an advanced topic and beyond the scope of this introductory course. We only mention them here to alert readers to the existence of the topic, should they encounter references to this from other sources. 
+> As mentioned previously, move semantics are an advanced topic and beyond the scope of this introductory course. We only mention them here to alert readers to their existence, in case they encounter references to them from other sources. 
 
 
 ## The class destructor
@@ -447,11 +451,11 @@ In counterpart to the constructor, the destructor is invoked when an object is d
 ```cpp
 int main() 
 {
-  MyClass obj;
+  MyClass obj;   // <- obj is instantiated here
   ...
   
   if (something) {
-    MyClass other_obj;
+    MyClass other_obj;   // <- another instance other_obj is created here
     ...
     // do something with it
     ...
@@ -481,10 +485,13 @@ class MyClass {
 ```
 Note that the destructor is named after the class itself, but with a leading tilde (`~`). It takes no arguments, and only one destructor can be defined. It is invoked immediately *before* the memory holding the object's attributes is released.
 
+> [!NOTE]
+> [The destructor should not throw exceptions](https://isocpp.org/wiki/faq/exceptions#dtors-shouldnt-throw), making it ill-suited to performing operations where runtime errors might eb expected. The reason for this limitation is that the C++ language is unable to handle the case where a destructor throws *while another exception is being processed*. This can easily happen during stack unwinding: if an exception is thrown but not immediately caught, the function will be stopped and control will return to its parent function, causing local variables to be destroyed. If a destructor for one of the local variables throws at this point, the program will be terminated, as there is no way in C++ to handle two concurrent exceptions. 
+
 
 ### The implicitly declared destructor
 
-As before, a default constructor is implicitly created if one hasn't been explicitly declared in the class. Again, it performs the bare minimum actions expected: it will invoke the destructor for each of our class's attributes, one after the other &ndash; but this time in *reverse order* of their declaration in the class (this mirrors the actions performed in the constructor, which had constructed the attributes in order of their declaration).
+As before, a destructor is implicitly created if one hasn't been explicitly declared in the class. Again, it performs the bare minimum actions expected: it will invoke the destructor for each of our class's attributes, one after the other &ndash; but this time in *reverse order* of their declaration in the class (this mirrors the actions performed in the constructor, which had constructed the attributes in order of their declaration).
 
 In many cases, the implicitly declared destructor performs exactly the actions we need, and there is no need to write our own version. In such cases, we can simply omit it from our class, or if we wish to be more explicit, we can as before request the use of the defaulted destructor:
 ```cpp
@@ -507,7 +514,7 @@ At this stage of your learning, you will rarely (if ever) need to write your own
 >
 > You will find this principle in action in many of the standard classes we have already been using: `std::string` & `std::vector` both manage their own memory regions to hold the corresponding data, requesting more memory when required, and releasing it when destroyed. Likewise, the `std::fstream` family of classes manage their own [file handle](TODO), and will close it in their destructor, ensuring the program does not run out of file handles (an otherwise limited resource). 
 >
-> This is such a common idiom in C++ that it has its own acronym: [RAII (Resource Acquisition is Initialisation)](TODO) &ndash; though the acronym itself is widely acknowledged to be a poor reflection of what it means. This is also known by other names (Constructor Acquired, Destructor Releases, or **TODO**), though RAII remains by far the most common name for this.
+> This is such a common idiom in C++ that it has its own acronym: [RAII (Resource Acquisition is Initialisation)](TODO) &ndash; though the acronym itself is widely acknowledged to be a poor reflection of what it means. This is also known by other names: Constructor Acquires, Destructor Releases (CADRe), or Scope-based Resource Management (SBRM). However, RAII remains by far the most common name for this.
 
 <br>
 
@@ -536,7 +543,7 @@ copy = original;   // <- the object 'copy' already exists: invokes the copy assi
 ```
 In constrast to the copy constructor, where all attributes are themselves in the process of being initialised, the copy assignment operator may need to dispose of its previous contents and perform any associated clean-up. For example, our class may hold some data that we had previously loaded, and we may need to discard these data before copying over the new data.
 
-The copy assignment operator is declared using this special syntax (this is an example of [operator overloading](TODO), which we will cover in more detail in subsequent sessions):
+The copy assignment operator is declared using this special syntax (this is an example of [operator overloading](https://www.geeksforgeeks.org/cpp/operator-overloading-cpp/), which we will cover in more detail in subsequent sessions):
 ```cpp
 class MyClass {
   public:
@@ -567,12 +574,13 @@ There are a few things to note here:
   ...
   MyClass obj;
   ...
+  MyClass obj2;
   
-  // copy original to obj, then pass obj to process_data():
-  process_data (obj = original);
+  // copy original to obj, then copy the result (obj) to obj2:
+  obj2 = obj = original;
   ```
-- To return a reference to the current instance, we use the [this pointer](#the-this-pointer-referring-to-the-current-instance). This is a special variable which is implicitly defined for each class, and contains the current object's own memory location. We can convert this pointer to a reference using the [dereferencing operator](https://www.geeksforgeeks.org/cpp/cpp-dereferencing/), which we can then return sa `*this`. We will cover this in more detail in subsequent sessions.
-- the copy assignment operator expects a single argument, of the same class type. This is invariably provided as a `const` reference. 
+- To return a reference to the current instance, we use the [this pointer](#the-this-pointer-referring-to-the-current-instance). This is a special variable which is implicitly defined for each class, and contains the current object's own memory location. We can return what this pointer is currently pointing to (the current instance of this class) using the [dereference operator](https://www.geeksforgeeks.org/cpp/cpp-dereferencing/) as `*this`. We will cover this in more detail in subsequent sessions.
+- the copy assignment operator expects a single argument, of the same class type. This should be provided as a `const` reference. 
 - the body of the copy assignment operator needs to copy over the relevant contents, which in many cases simply involves a straight copy onto the current attributes. If any clean-up actions are required, they should be performed before these assignments, when the attributes still contain the information pertaining to the previous contents.
 
 
@@ -602,49 +610,48 @@ class MyClass {
 > [!NOTE]
 > **The rule of five**
 >
-> While you will rarely (if ever) need to declare your own copy constructors, destructors or assignment operators, you will often find that if any one of them needs to be declared, they *all* need to be declared. This is because if any of them *needs* to be defined, this is normally because the class is managing some resource that requires special handling &ndash; and if it needs special handling in the destructor, it will almost always require special handling in the copy constructor and copy assignment operator. 
+> On this introductory course, you are unlikely to need to declare your own copy constructors, destructors or assignment operators. However, you will often find that if any one of them needs to be declared, they *all* need to be declared. This is because if any of them *needs* to be defined, this is normally because the class is managing some resource that requires special handling &ndash; and if it needs special handling in e.g. the destructor, it will almost always require special handling in the copy constructor and copy assignment operator. 
 >
-> This is known as [the rule of Five](https://www.geeksforgeeks.org/cpp/rule-of-five-in-cpp/), because there are five methods that need to be declared:
+> This is known as [the rule of Five](https://www.geeksforgeeks.org/cpp/rule-of-five-in-cpp/), because there are five methods that should *all* be declared if any one of them needs to be defined:
 > - copy constructor
 > - copy assignment operator
 > - destructor
 > - *move constructor (not covered on this course)*
 > - *move assignment operator (not covered on this course)*
 >
-> On this course, you will not need to write your own versions of any of these methods &ndash; as long as you rely on well-defined standard types!
+> On this course, you should not need to write your own versions of any of these methods &ndash; as long as you rely on well-defined standard types!
 
 
 # How to split a class over multiple files
 
-So far, we have only seen examples of these special methods defined inline, within the class declaration. While this is perfectly legal, it is sometimes preferable to define these methods separately, in the corresponding `cpp` file. This is particularly true for larger classes, where the amount of work that needs to be is large enough to warrant being compiled separately.
+So far, we have only seen examples of these special methods defined inline, within the class declaration. While this is perfectly legal, it is often preferable to define these methods separately, in the corresponding `cpp` file. This is particularly true for larger classes, where the amount of work that needs to be done is large enough to warrant being compiled separately.
 
 We have already seen [how regular methods can be defined separately]((4A)-User-defined-data-types:-struct,-enum,-type-aliases#defining-methods-outside-the-class-declaration). This can also be done for the constructors, copy assignment operator, and destructor. To illustrate, consider this example, where everything is currently declared inline:
 ```cpp
 class MyClass {
   public:
-    MyClass () : 
+    MyClass () :  // <- default constructor
         m_data (0.0), 
         m_number (0) 
         { }
 
-    MyClass (const MyClass& other) : 
+    MyClass (const MyClass& other) :  // <- copy constructor
         m_data (other.m_data),
         m_number (other.m_number) 
         { }
 
-    MyClass (float data, int number) : 
+    MyClass (float data, int number) :  // <- parameterised constructor
         m_data (data), 
         m_number (number) 
         { }
 
-    // the copy assignment operator:
-    MyClass& operator= (const MyClass& other) {
-      m_data = other.m_data;      // <- manually copy required attributes 
-      m_number = other.m_number;  // <- from original 
-      return *this;     // <- return a reference to the current instance 
+    MyClass& operator= (const MyClass& other) {  // <- copy assignment operator
+      m_data = other.m_data;
+      m_number = other.m_number;
+      return *this;
     }
 
-    ~MyClass () {
+    ~MyClass () {  // <- destructor
       std::cerr << "destroying instance\n";
     }
 
@@ -678,7 +685,7 @@ class MyClass {
 };
 ```
 
-and the method definitions in a matching `cpp` file, named to match:
+with the method definitions in a matching `cpp` file, named to match:
 
 **`myclass.cpp`**:
 ```cpp
@@ -687,29 +694,34 @@ and the method definitions in a matching `cpp` file, named to match:
 MyClass::MyClass () : 
         m_data (0.0), 
         m_number (0) 
-        { }
+{ }
 
 MyClass::MyClass (const MyClass& other) : 
         m_data (other.m_data),
         m_number (other.m_number) 
-        { }
+{ }
 
-    MyClass (float data, int number) : 
+MyClass::MyClass (float data, int number) : 
         m_data (data), 
         m_number (number) 
-        { }
+{ }
 
-    // the copy assignment operator:
-    MyClass& operator= (const MyClass& other) {
-      m_data = other.m_data;      // <- manually copy required attributes 
-      m_number = other.m_number;  // <- from original 
-      return *this;     // <- return a reference to the current instance 
-    }
+MyClass& MyClass::operator= (const MyClass& other) 
+{
+  m_data = other.m_data;
+  m_number = other.m_number;
+  return *this;
+}
 
-    ~MyClass () {
-      std::cerr << "destroying instance\n";
-    }
+MyClass::~MyClass () {
+  std::cerr << "destroying instance\n";
+}
 ```
+
+This is almost exactly the same as we saw for regular methods, though with some key differences. 
+- Constructors and destructors have no return type (not even `void`), and this is reflected in their definitions
+- Like regular member functions, the full name of each special method resides within the scope of its parent class: `MyClass` in this case. This means all methods have the prefix `MyClass::` (this can look quite odd for constructors, which have the full name `MyClass::MyClass()`...).
+
 
 <br>
 
@@ -721,8 +733,73 @@ MyClass::MyClass (const MyClass& other) :
 
 # The `this` pointer: referring to the current instance
 
-- The `this` Pointer: Understanding the implicit pointer to the current object within a member function, particularly useful in chained method calls.
-https://www.geeksforgeeks.org/cpp/this-pointer-in-c/
+[The `this` pointer](https://www.geeksforgeeks.org/cpp/this-pointer-in-c/) is a keyword that acts as an implicit pointer available within all regular member functions of a class. It always points to the specific object (instance) for which the function is being called. For example, consider the following class:
+```cpp
+class Fraction {
+  public:
+    Fraction () = default;
+    Fraction (const Fraction& orig) = default;
+    Fraction (int numerator, int denominator) : m_num (numerator), m_denom (denominator) { }
+    
+    // increment fraction by one:
+    Fraction& increment () { 
+      m_num += m_denom;
+      return *this;          // <- return current instance of the class
+    }
+
+    // display fraction on terminal:
+    void print () const {
+      std::cout << "fraction " << m_num << "/" << m_denom << "\n";
+    }
+
+  private:
+    int m_num = 0;
+    int m_denom = 0;
+};
+```
+In the above example, the `increment()` function modifies the class attributes and returns the current instance by dereferencing the `this` pointer. To understand what this means, let's see how this works out when in use:
+```cpp
+Fraction f (1, 3);        // <- instantiate a new fraction with the content 1/3
+f.increment();            // <- increment fraction, new value is 4/3
+```
+In the example above, the `increment()` method is invoked on the object `f`. Therefore, when executing the code in the `increment()` method, the `this` pointer will contain the memory location (address) of `f`, and `*this` therefore refers to `f` itself. 
+
+This is often used to differentiate between class members and arguments that may have the same name &ndash; or simply to make it very explicit that we are referring to a class member. For example, consider this additional method for the class above:
+```cpp
+class Fraction {
+  public:
+    ...
+    
+    // increment fraction by one:
+    Fraction& add_to_numerator (int m_num) { 
+      this->m_num += m_num;  // <- makes it clear which is the class member, and which the argument
+      return *this;
+    }
+
+  private:
+    int m_num = 0;
+    int m_denom = 0;
+};
+```
+
+> [!TIP]
+> Some projects will expect members to be *always* be prefixed with `this->` as part of their [coding guidelines](https://www.geeksforgeeks.org/software-engineering/coding-standards-and-guidelines/), as this makes the intent very clear: `this->data` is a class member, while `data` on its own might not be. However, it does not remove all ambiguities: `this->data` must indeed refer to a class member, but there is no guarantee that a simple `data` on its own is *not* a class member. 
+>
+> To avoid confusion between which variables are class members and which are not, most projects rely on *naming conventions* instead, such as the one recommended on this course: the `m_` prefix signals that the variable is a class member. This avoids most sources of confusion, since it is trivial to ensure arguments passed to methods do not have the `m_` prefix. With this convention, the above example would simply be written as:
+> ```cpp
+>   // increment fraction by one:
+>    Fraction& add_to_numerator (int numerator) { 
+>      m_num += numerator;  // <- it's clear which is the class member, and which the argument!
+>      return *this;
+>    }
+> ```
+
+A more compelling use for the `this` pointer is the ability to return a reference to the same instance as the method was originally called on. This can be used for method chaining, for example:
+```cpp
+Fraction f (1, 3);        // <- instantiate a new fraction with the content 1/3
+f.increment().print();    // <- method chaining: we can invoke more methods on return value of increment()!
+```
+In the example above, the `increment()` method returns the same instance it was invoked on: `f`. This means we can call further methods on it, such as the `print()` method. This can be used to good effect to design expressive interfaces to our classes &ndash; a technique known as a [fluent interface](https://en.wikipedia.org/wiki/Fluent_interface). In fact, you have already used an example of such an interface when using [the `terminal_graphics` library]((3B)-Multi-file-projects#the-terminal_graphics-library). 
 
 <br>
 
@@ -732,7 +809,7 @@ https://www.geeksforgeeks.org/cpp/this-pointer-in-c/
 
 <br>
 
-> ▶️ Example of returning `*this` to allow [method chaining](https://en.wikipedia.org/wiki/Method_chaining), which allows designs such as a [fluent interface](https://en.wikipedia.org/wiki/Fluent_interface).
+> ▶️ Example of returning `*this` to allow [method chaining](https://en.wikipedia.org/wiki/Method_chaining).
 >
 > Ideally include the `terminal_graphics` library in this example, given that this is precisely how it works.
 
@@ -740,14 +817,13 @@ https://www.geeksforgeeks.org/cpp/this-pointer-in-c/
 
 
 
-- TBD: Not sure we should mention this at all... 
-  Pointers to Objects: Declaring and using pointers to class objects, and the relationship between the `.` and `->` operators.
+# Object-Oriented Programming
 
+Now that you have a basic understanding of classes and objects, we can turn our attention to the broader concept of object-oriented programming (OOP) and how to design effective programs with this [programming paradigm](https://www.geeksforgeeks.org/system-design/introduction-of-programming-paradigms/). 
 
-# OOP core principles
+## OOP core principles
 
 Object-Oriented Programming is based on [4 core principles](https://khalilstemmler.com/articles/object-oriented/programming/4-principles/):
-
 - abstraction
 - encapsulation
 - polymorphism
@@ -770,54 +846,37 @@ These are all examples of *abstraction*.
 
 Abstraction can be achieved in C++ by providing *intuitive interfaces* to potentially complex objects.  The most common manifestation is the use of *classes* with *methods*.
 
-TODO: Example, the `PatientData` class that we set up for our `compute_mean` project:
-- this provides an intuitive way to access individual pixels by providing their coordinates
-- even though the pixels are stored in a one-dimensional `std::vector` internally
+For example:
+- In our `compute_mean` project, we crated a `PatientData` class to represent the data for a single patient.
+  - this provides a more intuitive way to interact with the data for each individual patient 
+- Our `Student` class provides an interface to interact with the information for each student.
 
-TODO: The `Student` class. Various segments in the robot arm projects also provide a level of abstraction
-- the `tip_position()` method provides the position without the need to worry
-  about how it was computed
-
-But functions can also provide abstractions:
-- TODO: `load_data()` we don't need to worry about how to load a PGM file if we know how to use the `load_pgm()` function
+While classes are the most obvious form of abstraction in C++, bear in mind that regular functions also provide a level of abstraction. For example, our `load_patient_data()` function allows us to load the data from the file containing the patient data, without needing to worry about how the data are stored within the file. 
 
 
 ## Encapsulation
 
-Encapsulation refers to two distinct (though related) concepts, and therefore be difficult to pin down. It can refer to the principle of bundling data and methods to operate on that data into a single unit (the class) &ndash; this is very strongly related to the concept of *abstraction*. Alternatively (and perhaps more importantly), encapsulation can also refer to the concept of [data hiding](https://en.wikipedia.org/wiki/Data_encapsulation) to protect data from unauthorized access (using access specifiers).
+Encapsulation refers to two distinct (though related) concepts, and can therefore be difficult to pin down. It can refer to the principle of bundling data and methods to operate on that data into a single unit (the class) &ndash; this is very strongly related to the concept of *abstraction*. Alternatively (and perhaps more importantly), encapsulation can also refer to the concept of [data hiding](https://en.wikipedia.org/wiki/Data_encapsulation) to protect the internals of the implementation from unauthorized access.
 
-Encapsulation therefore aims to maintain the integrity of a system, by protecting its internal components and preventing direct manipulation other than through the interface provided. This allows us to use complex objects without worrying about causing accidental damage, because our classes have been designed to remain self-consistent and safe when used as intended.
+Encapsulation therefore aims to maintain the integrity of a system, by protecting its internal components and preventing direct manipulation other than through the interface provided. This allows us to use complex objects without worrying about causing accidental damage, because our classes have (hopefully) been designed to remain self-consistent and safe when used as intended.
 
 Again, there are plenty of everyday examples of encapsulation:
-- many electrical devices use non-standard, sometimes hidden screws to prevent users from trying to 'fix' their device.
-- modern smartphones are locked down to prevent malicious or accidental damage to the operating system.
-- trying to open up your laptop will most likely void your warranty!
+- Many electrical devices use non-standard, sometimes hidden screws to prevent users from trying to 'fix' their device.
+- Modern smartphones are locked down to prevent malicious or accidental damage to the operating system.
+- Trying to open up your laptop will most likely void your warranty!
 
 All of these are examples of encapsulation: they aim to ensure the integrity of an object or system.
 
 ### How is this implemented in C++?
 
-Encapsulation can be achieved in C++ by protecting the internal *state* of objects. The most common way is to use classes, storing the state of the object as private or protected attributes, along with suitably designed public methods to interact with these attributes safely. These methods need to provide both the abstraction (the public interface), and ensure the integrity of the data in the class.
+Encapsulation can be achieved in C++ by protecting the internal *state* of objects. The most common way is to use classes, storing the *state* of the object as private or protected attributes, along with suitably designed public methods to interact with these attributes safely. These methods need to provide the abstraction (the public interface), but also to ensure the integrity of the data in the class.
 
-TODO: For example, consider our Image class:
-- its state consists of the image dimensions (integers) and the vector of intensities
-- what if we wanted to resize an existing image? 
-- could we just set the image dimensions to the desired size?
-
-&rArr; no, since changing the image dimensions changes the number of pixels
-- the vector of intensities would need to be resized to match!
-- what if we wanted to preserve any intensities already present in the image?
-
-The current implementation *protects* these attributes, ensuring they cannot be modified other than through the methods provided.
+For example, consider our `Student` classi, which included the grade-point average as an attribute. However, the numerical value of the GPA depends on the individual scores obtained for each module and their relative weightings. It should not be possible to modify the GPA without making the corresponding changes to the module scores, or vice-versa, otherwise the information stored in the object will become inconsistent. This can be achieved by providing methods to modify the individual module scores and/or weightings, which are then responsible for updating the GPA as required, while only providing a method to *query* the GPA. 
 
 
 ## Inheritance
 
-TODO
-
-Inheritance allows one class to derive from and extent another class, allowing strongly related objects to share common attributes and methods
-- it allows for code re-use, simplifying the implementation and maintenance of shared functionality
-- it is used to implement multiple sub-types that share a common set of features
+Inheritance allows one class to derive from and extent another class, allowing strongly related objects to share common attributes and methods. This allows for code re-use, simplifying the implementation and maintenance of shared functionality. It can also be used to implement multiple sub-types that share a common set of features.
 
 Examples of inheritance include:
 - cars that share a common chassis and engine, but can be customised with different bodywork, furnishings, and extras: e.g. Volkswagen Golf, Audi A3, and Skoda Octavia.
@@ -827,36 +886,21 @@ These are examples of making use of a common base, which can then be extended in
  
 ### How is this implemented in C++?
 
-Inheritance in achieved in OOP by allowing a *base class* to be inherited by one or more *derived classes*
+Inheritance in achieved in OOP by allowing a *base class* to be inherited by one or more *derived classes*. The data members of the base class are also present in any derived class. The derived class *is* a realisation of the base class, but also *extends* the base class by adding more data members, methods, or providing their own implementation of some of the methods in the base class &ndash; this forms the basis of [runtime polymorphism](https://www.geeksforgeeks.org/cpp-polymorphism/) in C++ (see below).
 
-- The data members of the base class are also present in any derived class - The derived class *is* a realisation of the base class
-
-- The methods of the base class are also available to the derived class and external code
-  - depending on the level of access provided and mode of inheritance
-
-- Derived classes can *extend* the base class by adding more data members and providing additional functionality
-
-- Derived class can also provide their own implementation of some of the methods of the base class 
-  - this is the basis of [runtime polymorphism](https://www.geeksforgeeks.org/cpp-polymorphism/)
-
-We have seen this in action in our robot arm project.
+We will cover inheritance in more detail later on in this course. 
 
 
 ## Polymorphism
 
-The word comes from Greek, and means 'many forms'. [Polymorphism](https://www.geeksforgeeks.org/cpp-polymorphism/) refers to the ability to define different objects that provide the *same interface*. It allows us to focus on *using* the object, rather than worrying about *how* this is implemented
+The word 'polymorphism' comes from Greek, and means 'many forms'. [Polymorphism](https://www.geeksforgeeks.org/cpp-polymorphism/) refers to the ability to define different objects that provide the *same interface*. It allows us to focus on *using* the object, rather than worrying about *how* it works.
 
 There are many day-to-day examples of polymorphism:
+- Cars all have a steering wheel and pedals, even though what these do may be implemented completely differently for different types of car.
+- Bank accounts all have one or more account holders, balance, history of previous transactions, etc., but come in different variants: current, savings, investment, mortgage, ...
+- Many numerical problems can be represented as a *cost function*, which computes a *cost* for a given set of input parameters. Solving these problems can be done by optimisation: finding the set of parameters that minimises the value of the cost function. There are many types of optimisation algorithm that can be applied to a wide variety of problems &ndash; even though the internal calculations of the cost function may be completely different, and will not be known to the optimisation algorithm.
 
-- cars all have a steering wheel and pedals
-  - even though what these do may be implemented completely differently for different types of car
-- bank accounts all have one or more account holders, balance, history of previous transactions, etc. 
-  - but come in different variants: current, savings, investment, mortgage, ...
-- many numerical problems can be represented as a *cost function*, which computes a *cost* for a given set of input parameters
-  - solving these problems can be done by optimisation: finding the set of parameters that minimises the output cost function value
-  - ... even though the internal calculations of the cost function may be completely different, and will not be known to the optimisation algorithm
-
-These all involve objects with a known, common interface, but different implementations
+These all involve objects with a known, common *interface*, but different *implementations*.
 
 ### How is this implemented in C++?
 
@@ -874,24 +918,20 @@ In this form, a common interface is defined in the (human-readable) C++ code, an
   
   ...
   double val = 10.2;
-  display (val);    // <= the compiler can deduce which version to invoke here
+  display (val);    // <- the compiler can deduce which version to invoke here
   
   ...
   std::string mesg = "not good!";
-  display (mesg);   // <= the compiler can deduce which different version to use here
+  display (mesg);   // <- the compiler can deduce which different version to use here
   ```
 
 - **[Template functions](https://www.learncpp.com/cpp-tutorial/function-templates/) and [template classes](https://www.learncpp.com/cpp-tutorial/template-classes/)**: we will cover these in the next half of the course. 
 
-  > Briefly, they provide the machinery for [generic programming](https://en.wikipedia.org/wiki/Generic_programming): we can define a function or class to operate on or contain one or more *generic* types. When the developers wants to use that function or class, the compiler works out what each of the *generic types* are (either from the context, or as specified explicitly), at which point the code for that specific realisation of the function or class can be produced.
+  > Briefly, C++ templates provide the machinery for [generic programming](https://en.wikipedia.org/wiki/Generic_programming): we can define a function or class to operate on or contain one or more *generic* types. When the developers wants to use that function or class, the compiler works out what each of the *generic types* are (either from the context, or as specified explicitly), at which point the code for that specific realisation of the function or class can be produced.
 
 #### Run-time or *dynamic* polymorphism
 
 [Runtime polymorphism](https://www.geeksforgeeks.org/cpp-polymorphism/) is useful when the system needs to interact with a generic type of object, but the specific type cannot be known at runtime, or may change at runtime. 
-
-For example, we may need to design a control system for a robotic arm, which consists of modular components that can be connected together in different configurations. We might have parts for rotating cuffs, elbow joints, straight connectors, pincers or cutting tips, etc. The control systems needs to adapt to the specific configuration that the operator might have decided to use that day. We do not know which parts are going to be used, or how they are connected to each other: only that we have modular components that plug one into the next.
-
-In OOP, this problem would be addressed by defining a generic *base* class to represent a component, including its *public interface*. Each individual component would then *derive* from that *base* class and provide a concrete *implementation* for that interface. 
 
 As an analogy, consider this simple interface:
 
@@ -899,21 +939,19 @@ As an analogy, consider this simple interface:
 
 Hopefully, you can all recognise this as the interface you would expect to see on any music player. We can think of this as the *interface* that any music player must implement. We can then define more specific types of music players (e.g. CD, MP3, online streaming, etc.), each of which must provide the same *interface*, but also the specific *implementation* for what each button actually does. In this example, the *base* describes the expected interface, without necessarily providing any specific implementation for what the buttons actually do. Then, for any specific type of music player, *derived* classes can *inherit* from the *base* class and *override* the relevant methods, providing concrete implementations for each of these buttons. 
 
+As another example, we may need to design a control system for a robotic arm, which consists of modular components that can be connected together in different configurations. We might have parts for rotating cuffs, elbow joints, straight connectors, pincers or cutting tips, etc. The control systems needs to adapt to the specific configuration that the operator might have decided to use that day. We do not know which parts are going to be used, or how they are connected to each other: only that we have modular components that plug one into the next.
+
+In OOP, this problem would be addressed by defining a generic *base* class to represent a component, including its *public interface*. Each individual component would then *derive* from that *base* class and provide a concrete *implementation* for that interface. 
+
 We will cover this in more detail in later sessions. 
 
----
-
-> [!WARNING]
-> We may move this bit to a later session...
 
 
-# Relationships between classes
+## Relationships between objects
 
-A fundamental aspect of OOP design is to break up a problem into distinct *objects*, and identify the *relationships* between these objects. 
+A fundamental aspect of OOP design is to break up a problem into distinct *objects*, and identify the *relationships* between these objects. The first challenge is to identify which aspects of the problem should be represented as distinct classes. The general rule is that each class should have a clear, distinct role or *responsibility* (this is also known as the [single responsibility principle](https://www.geeksforgeeks.org/single-responsibility-in-solid-design-principle/)). However, these are relatively abstract guidelines &ndash; in practice, it takes time and experience to develop a good instinct for how problems can be represented as objects.
 
-When designing an OOP solution, the first challenge is to identify which aspects of the problem should be represented as distinct classes. The general rule is that each class should have a clear, distinct role or *responsibility* (this is also known as the [single responsibility principle](https://www.geeksforgeeks.org/single-responsibility-in-solid-design-principle/)). 
-
-The next challenge is to specify how these classes and objects relate to each other. There are different types of relationships in OOP, including notably:
+The next challenge is to specify how these classes and objects are expected to interact with each other. There are different types of relationships in OOP, including notably:
 - dependency
 - association
   - aggregation
@@ -983,7 +1021,12 @@ Example of inheritance include:
 
 We will see more example of inheritance when we cover this in later sessions.
 
-# Program design
+## Exercises
 
-**TODO: examples and exercises to think about how to break up a problem into classes.**
+<br> 
 
+**TODO**
+
+> ▶️ Multiple examples of program design: describe a simple problem, and ask students to list classes along with their main responsibility, their attributes and any special abstraction / encapsulation considerations, and also the relationship between classes.
+
+<br>
