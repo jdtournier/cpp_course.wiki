@@ -1,9 +1,19 @@
+To solve programming problems, it is rarely sufficient to use simple variables that can only hold a single value. Most of the time, a program of any complexity will need to store an *array*, *vector*, or *list* of numbers or other variables. In this session, we will introduce [C-style arrays](https://www.geeksforgeeks.org/cpp/cpp-arrays/) (even though their use is strongly discouraged in modern C++), which will also require an introduction to [pointers](https://www.codecademy.com/article/cpp-pointers). We will then introduce the modern alternatives: [`std::array`](https://www.geeksforgeeks.org/cpp/stdarray-in-cpp/), [`std::vector`](https://www.geeksforgeeks.org/cpp/vector-in-cpp-stl/), and [`std::string`](https://www.geeksforgeeks.org/cpp/stdstring-class-in-c/). 
+
+
 # C-style arrays
 
-## What is an array? 
-An array is a data structure used to store a sequence of values of the same type inside a contiguous block of memory. The values are commonly
-referred to as elements. 
-In general, the basic syntax to declar an array is `dataType arrayName[arraySize];` 
+A C-style array is a data structure used to store a sequence of values of the same type inside a contiguous block of memory. The values are commonly referred to as *elements*. 
+
+> [!NOTE]
+> While these types of arrays are not recommended in modern C++, you will most likely encounter them in existing code, which is why we will introduce them on this course. In your own code, please use the more modern alternatives that we will introduce latter in this session.
+
+## Declaring an array
+
+In general, the basic syntax to declare an array is:
+```cpp
+dataType arrayName[arraySize];
+```
 
 For example we could define an array of 10 integers as follows: 
 
@@ -11,21 +21,19 @@ For example we could define an array of 10 integers as follows:
 int myIntArray[10];
 ```
 
-or an array of 4 floats as
+or an array of 4 `floats` as
 
 ```cpp
 float myFloatArray[4];
 ```
 
-These two instructions create two arrays called _myIntArray_ and _myFloatArray_ capable of storing, resepctively, 10 integers and 4 floats in consecutive memory locations.
+These two instructions create two arrays called `myIntArray` and `myFloatArray` capable of storing, respectively, 10 integers and 4 floats in consecutive memory locations.
 
-Defining an array in C++ does not mean that its elements are initialised, their values will be undefined until we initialise them
+Defining an array in C++ does not mean that its elements are initialised: for plain old data types such as `int` or `float`, their values will be undefined until we initialise them. More complex data types are [default constructed]((4B)-Basics-of-Object-Oriented-Programming:-classes#the-default-constructor) (we will cover what this means in later sessions).
 
 ## Array Size 
-In C++, the array size is specified in square brackets after the variable name.
 
-A key limitation of C-style arrays is that their size must be known at compile time. In other words, **the compiler must know the number of elements in advance.**
-
+A key limitation of C-style arrays is that their size must be known at compile time. In other words, **the compiler must know the number of elements in advance.** These are therefore referred to a *fixed sized arrays*.
 
 ✅ Valid:
 ```cpp
@@ -39,8 +47,7 @@ std::cin >> n;
 float samples[n];   // ❌ not allowed in standard C++
 ```
 
-**C++ does not perform automatic bounds checking.**
-Accessing outside the valid index range leads to undefined behaviour and often causes a runtime error.
+Once the array has been initialised, it is generally not possible to query its size &ndash; that information would need to be provided separately to any code that needs to know the size of the array (either by hard-coding the known size, or by storing it in a separate variable or function argument).
 
 ## Initialization Methods
 
@@ -53,14 +60,19 @@ Arrays can be initialized in several ways:
     ```cpp
     int primes[5] = {2, 3, 5, 7, 11};
     ```
-
     The array has 5 elements, all provided by the initializer list.
 
 2. **Partial initialization**
     ```cpp
-    int primes[5] = {2, 3, 5};  // size is 5
+    int primes[5] = {2, 3, 5};  // size is 5, even though only 3 elements are explicitly initialised
     ```
-    The values will be assigned sequentially. The first element (index 0) will be 2, second will be 3, and so on. The remaining elements are automatically initialised to zero: This is called .
+    The values will be assigned sequentially. The first element (index 0) will be 2, second will be 3, and so on. The remaining elements are automatically initialised to zero: This is called *partial initialization*.
+    
+    Note that we can also initialise with empty braces, in which case all elements will be initialised to zero:
+    ```cpp
+    int primes[5] = {};    // size is 5, all elements set to zero
+    ```
+
 3.  **Omitting the size during initialization**
 
     The compiler can infer the size of the array from the initializer list:
@@ -70,52 +82,52 @@ Arrays can be initialized in several ways:
   
 ## Accessing elements
 
-Once an array has been declared, we can only access and assign to individual elements, not the array as a whole. We can read or modify its elements using the subscript operator **[]**, which takes an integer index.
+Once an array has been declared, we can only access and assign to individual elements, not the array as a whole. We can read or modify its elements using the [subscript operator](https://learn.microsoft.com/en-us/cpp/cpp/subscript-operator) (`[]`), which takes an integer index.
 
 For example:
 ```cpp
 int myIntArray[10];
 
-myIntArray[0] = 7;  // assign 7 to the first element 
-myIntArray[1] = 5;  // assign 5 to the second element
+myIntArray[0] = 7;  // assign the value 7 to the first element 
+myIntArray[1] = 5;  // assign the value 5 to the second element
 ```
 
 ```cpp
-int number = myIntArray[1];   // assign myIntArray[1] to number
-                              // (number becomes 5)
+int number = myIntArray[1];   // assign the value stored in myIntArray[1] to the variable number
+                              // (number now stores the value 5)
 ```
 
-## Zero-Based Indexing
-C++ arrays use **zero-based indexing**.
-This means:
+> [!IMPORTANT] 
+> **C++ does not perform automatic bounds checking.**
+> 
+> Accessing elements outside the valid index range leads to [undefined behaviour](https://www.geeksforgeeks.org/cpp/undefined-behavior-c-cpp/) and often causes runtime errors and crashes. This is called a [buffer overflow](https://en.wikipedia.org/wiki/Buffer_overflow), and can be a [serious security flaw](https://www.veracode.com/security/buffer-overflow/): indeed, buffer overflows are commonly exploited by hackers in computer attacks!
+
+### Zero-Based Indexing
+
+You will have noted in the example above that C++ arrays use [zero-based indexing](https://en.wikipedia.org/wiki/Zero-based_numbering). This means:
 
 - the first element is at index 0
-- the last element is at index arraySize - 1
+- the last element is at index *arraySize* - 1
 
-For example, if I have an array of 5 integers: 
+For example, if we have an array of 5 integers: 
 ```cpp
 int myArray[5]
 ```
-Valid indeces are: 0, 1, 2, 3, 4
+Valid indices are: 0, 1, 2, 3, 4
 
-Trying to access 
+Trying to access elements outside of these bounds, for example:
 ```cpp
-myArray[5] //out of bounds
-myArray[-1] //invalid value 
+int x = myArray[5];  // Out of bounds access! 
+int y = myArray[-1]; // The value returned could be anything, or the program might crash
 ```
-will generate undefined behaviour
+are examples of buffer overflow and underflow respectively. As mentioned above, this will lead to [undefined behaviour](https://www.geeksforgeeks.org/cpp/undefined-behavior-c-cpp/): at this point, anything can happen! We might not notice anything for a while, or we may see some unexpected results, or the program may crash (typically with a [segmentation fault](https://en.wikipedia.org/wiki/Segmentation_fault) error).
 
 
-> [!NOTE]
-> - Array indices start at 0 (zero-based indexing). 
-> - Valid indices for an array of size N go from 0 to N-1. 
-> - Accessing an invalid index results in undefined behaviour, which typically causes a runtime error or memory corruption.
-> 
+## Looping over arrays
 
-To process every element in an array, we typically use a loop. Among all loop types, the for loop is the most common and convenient when working with arrays.
+Program often need to process every element in an array, which is typically done using a [loop]((1B)-Variables,-data-types,-and-control-flow#looping-statements). Among all loop types, the [`for` loop]((1B)-Variables,-data-types,-and-control-flow#the-for-loop) is the most common and convenient when working with arrays.
 
-**Classic for loop:** gives explicit control over the index and is necessary when you need to know the position of each element.
-
+When using a regular `for` loop, it is common to declare an index variable (often called simply `i` or `n`), and increment that variable for each iteration of the loop, until the index reaches the end of the array. For example:
 ```cpp
 int scores[5] = {10, 20, 30, 40, 50};
 
@@ -123,18 +135,41 @@ for (int i = 0; i < 5; i++) {
     std::cout << "Element " << i << ": " << scores[i] << std::endl;
 }
 ```
-**Range-based for loop (C++11 and later):**  modern C++ encourages using the range-based for loop for readability and safety. This is the preferred style whenever the index is not required.
 
+### Range-based `for` loop
+
+While the regular `for` loop is effective, The C++11 standard introduced a more modern, more convenient, and somewhat safer alternative: the [range-based `for` loop](). Its use is encouraged in modern C++ to enhance readability and safety. 
+
+Its syntax takes this form:
 ```cpp
 for (int value : scores) {
     std::cout << value << std::endl;
 }
 ```
+In this case, the contents of the brackets after the `for` keyword differ substantially: we first declare a variable that will hold each element in turn, for each iteration. This variable should be of a type compatible with the elements stored in the array (an `int` in this case). We then have a colon (`:`) followed by the container (array) that we wish to loop over. The body of the `for` loop (the contents within the braces `{}`) will then be executed for each element, with the value of each element available in the variable we declared (`value` in the example above). 
 
-Advantages:
-- No manual index handling.
-- No risk of going out of bounds.
-- Cleaner and more expressive.
+We can read this as: for each element in `scores`, copy the element into the `int` variable `value` and execute the body of the loop.
+
+#### The `auto` keyword
+
+We introduced the [`auto` keyword]((1B)-Variables,-data-types,-and-control-flow#the-auto-keyword) in an earlier session, as a way of allowing the compiler to deduce the type we need from the context. This is often used with range-based `for` loops, for example:
+```cpp
+for (auto value : scores) {
+    std::cout << value << std::endl;
+}
+```
+Here, the compiler can deduce that the appropriate type for `value` must be `int`, since that is the type of the elements stored in `scores`.
+
+This has the advantage that we do not need to know what types of elements are stored in the array, we can leave the compiler to work this out for us. In the example above, there is no great benefit to doing this, but it becomes very useful when storing more complex types in our arrays or containers!
+
+### When to use a regular or range-based `for` loop
+
+The range-based `for` loop is the preferred style whenever the index is not required. It is cleaner and more expressive, and there is no manual index handling, hence less scope for out of bounds errors. It is guaranteed to run one iteration per element, reducing the scope for buffer overflow and/or underflow.
+
+However, in many cases we also need to know the index itself (i.e. the position of each element in the array). In such cases, it is not possible to use the range-based `for` loop, and we will need to revert back to the regular `for` loop.
+
+
+## Exercises
 
 <BR>
 
@@ -153,76 +188,77 @@ Advantages:
 **TODO:** add something about passing a C-style array to a function, since this is what we may end up using for argument parsing in session 3B.
 
 ## Multi-dimensional arrays
-In addition to one-dimensional arrays, C++ allows us to create multidimensional arrays, which are useful for representing data arranged in rows and columns (2D), or even higher-dimensional structures.
-The most common case is the two-dimensional array, which you can think of as a table or matrix.
 
-### Declaring a 2D Array:
+In addition to one-dimensional arrays, C++ allows us to create [multidimensional C-style arrays](https://www.geeksforgeeks.org/c/multidimensional-arrays-in-c/), which are useful for representing data arranged in rows and columns (2D), or even higher-dimensional structures. The most common case is the two-dimensional array, which you can think of as a table or matrix.
 
-The syntax to declair a 2D array is an extension of the one-dimensional case where we simply add a second dimension, for example we can declair a 3x4 matrix of integer 
+### Declaring a 2D array
 
+The syntax to declare a 2D C-style array is an extension of the one-dimensional case where we simply add a second dimension. For example, we can declare a 3×4 matrix of integers as:
 ```cpp
-int matrix[3][4]
+int matrix[3][4];
 ```
-
-This declaration will create a 3x4 table of integer (3 rows and 4 columns)
+In essence, this declares an array of arrays. In the example above, `matrix` is an array of size 3, where each element is itself an array of size 4. This therefore creates a 3×4 table of integers (3 rows and 4 columns):
 ```cpp
 Row 0: [][][][]
 Row 1: [][][][]
 Row 2: [][][][]
 ```
 > [!NOTE]
->As with 1D arrays, the dimensions need to be known at compile time
->
+> As with 1D arrays, the dimensions need to be known at compile time
 
-### Inizializing a 2D Array
+### Initializing a 2D array
 
 We can use the same notation used for 1D Array and provide the values within nested braces such as:
 ```cpp
-int matrix[2][3]={
-  {1,2,3}
-  {4,5,6}
+int matrix[2][3] = {
+  {1, 2, 3}
+  {4, 5, 6}
 };
 ```
-The storage order is **row-major**, meaning the lements are store in memory row by row in a sequence. For the previous example this means the memory layout will be:
+The storage order is [row-major](https://www.geeksforgeeks.org/dsa/row-major-order-and-column-major-order/), meaning that the elements are stored in memory row by row in a sequence. For the previous example this means that the elements of the multidimensional array `matrix` will be laid out in memory in this order:
 ```cpp 
 1 2 3 4 5 6
 ```
+In other words, the first row (1, 2, 3) followed by the second row (4, 5, 6).
 
-We can also omit one set of braces, C++ will fill the variable row by row: 
+We can also omit one set of braces, in which case the elements will be initialised in memory order (again, row by row): 
 
 ```cpp
-int matrix[2][3]={1,2,3,4,5,6};
+int matrix[2][3] = {1, 2, 3, 4, 5, 6};
 ```
 
-or omit the first dimension and let the compiler deduce it:
+We can also omit the first dimension and let the compiler deduce it from the initialiser list:
 ```cpp
-int matrix[][3]={
-  {1,2,3}
-  {4,5,6}
+int matrix[][3] = {
+  {1, 2, 3}
+  {4, 5, 6}
 };
 ```
 or 
 ```cpp
-int matrix[][3]={1,2,3,4,5,6};
+int matrix[][3] = {1, 2, 3, 4, 5, 6};
 ```
 
-> [!NOTE] The second dimension cannot be omitted — even if you provide all values!
+> [!NOTE] 
+> The second dimension cannot be omitted — even if you provide all the values!
+
 
 ### Accessing Elements
 
-We use two indices, one specify the row and the other the column 
+Elements of multidimensional arrays can be accessed using the subscript operators, but this time we need two them: one to specify the row and the other to specify the column:
 
 ```cpp
-matrix[0][1] = 10;  //assign 10 to the element in row 0, column 1
-int number= matrix[2][0]; //assign the value at row 2, column 0 to number  
+matrix[0][1] = 10;          // <- assign the value 10 to the element in row 0, column 1
+int number= matrix[2][0];   // <- assign the value at row 2, column 0 to the variable number  
 ```
 We have the same index rules as with 1D array:
-- Rows go from 0 to rows-1
-- Columns go from 0 to
-- Accessing outside these ranges leads to **undefined behaviour**, usually causing runtime error
+- Rows go from 0 to *Nrows*-1
+- Columns go from 0 to *Ncolumns* - 1
+- Accessing outside these ranges leads to [undefined behaviour](https://www.geeksforgeeks.org/cpp/undefined-behavior-c-cpp/) (see above).
 
-**Iterating Over a 2D Array**
-Typically, two nested for loops are used: the outer loop iterates over the rows, and the inner loop iterates over the columns within each row.
+### Iterating over a 2D array
+
+Typically, two nested `for` loops are used: the outer loop iterates over the rows, and the inner loop iterates over the columns within each row.
 
 ```cpp
 int matrix[2][3] = {
@@ -230,11 +266,11 @@ int matrix[2][3] = {
     {4, 5, 6}
 };
 
-for (int i = 0; i < 2; ++i) {          // loop over rows
-    for (int j = 0; j < 3; ++j) {      // loop over columns
+for (int i = 0; i < 2; ++i) {          // <- loop over rows
+    for (int j = 0; j < 3; ++j) {      // <- loop over columns
         std::cout << matrix[i][j] << " ";
     }
-    std::cout << std::endl;
+    std::cout << std::endl;     // <- insert a new line after each row
 }
 ```
 Output:
@@ -243,96 +279,197 @@ Output:
 4 5 6
 ```
 
-Range-based loops also work, but you must loop one dimension at a time
+Range-based loops also work, since a multidimensional array is an array of arrays. Here, the `auto` keyword comes in handy:
 
 ```cpp
-for (auto& row : matrix) {     // loop over rows
-    for (int value : row) {    // loop over elements inside the row
+for (auto& row : matrix) {     // <- loop over rows
+    for (int value : row) {    // <- loop over elements inside the row
         std::cout << value << " ";
     }
+    std::cout << std::endl;
 }
 ```
-The outer loop iterates over all the rows of the matrix: matrix[0] is an array or 3 int
-as is matrix[1] and matrix[2]. 
-
-so with the outer loop  
+The outer loop iterates over all the rows of the `matrix`: the element `matrix[0]` is itself an array of 3 `int` elements (as is `matrix[1]` and `matrix[2]`). Therefore, with the outer loop:
 ```cpp
 for (auto& row : matrix)
 ```
-we iterate **once per row**, not once per element as it was for 1D array
-That means row is itself an array (of 3 ints), and to access each individual integer, we need another loop
+we iterate *once per row*, not once per element as was the case for the 1D array. That means `row` is itself an array (of 3 `int` elements), and we can use another `for` loop to access each individual integer.
 
-▶️ Exercise Write a C++ program that:
+> [!NOTE]
+> You may have noticed the use of the ampersand (`&`) after the `auto` keyword in the above example. This is used to signal that `row` should be a *reference* to the corresponding element, rather than a *copy*. This is more efficient as it avoids needless copies of the entire row of data (and is also necessary in this case due to the idiosyncrasies of C-style arrays...). 
+>
+> This is in fact how range-based `for` loop are often used: it is very common to use a `const` reference when we know we have no intention of modifying the contents:
+> ```cpp
+> for (const auto& row : matrix) {  // <- capture each element by const reference
+>     for (int value : row) {       // <- here, we can still capture each element by copy since an int is small
+>         std::cout << value << " ";
+>     }
+>     std::cout << std::endl;
+> }
+> ```
 
-	1.	Declares a 3×3 array of integers.
-	2.	Initializes it with values from 1 to 9.
-	3.	Uses nested for loops to print the matrix in a 3×3 layout.
-	4.	Computes the sum and the average of all elements using a range-based for loop.
-	5.	Prints the average and sum on the terminal.
 
-*[🔍 check your answer](_Solutions-2B#Use of 2D Arrays)*
+
+## Exercises
+
+> ▶️ Exercise Write a C++ program that:
+> 
+> 1.	Declares a 3×3 array of integers.
+> 2.	Initializes it with values from 1 to 9.
+> 3.	Uses nested for loops to print the matrix in a 3×3 layout.
+> 4.	Computes the sum and the average of all elements using a range-based for loop.
+> 5.	Prints the average and sum on the terminal.
+> 
+> *[🔍 check your answer](_Solutions-2B#Use of 2D Arrays)*
 
 ## Pointers
 
-So far, we have trated simple variables (such as int, char, etc) as container: each variable occupies a well-defined area of the computer's memory and stores a value of the specified data type. 
-
-For example: 
+So far, we have only handled simple variables (such as `int`, `char`, etc): each variable refers to a storage location in a well-defined area of the computer's memory, where we can store a value of the specified data type. Crucially, we can associate a *name* with that variable. For example: 
 ```cpp
 int x = 10; 
 ```
-Here, x is a *memory location* that currently holds the integer value 10. We access the value simply by using the variable’s name.
+Here, the variable `x` is the name we have given to a *memory location* that currently holds an integer of type `int` set to the value 10. We access the value stored in `x` simply by using the variable’s name.
 
-However, C++ also gives us another extremely powerful tool: **pointers**, which allow us to work directly with memory addresses rather than just the values stored in them.
+However, there are other ways of accessing a value stored in memory than via the variable name. One such way is by providing its *location in memory* &ndash; otherwise known as its [memory address](https://en.wikipedia.org/wiki/Memory_address) (or simply *address*). 
 
-A pointer is a variable that does not store a normal value, but instead stores the memory address of another variable.
+To understand what this means, think of memory as a very large 1-dimensional array of numbers (stored as individual 8-bit integers (aka [bytes](https://en.wikipedia.org/wiki/Byte)). A variable of type `int` (typically) takes up 32 bits, or 4 bytes, and could be stored anywhere in memory. The *address* of our `int` variable is the integer *index* in the memory array where we can find the first byte of our 4-byte integer (this can be a very large number, given how much memory modern computers have access to!). To illustrate:
+```
+                 address of x = 13487234 (for example)
+MEMORY:                     ↓
+... d641b172e0747349e94e6fbd000a6915ca4990b2f8cbc1e205813aba0ead50ec761b ...
+                           ╰────╯
+                            x=10  (the decimal value 10 = 000a in hexadecimal)
+```
+
+**A [pointer](https://en.wikipedia.org/wiki/Pointer_%28computer_programming%29) is a special type of variable that stores the memory address of another variable.**
+
+In the example above, we could declare a pointer to `x`, which would hold the value 13487234 (the memory address of `x`).
 
 In other words:
 
- -	A normal variable holds data (e.g., 10, 3.14, ‘A’):is a **box containing a value.**
- - 	A pointer holds the location where data is stored: is a note containing directions to **where a value is stored.** 
+- A normal variable is the *name* we have given to a memory location holding a value of some known type (e.g. `int`).
+- A pointer is a special variable that stores the *address of a memory location* where data is stored: it tells us *where* a value is stored. 
 
-Just like ordinary variables, pointer variables still have an associated type: for example, a variable may have the type ‘pointer to an int’, or ‘pointer to a char’. Pointers are defined by putting a * symbol before the variable name in the variable declaration.
+Just like ordinary variables, pointer variables still have an associated type: for example, a variable may have the type ‘pointer to an int’, or ‘pointer to a char’. Pointers are defined by putting the `*` symbol after the variable type in the variable declaration.
 
 For example, the following are all valid pointer declarations:
 ```cpp
-int *p1 , *p2; // pointers to 'int ' values
-char *cp; // pointer to a 'char ' value
+int* p1;    // <- pointer to an 'int' value
+char* cp;   // <- pointer to a 'char' value
 ```
->[NOTE!] Just declaring a pointer variable does not mean that it points to a valid value in memory - first you must initialise it to point to something!
+> [!NOTE]
+> You will come across different way of declaring pointers in terms of where the space is placed. To illustrate, both of these are equivalent:
+> ```cpp
+> int* p;
+> int *p;
+> ```
+> The first version emphasises that the *type* of variable `p` is 'pointer to `int`'. The second version emphasises that `p` is a pointer, and dereferences to an `int`. You will find both in common use, and both versions are treated identically by the compiler. 
+>
+> There is however one important aspect to bear in mind when declaring multiple variables in the same statement. To illustrate:
+> ```cpp
+> int* p1, p2;   // <- declares p1 as a pointer, but p2 as a regular 'int'!
+> int *p1, *p2;  // <- p1 & p2 are both pointers to 'int' 
+> ```
+> In this case, the placement of the space and the asterisk definitely does matter! For this reason, many style guides require variables to be declared on separate lines (e.g. [Google's C++ style guide](https://google.github.io/styleguide/cppguide.html#Pointer_and_Reference_Expressions)):
+> ```cpp
+> int* p1;
+> int* p2;
+> ```
+
+
+> [!IMPORTANT] 
+> Just declaring a pointer variable does not mean that it points to a valid value in memory - you must first initialise it to point to an existing, valid memory location!
+
 ```cpp
-int* p1; 
+int* p1;    // <- uninitialised: could point to any memory location, valid or not!
 int val = 1000;
-p1 = &val ;
+p1 = &val;  // <- p1 is now set to the address of the variable val
 ```
 
-The & symbol means ‘the address of’, so now the p1 variable points to an area of memory which holds the int value 1000. It is sometimes useful to visualise this relationship using a pointer diagram 
+In this context, the `&` symbol is the [address-of operator](https://www.geeksforgeeks.org/cpp/cpp-pointer-operators/). This returns the memory address of its operand. Therefore, the `p1` variable now points to (contains the address of) the memory location of the variable we have named `val`, which holds an `int` set to the value 1000. It is sometimes useful to visualise this relationship using a pointer diagram:
 
 ![Pointer diagram](assets/pointer.png)
 
-The pointer contains the address of a variable, to access the value stored in that variable we use the **deference operator** * 
+To access the value stored at the memory address provided by a pointer, we can use the [deference operator](https://www.geeksforgeeks.org/cpp/cpp-pointer-operators/), `*`. To illustrate:
 ```cpp
-int x = 10;
-int* p = &x;
-std::cout << *p;   // prints 10
-std::cout<< p;     // prints the address of x e.g., 0x7ffeee6ea53c
+int x = 10;       // <- x is now the name of a memory location containing an 'int' with value 10
+int* p = &x;      // <- p is now a pointer to an 'int', set to the address of x
+std::cout << *p;  // <- dereferencing p provides the value stored at memory address p: prints 10
+std::cout<< p;    // <- the raw value of p is the address of x: prints e.g., 0x7ffeee6ea53c
 ```
 
+- `p` → *where* is the data (an offset into the memory array)
+- `*p` → *what* is the data (require knowing the *type* of the data stored at address `p`)
+
+
+> [!NOTE]
+> Different operators have different meanings in different contexts, which can quickly become very confusing! Hopefully with a bit of practice, you will quickly become familiar with this. In the meantime, as a quick summary:
+> 
+> **The ampersand `&`**:
+> - when used in declarations, declares a reference to the specified type:
+>   ```cpp
+>   int x = 10;
+>   int& v = x;  // <- v is a reference to the variable x (an alias for the variable x)
+>   ```
+> - when used as a prefix for another variable, returns the address of that variable:
+>   ```cpp
+>   int x = 10;
+>   std::cout << &x;  // <- prints out the memory address of x (not the value 10!)
+>   ```
+> - when used as a binary operator between two variables, this is the [bitwise AND operator](https://www.geeksforgeeks.org/cpp/cpp-bitwise-operators/) (which you should not need to know about on this course):
+>   ```cpp
+>   int x = 10, y = 20;
+>   std::cout << x&y;  // <- prints out the result of the bitwise AND operation between x & y
+>   ```
+> - when doubled up and used as a binary operator between two variables, this is the [logical AND operator](https://www.geeksforgeeks.org/dsa/logical-and-operator-in-programming/):
+>   ```cpp
+>   int x = 10, y = 20;
+>   std::cout << ( x == 10 ) && ( y == 20 );  // <- prints out true/false depending on tests performed
+>   ```
+> **The asterisk `*`**:
+> - when used in declarations, declares a pointer to the specified type:
+>   ```cpp
+>   int x = 10;
+>   int* v = &x;  // <- v is a pointer to 'int', initialised to the address of x
+>   ```
+> - when used as a prefix for another variable (assumed to be a pointer!), returns the value of the variable at that memory location:
+>   ```cpp
+>   int x = 10;
+>   int* p = &x;
+>   std::cout << *p;  // <- prints out the value stored at memory address p
+>   ```
+> - when used as a binary operator between two variables, this is the multiplication operator:
+>   ```cpp
+>   int x = 10, y = 20;
+>   std::cout << x*y;  // <- prints out the result of x×y = 200;
+>   ```
+> The above will hopefully clear up most of the confusion... If in doubt, it can be useful to use brackets to avoid any ambiguity. For example:
+> ```cpp
+> int x = 10, y = 20;
+> int* p = &y;
+> std::cout << x * (*p);   // <- prints out the result of multiplying x by the value stored at p
+> ```
+
+## Exercises
+
+
+
+<br>
  
-> - p → where is the data
-> - *p → what is the data
- 
-▶️ Exercise Write a C++ program that:
-  1.	Declare an integer variable x and assign it a value.
-  2.	Declare a pointer p that stores the address of x.
-  3.	Print: the value of x, the address stored in p, the value obtained by dereferencing p
+> ▶️ Exercise Write a C++ program that:
+> 1.	Declare an integer variable x and assign it a value.
+> 2.	Declare a pointer p that stores the address of x.
+> 3.	Print: the value of x, the address stored in p, the value obtained by dereferencing p
+> 
+> *[🔍 check your answer](_Solutions-2B#Use of pointers)*
 
-*[🔍 check your answer](_Solutions-2B#Use of pointers)*
+<br>
 
-## From Pointers to Array 
+## From pointers to arrays
 
-Now that we understand what pointers are, we can introduce the relation between arrays and pointers. Up to now, we have treated arrays as collections of elements stored in contiguous memory. But there is a subtle detail in how C++ treats array:
+Now that we understand what pointers are, we can introduce the relationship between arrays and pointers. Up to now, we have treated arrays as collections of elements stored in contiguous memory. But there is a subtle detail in how C++ treats arrays :
 
->Arrays are implemented by the C++ compiler using pointers. This means that the name of an array is (almost always) the address to the first element of the array. The other elements are in contiguous memory spaces following the first element.
+> Arrays are implemented by the C++ compiler using pointers. This means that the name of an array is (almost always) the address to the first element of the array. The other elements are in contiguous memory spaces following the first element.
 
 If I declare an array of int as:
 
