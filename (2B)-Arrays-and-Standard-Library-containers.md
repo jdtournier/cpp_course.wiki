@@ -6,7 +6,7 @@ To solve programming problems, it is rarely sufficient to use simple variables t
 A C-style array is a data structure used to store a sequence of values of the same type inside a contiguous block of memory. The values are commonly referred to as *elements*. 
 
 > [!NOTE]
-> While these types of arrays are not recommended in modern C++, you will most likely encounter them in existing code, which is why we will introduce them on this course. In your own code, please use the more modern alternatives that we will introduce latter in this session.
+> While these types of arrays are not recommended in modern C++, you will most likely encounter them in existing code, which is why we will introduce them on this course. In your own code, please use the more modern alternatives that we will introduce later in this session.
 
 ## Declaring an array
 
@@ -33,7 +33,7 @@ Defining an array in C++ does not mean that its elements are initialised: for pl
 
 ## Array Size 
 
-A key limitation of C-style arrays is that their size must be known at compile time. In other words, **the compiler must know the number of elements in advance.** These are therefore referred to a *fixed sized arrays*.
+A key limitation of C-style arrays is that their size must be known at compile time. In other words, **the compiler must know the number of elements in advance.** These are therefore referred to as *fixed sized arrays*.
 
 ✅ Valid:
 ```cpp
@@ -55,7 +55,7 @@ Arrays can be initialized in several ways:
 
 1. **Initialization at declaration**
 
-    The iniatial values can be listed inside braces {} when the array is declared:
+    The initial values can be listed inside braces (`{}`) when the array is declared:
 
     ```cpp
     int primes[5] = {2, 3, 5, 7, 11};
@@ -125,7 +125,7 @@ are examples of buffer overflow and underflow respectively. As mentioned above, 
 
 ## Looping over arrays
 
-Program often need to process every element in an array, which is typically done using a [loop]((1B)-Variables,-data-types,-and-control-flow#looping-statements). Among all loop types, the [`for` loop]((1B)-Variables,-data-types,-and-control-flow#the-for-loop) is the most common and convenient when working with arrays.
+Programs often need to process every element in an array, which is typically done using a [loop]((1B)-Variables,-data-types,-and-control-flow#looping-statements). Among all loop types, the [`for` loop]((1B)-Variables,-data-types,-and-control-flow#the-for-loop) is the most common and convenient when working with arrays.
 
 When using a regular `for` loop, it is common to declare an index variable (often called simply `i` or `n`), and increment that variable for each iteration of the loop, until the index reaches the end of the array. For example:
 ```cpp
@@ -171,25 +171,22 @@ However, in many cases we also need to know the index itself (i.e. the position 
 
 ## Exercises
 
-<BR>
+<br>
 
-> ▶️ Exercise
-> Write a C++ program that:
-> - Declares an array of 9 integers.
-> - Initialises it using a braced initializer list with numbers {1..9}.
-> - Uses a for loop to print each element and its index.
-> - Uses a range-based for loop to compute and print the sum of all elements.
+> ▶️ Write a C++ program that:
+> 1. declares an array of 9 integers,
+> 2. initialises it using a braced initializer list with numbers {1..9},
+> 3. uses a `for` loop to print each element and its index,
+> 4. uses a range-based `for` loop to compute and print the sum of all elements.
 >
 > *[🔍 check your answer](_Solutions-2B#Use_of_1D_Arrays)*
 >
-<BR>
+<br>
 
-
-**TODO:** add something about passing a C-style array to a function, since this is what we may end up using for argument parsing in session 3B.
 
 ## Multi-dimensional arrays
 
-In addition to one-dimensional arrays, C++ allows us to create [multidimensional C-style arrays](https://www.geeksforgeeks.org/c/multidimensional-arrays-in-c/), which are useful for representing data arranged in rows and columns (2D), or even higher-dimensional structures. The most common case is the two-dimensional array, which you can think of as a table or matrix.
+In addition to one-dimensional arrays, we can create [multidimensional C-style arrays](https://www.geeksforgeeks.org/c/multidimensional-arrays-in-c/), which are useful for representing data arranged in rows and columns (2D), or even higher-dimensional structures. The most common case is the two-dimensional array, which you can think of as a table or matrix.
 
 ### Declaring a 2D array
 
@@ -204,14 +201,14 @@ Row 1: [][][][]
 Row 2: [][][][]
 ```
 > [!NOTE]
-> As with 1D arrays, the dimensions need to be known at compile time
+> As with 1D arrays, the dimensions need to be known at compile time.
 
 ### Initializing a 2D array
 
 We can use the same notation used for 1D Array and provide the values within nested braces such as:
 ```cpp
 int matrix[2][3] = {
-  {1, 2, 3}
+  {1, 2, 3},
   {4, 5, 6}
 };
 ```
@@ -245,13 +242,13 @@ int matrix[][3] = {1, 2, 3, 4, 5, 6};
 
 ### Accessing Elements
 
-Elements of multidimensional arrays can be accessed using the subscript operators, but this time we need two them: one to specify the row and the other to specify the column:
+Elements of multidimensional arrays can also be accessed using the subscript operator, but this time we need two of them: one to specify the row and the other to specify the column:
 
 ```cpp
 matrix[0][1] = 10;          // <- assign the value 10 to the element in row 0, column 1
 int number= matrix[2][0];   // <- assign the value at row 2, column 0 to the variable number  
 ```
-We have the same index rules as with 1D array:
+We have the same index rules as with 1D arrays:
 - Rows go from 0 to *Nrows*-1
 - Columns go from 0 to *Ncolumns* - 1
 - Accessing outside these ranges leads to [undefined behaviour](https://www.geeksforgeeks.org/cpp/undefined-behavior-c-cpp/) (see above).
@@ -279,7 +276,7 @@ Output:
 4 5 6
 ```
 
-Range-based loops also work, since a multidimensional array is an array of arrays. Here, the `auto` keyword comes in handy:
+Range-based `for` loops also work, since a multidimensional array is an array of arrays. Here, the `auto` keyword comes in handy:
 
 ```cpp
 for (auto& row : matrix) {     // <- loop over rows
@@ -293,7 +290,7 @@ The outer loop iterates over all the rows of the `matrix`: the element `matrix[0
 ```cpp
 for (auto& row : matrix)
 ```
-we iterate *once per row*, not once per element as was the case for the 1D array. That means `row` is itself an array (of 3 `int` elements), and we can use another `for` loop to access each individual integer.
+we iterate *once per row*, not once per element as was the case for the 1D array. That means `row` is itself an array (of 3 `int` elements), and we can use another *inner* `for` loop to access each individual integer.
 
 > [!NOTE]
 > You may have noticed the use of the ampersand (`&`) after the `auto` keyword in the above example. This is used to signal that `row` should be a *reference* to the corresponding element, rather than a *copy*. This is more efficient as it avoids needless copies of the entire row of data (and is also necessary in this case due to the idiosyncrasies of C-style arrays...). 
@@ -310,17 +307,19 @@ we iterate *once per row*, not once per element as was the case for the 1D array
 
 
 
-## Exercises
 
-> ▶️ Exercise Write a C++ program that:
-> 
-> 1.	Declares a 3×3 array of integers.
-> 2.	Initializes it with values from 1 to 9.
-> 3.	Uses nested for loops to print the matrix in a 3×3 layout.
-> 4.	Computes the sum and the average of all elements using a range-based for loop.
-> 5.	Prints the average and sum on the terminal.
+<br>
+
+> ▶️ Write a C++ program that:
+> 1. declares a 3×3 array of integers,
+> 2. initializes it with values from 1 to 9,
+> 3. uses nested `for` loops to print the matrix in a 3×3 layout,
+> 4. computes the sum and the average of all elements using a range-based `for` loop,
+> 5. prints the average and sum on the terminal.
 > 
 > *[🔍 check your answer](_Solutions-2B#Use of 2D Arrays)*
+
+<br>
 
 ## Pointers
 
@@ -348,7 +347,7 @@ In the example above, we could declare a pointer to `x`, which would hold the va
 In other words:
 
 - A normal variable is the *name* we have given to a memory location holding a value of some known type (e.g. `int`).
-- A pointer is a special variable that stores the *address of a memory location* where data is stored: it tells us *where* a value is stored. 
+- A pointer is a special variable that stores the *address* of a memory location holding a value of some known type.
 
 Just like ordinary variables, pointer variables still have an associated type: for example, a variable may have the type ‘pointer to an int’, or ‘pointer to a char’. Pointers are defined by putting the `*` symbol after the variable type in the variable declaration.
 
@@ -370,7 +369,7 @@ char* cp;   // <- pointer to a 'char' value
 > int* p1, p2;   // <- declares p1 as a pointer, but p2 as a regular 'int'!
 > int *p1, *p2;  // <- p1 & p2 are both pointers to 'int' 
 > ```
-> In this case, the placement of the space and the asterisk definitely does matter! For this reason, many style guides require variables to be declared on separate lines (e.g. [Google's C++ style guide](https://google.github.io/styleguide/cppguide.html#Pointer_and_Reference_Expressions)):
+> In this case, the placement of the space and the asterisk definitely does matter! For this reason, many style guides require pointers to be declared on separate lines (e.g. [Google's C++ style guide](https://google.github.io/styleguide/cppguide.html#Pointer_and_Reference_Expressions)):
 > ```cpp
 > int* p1;
 > int* p2;
@@ -430,7 +429,7 @@ std::cout<< p;    // <- the raw value of p is the address of x: prints e.g., 0x7
 > - when used in declarations, declares a pointer to the specified type:
 >   ```cpp
 >   int x = 10;
->   int* v = &x;  // <- v is a pointer to 'int', initialised to the address of x
+>   int* p = &x;  // <- p is a pointer to 'int', initialised to the address of x
 >   ```
 > - when used as a prefix for another variable (assumed to be a pointer!), returns the value of the variable at that memory location:
 >   ```cpp
@@ -456,10 +455,10 @@ std::cout<< p;    // <- the raw value of p is the address of x: prints e.g., 0x7
 
 <br>
  
-> ▶️ Exercise Write a C++ program that:
-> 1.	Declare an integer variable x and assign it a value.
-> 2.	Declare a pointer p that stores the address of x.
-> 3.	Print: the value of x, the address stored in p, the value obtained by dereferencing p
+> ▶️ Write a C++ program that:
+> 1. declares an integer variable x and assign it a value.
+> 2. declares a pointer `p` that stores the address of `x`.
+> 3. prints the value of `x`, the address stored in `p`, and the value obtained by dereferencing `p`
 > 
 > *[🔍 check your answer](_Solutions-2B#Use of pointers)*
 
@@ -467,294 +466,336 @@ std::cout<< p;    // <- the raw value of p is the address of x: prints e.g., 0x7
 
 ## From pointers to arrays
 
-Now that we understand what pointers are, we can introduce the relationship between arrays and pointers. Up to now, we have treated arrays as collections of elements stored in contiguous memory. But there is a subtle detail in how C++ treats arrays :
+Now that we understand what pointers are, we can introduce the relationship between arrays and pointers. Up to now, we have treated arrays as collections of elements stored in contiguous memory. But there is a subtle detail in how C & C++ treat arrays: the variable that we use to represent an array is actually implemented as a *pointer*, holding the memory address of the first element of the array. Each of the remaining elements is understand to be located at the next contiguous memory locations after the preceding element.
 
-> Arrays are implemented by the C++ compiler using pointers. This means that the name of an array is (almost always) the address to the first element of the array. The other elements are in contiguous memory spaces following the first element.
-
-If I declare an array of int as:
-
+To illustrate, if we declare an array of `int` as:
 ```cpp
-int values[4] = {1,2,3,4}
+int values[4] = {1, 2, 3, 4};
 ```
-*values* represent the address of the first element => *values* is equal to *&values[0]*
+The variable `values` represent our array, but is implemented as a *pointer* holding the address of the first element: `values` is equal to `&values[0]`.
 
-So the following two lines print the same address:
+The following two lines will therefore print the same memory address:
 ```cpp
 std::cout << values << std::endl;
 std::cout << &values[0] << std::endl;
 ```
 
-Let's create the following 1D and 2D arrays
+Let's create the following 1D and 2D arrays:
 
 ```cpp
-int p1[3] = {1000 , 500 , 750};
-int p2 [2][3] = {{1000 ,500 ,750} ,{100 ,200 ,300}};
+int p1[3] = {1000, 500, 750};
+int p2[2][3] = { {1000, 500, 750}, {100, 200, 300} };
 ```
 
-The array variable p1 (which is in fact a pointer to an int) points to the area of memory containing the first element, the second and third elements are contained in the areas of memory immediately following this as show in figure 2a. The same concept is applied for 2-D arrays pointers (see figure 2b). This is the reason why the C++ compiler needs to know the sizes of higherdimensional arrays at compile-time: from looking at Figure 2b alone we
-wouldn’t know if p2 was a 2×3 array or a 3×2 array (or indeed a 1-D array of 6 elements). Therefore, this information needs to be specified in the array declaration, and will be remembered by the compiler so that it can access the array elements correctly.
+The array variable `p1` (which is in fact a *pointer* to an `int`) holds the memory address of the first element, the second and third elements are contained at memory locations immediately following this, as shown in (a) in the figure below. The same concept is applied for 2-D arrays pointers (see (b) in the figure below). This is the reason why the compiler needs to know the sizes of higher-dimensional arrays at compile-time: from looking at Figure 2b alone we wouldn’t know if `p2` was a 2×3 array or a 3×2 array (or indeed a 1-D array of 6 elements). Therefore, this information needs to be specified in the array declaration, and will be remembered by the compiler so that it can access the array elements correctly.
 
 ![Pointer diagram](assets/array&pointers.png)
-Figure 2
 
-By using pointer arithmetic, we have another way of accessing arrays:
+### Pointer arithmetic
 
+The fact that C-style arrays are implemented using pointers provides us with another way to access array elements: using [pointer arithmetic](https://www.geeksforgeeks.org/c/pointer-arithmetics-in-c-with-examples/). Since pointers are essentially integer values (an *offset* or *index* into the vast 1D array of memory), we can perform numerical operations on them. However, when operating on *pointers*, a special set of rules apply: we can only add to or subtract from a pointer, or compare two pointers. Furthermore, when adding to a pointer, the size of the data type being pointed to will be taken into account. 
+
+For example, if we have a C-style array of `int`, we can take a pointer to it:
 ```cpp
-cout<< *p1       //prints 1000
-cout<<*(p1+1)    //prints 500
-cout<<*(p1+2).   // prints 750 
+int array [5];
+int* p = array;
 ```
+We can then *increment* the pointer:
+```cpp
+p++;
+```
+If we print out the memory address before and after incrementing, we would see that the value of `p` has increased by 4. This is because an `int` is (typically) a 32-bit variable, which takes up 4 bytes in memory. Since the compiler knows that `p` is a pointer to `int`, and the size of an `int` is known, it is understood that incrementing the pointer by 1 means 'move the pointer along to the next `int`': in other words, shift the address by 4 bytes.
 
-In general *(arrayName + i) is the same as arrayName[i]
+If we had instead used an array of `short int` and taken a pointer to it, incrementing that pointer would only increase the value in the pointer by 2 (since a `short int` is (typically) a 16-bit, 2-byte variable):
+```cpp
+short int array [5];
+short int* p = array;
+p++;    // p now points a memory location 2 bytes along from array
+```
+Similarly, if using an array of type `double`, incrementing the pointer would increase its value by 8 bytes (`double` is typically a 64-bit, 8-byte variable). 
+
+Since the array variable is itself implemented as a pointer, this means that we can write:
+```cpp
+int p1[3] = {1000, 500, 750};
+std::cout << *p1 << "\n";       //prints 1000: equivalent to p1[0]
+std::cout << *(p1+1) << "\n";   //prints 500: equivalent to p1[1]
+std::cout << *(p1+2) << "\n";   // prints 750 : equivalent to p1[2]
+```
+As you can see, `*(arrayName+i)` is equivalent to `arrayName[i]` &ndash; though in most cases, the subscript notation is far more expressive!
+
+Adding some integer *n* to a pointer allows us to access the *n*th element of the underlying array (assuming the pointer did refer to an array!), regardless of the size of each element. This only works because the type of the pointer specifies not only that it is a pointer (a memory location), but also what *type* (and therefore what *size*) of data are stored at that location. 
+
+> [!WARNING]
+> Pointer arithmetic is a very powerful tool, but also very difficult to handle! In modern C++, its use is considered unsafe and best avoided. There are typically cleaner and safer ways to achieve the same effect.
 
 
-## Passing Arrays to Functions: 
+## Passing arrays to functions: 
 
 Arrays can be passed as arguments to functions, just like any other variable. However, all array arguments to functions are treated as pass-by-reference. The reason for this is that arrays are in fact pointers.
 
->[NOTE!] When you pass an array to a function, you are not passing the entire array, only the address of its first element.
+> [!NOTE] 
+> When you pass an array to a function, you are not passing the entire array, only the memory address of (pointer to) its first element.
 
 The syntax for passing array arguments to functions is:
 
 ```cpp
-void func (int x[]) {...}
+void func (int x[]);
 ```
-or 
-
+or:
 ```cpp
-The syntax for passing array arguments to functions is:
-1 void func (int x[][3]) {...}
+void func (int x[][3]);
 ```
 
->[NOTE!] For 1-D arrays we don’t need to specify the array size when defining the function header but for 2-D arrays we do need to specify at least the second array dimension. 
+> [!NOTE] 
+> For 1-D arrays we don’t need to specify the array size in the function declaration, but for 2-D arrays we do need to specify at least the second array dimension. 
 
 As an example: 
 ```cpp
 #include <iostream>
 
-void printArray(int arr[], int size) {
+void printArray (int arr[], int size) 
+{
     for (int i = 0; i < size; ++i) {
         std::cout << arr[i] << " ";
     }
     std::cout << std::endl;
 }
 
-int main() {
+int main() 
+{
     int values[5] = {1, 2, 3, 4, 5};
     printArray(values, 5);   // only the address of values[0] is passed
 }
 ```
-Because the array decays into a pointer when passed to a function:
- - The pointer knows only where the array starts,
- - But not how long it is,
- - Nor how much memory belongs to it.
-
->[NOTE!]
->Calling sizeof inside the function will not help: 
->```cpp
->void printArray(int arr[]) {
->    std::cout << sizeof(arr);     // prints 8 on a 64-bit system
->}
->```
->*arr* is converted to a pointer so this prints the size of the a pointer and not the size of the original array!
-
-➡️ We must always pass the size explicitly to the function.
+Because [the array decays into a pointer](https://www.geeksforgeeks.org/cpp/array-decay-in-c/) when passed to a function, the function can only know where the array starts, but not its *size*, or where it ends. Therefore, when passing a C-style array to a function, we should also pass the *size* of the array:
 ```cpp
-void printArray(int arr[],int arraySize) {
+void printArray (int arr[], int arraySize) 
+{
     ...     
 }
 ```
-**Modifying the Array in a Function**
-Because the function receives a pointer to the array’s first element, any change to arr[i] inside the function modifies the original array.
-Example 
 
+### Modifying the array in a function
+
+Because the function receives a pointer to the array’s first element, any change to `arr[i]` inside the function modifies the original array. For example:
 ```cpp
-void increment(int arr[], int size) {
+void increment (int arr[], int size) 
+{
     for (int i = 0; i < size; ++i) {
-        arr[i] += 1;
+        arr[i]++;
     }
 }
 
 int main() {
     int nums[3] = {10, 20, 30};
-    increment(nums, 3);
+    increment (nums, 3);
 
     // nums is now {11, 21, 31}
 }
 ```
-▶️ Exercise Write a C++ function that computes the average of a 5x4 matrix of doubles   
-*[🔍 check your answer](_Solutions-2B#Use of matrix)*
+
+<br>
+
+> ▶️ Write a C++ function that computes the average of a 5x4 matrix of type `double`.
+>
+> *[🔍 check your answer](_Solutions-2B#Use of matrix)*
+
+<br>
 
 
-## Limitations of C-Style array
+## C-style strings
 
-**Fixed size limitation:** Once a C-style array is declared, its size cannot be changed.**
+So far, we have been dealing mostly with numeric data types. However, programs also need to interact with text. At heart, text can be represented as an array of *characters*, and this is indeed how all programming languages handle textual data. In programming, the data structure that holds a piece of text is called a [string](https://en.wikipedia.org/wiki/String_%28computer_science%29).
 
-  >- The size must be known at compile time
-  >- You cannot add or remove elements
-  >- You cannot resize the array during execution
+In C, a string is stored using a C-style array holding elements of type of `char`; a `char` is an 8-bit, 1-byte integer. Each number in the array corresponds to a distinct letter or character, according to the specific [character encoding](https://en.wikipedia.org/wiki/Character_encoding) used by the operating system. To keep things simple, you can typically assume that text is encoded using [ASCII](https://en.wikipedia.org/wiki/ASCII) &ndash; though things can get much more complicated when catering for multiple nationalities given the additional characters not included in the basic ASCII set (e.g. characters with accents, or from different alphabets). 
 
-**Lacks of bound checking:** C-style arrays do not perform any boundary checks. 
+For example, the letter `A` is encoded in ASCII as the number 65, while the lowercase equivalent is the number 97. Perhaps counterintuitively, the character for the number `0` is encoded as 48. Punctuation and other non-printing characters also feature in the encoding: `.` is 46, space (` `) is 32, and newline (`\n`) is 12 (refer to [the complete ASCII encoding](https://www.ascii-code.com/) for details). 
+
+The examples below show different ways to specify how the string "Hello" would be encoded as a C-style string, all producing the same result:
+```
+char str[] = { 72, 101, 108, 108, 111, 0 };      // <- null-terminated - see below
+char str[] = { 'H', 'e', 'l', 'l', 'o', '\0' };  // <- single characters can be provided within single quotes
+char* str = "Hello";     // <- using a pointer to 'char', which is equivalent
+```
+
+> [!NOTE]
+> Note the use of single quotes (`'`) to specify a single character (of type `char`). This is called a [character literal](https://www.geeksforgeeks.org/cpp/multi-character-literal-in-c-cpp/): the compiler will substitute the letter provided with its ASCII encoding. Hence, writing `'H'` is equivalent to writing the number 72 (its ASCII code). You can only use single quotes to provide a single character.
+> 
+> In contrast, double quote (`"`) are used to specify a [string literal](https://www.geeksforgeeks.org/c/strings-in-c/) (see below): a full string or sequence of characters. These are fundamentally different types: one is a single `char`, while the other is an array of `char`. 
+
+Since strings consist of arrays of characters, they are represented in C as C-style arrays of `char` &ndash; though with a few key differences. As before, a C-style array is effectively a pointer, and this is also true for C-style strings. But since strings are used so widely, there must be a mechanism to determine their size. The original developers of the C language decided to handle this by using the ASCII code 0 (the null character) as the end of string delimiter: a string is a therefore a null-terminated array of `char`. 
+
+> [!NOTE]
+> The decision to use a null-terminated array to represent strings has caused all types of issues and security problems &ndash; prompting some to refer to this decision as [the most expensive one-byte mistake](https://cacm.acm.org/practice/the-most-expensive-one-byte-mistake/). Nonetheless, this is how C represents strings, and since C++ is a superset of C, you need to know about this!
+
+Since strings are arrays of `char`, you will often encounter code that makes extensive use of pointers to `char`. Indeed, when writing a [string literal](https://www.geeksforgeeks.org/c/strings-in-c/), its type is understood by the compiler to be `char*`:
+```cpp
+char str[] = "some text";    // <- here, "some text" is a string literal
+const char* p = "safer using const";  // <- since you can't modify a string literal, it's safer to declare it const!
+```
+
+Given its somewhat unusual representation, the C language provides a number of functions to handle strings (some of which are [considered unsafe](https://www.geeksforgeeks.org/c/why-strcpy-and-strncpy-are-not-safe-to-use/) and have been the cause of many bugs and expensive security hacks). Thankfully, C++ provides a different way to handle strings: the `std::string` class (see below). We will therefore not cover C-style strings in any more depth, other than to alert you to their existence in case you come across them elsewhere. 
+
+
+## Limitations of C-Style arrays
+
+### Fixed size limitation
+
+Once a C-style array is declared, its size cannot be changed.
+- The size must be known at compile time
+- You cannot add or remove elements
+- You cannot resize the array during execution
+
+### Lack of bounds checking
+
+C-style arrays do not perform any bound checks.
 ```cpp
 int myArray[10];
-myArray[100] = 5;   // ❌ Compiles, but is WRONG
+myArray[100] = 5;   // ❌ compiles, but is WRONG
 ```  
-Accessing `myArray[100]` it is allowed by the compiler but the program accesses memory that does not belong to the array so it leads to undefined behavior/crashes (a major
-  security vulnerability) runtime.
+Accessing `myArray[100]` is allowed by the compiler but the program accesses memory that does not belong to the array. This leads to [undefined behavior](https://en.wikipedia.org/wiki/Undefined_behavior)/crashes (a major security vulnerability) at runtime.
 
-**➡️ This is one of the most dangerous aspects of C-style arrays.**
+> [!IMPORTANT]
+> This is one of the most dangerous aspects of C-style arrays.
 
-## Modern C++ Alternatives:
-  - **std::vector:** It is  is the standard dynamic and resizable container in modern C++  for general use.
-  - **std::array:** is a modern, safer alternative for fixed-size arrays that provides bounds checking and modern interface features. 
+## Modern C++ Alternatives
 
-
-
-So far, we have worked mainly with 
-While these are fundamental, modern C++ provides a rich set of higher-level data structures designed to make programs safer, clearer, and easier to maintain.
+- **`std::vector`:** this is the standard dynamic and resizable container in modern C++ for general use.
+- **`std::array`:** this is the modern, safer alternative for fixed-size arrays.
 
 These data structures are part of the Standard Template Library (STL).
 
+
+
+
 # STL Containers
 
-So far, we have worked mainly with basic data types (int, float, char, etc.) and C-style arrays.
+So far, we have worked mainly with basic data types (int, float, char, etc.) and C-style arrays. While these are fundamental, modern C++ provides a rich set of higher-level data structures designed to make programs safer, clearer, and easier to maintain.
 
-While these are fundamental, modern C++ provides a rich set of higher-level data structures designed to make programs safer, clearer, and easier to maintain.
+These data structures are available through the Standard Template Library (STL), which includes a set of containers that are extremely useful and very widely used. These include:
 
-These data structures through the Standard Template Library (STL), which includes a set of containers e extremely useful and very widely used. These include:
+- `std::vector<...>`: a *template class* used to hold a dymically-sized container of any other type.
+- `std::array<...>`: a *template class* used to hold a fixed-sized container of any other type.
+- `std::string`: a *class* to hold dymically-sized container of characters, used to represent *text*.
 
-- `std::vector<...>`: a *template class* used to hold a dymically-sized container of any other type
-
-- `std::array<...>` a *template class* used to hold a fixed-sized container of any other type
-- `std::string`: a *class* to hold dymically-sized container of characters, used to represent *text*
-
-We will cover *classes* and *templates* in more detail later in the course.
-For now, we will simply look at how to use them.
+> [!NOTE]
+> We will cover *classes* and *templates* in more detail later in the course. For now, we will simply look at how to use them.
 
 
 ## The `std::vector` class
 
-The `std::vector` class is used to store a *dymically-sized* array of items of
-some data type. Here, dynamically-sized means the size of the vector can be
-modified while the program is running (in contrast to *fixed-sized arrays*,
-whose size is set at compile time, and cannot be changed later while the
-program is running). 
+The `std::vector` class is used to store a *dymically-sized* array of items of some data type. Here, *dynamically-sized* means the size of the vector can be modified while the program is running (in contrast to *fixed-sized arrays*, whose size is set at compile time, and cannot be changed later while the program is running). 
 
-
-The `std::vector` class is part of the [C++ Standard Template
-Library](https://www.geeksforgeeks.org/the-c-standard-template-library-stl/)
-(STL), and is an example of a [template
-class](https://www.geeksforgeeks.org/cpp/templates-cpp/): it is a *generic*
-container, which can be used to contain other data types. 
+The `std::vector` class is part of the [C++ Standard Template Library](https://www.geeksforgeeks.org/the-c-standard-template-library-stl/) (STL), and is an example of a [template class](https://www.geeksforgeeks.org/cpp/templates-cpp/): it is a *generic* container, which can be used to contain other data types. 
 
 To use it, we need to *include* the `<vector>` header file:
 ```cpp
 #include <vector>
 ```
-The other main difference is the way the class is *declared*. In particular, we
-need to specify the *type* of the elements to be stored in the vector within
-angled brackets (`<>`):
-
-| code | description |
-|----|----|
-| `std::vector<int> ivec;` | Declare an empty vector of `int` |
-| `std::vector<float> fvec;` | Declare an empty vector of `float` |
-| `std::vector<std::string> svec (10);` | Declare a vector of `std::string`, with 10 elements |
-| `std::vector<int> ivec (20, 0);` | Declare a vector of `int` of size 20, all initialised to zero |
-
+The other main difference is the way the class is *declared*. In particular, we need to specify the *type* of the elements to be stored in the vector within angled brackets (`<>`). For example:
+```cpp
+std::vector<int> ivec;          // <- declare an empty vector of elements of type 'int'
+std::vector<float> fvec;        // <- declare an empty vector of elements of type 'float'
+std::vector<std::string> svec;  // <- declare an empty vector of elements of type 'std::string'
+```
 The *contained* data type is part of the type of a `std::vector`:
-- `std::vector` itself is not a type &ndash; you cannot create a variable of type
-  `std::vector`.
+- `std::vector` itself is not a type &ndash; you cannot create a variable of type `std::vector`.
 - `std::vector<float>` is a proper data type.
 
-We will learn more about templates (much) later in the course.
-
-Below some examples of how to declare and use a vector
-
+We can also state the initial size of the vector when declaring it:
 ```cpp
-std::vector<float> vec (10, 0.0); // Creates a vector named 'vec' 
-                                  // containing 10 elements,
-                                  // each initialised to the value 0.0f
-int n = vec.size();               // Return the the number of elements
-                                  // in the vector and assign it to n  (here, n = 10)
-
-if (vec.empty()) ... // Checks whether the vector is empty (i.e. contains zero elements)
-float val = vec[3]; // Assigns the the element at index 3 (fourth element) to 'val'
-
-
-vec[2] = 5; // Assigns 5 to the element at index 2 (third element)
-
-vec.clear();  // Removes all elements from the vector
-              // After this call, vec.size() == 0
+// declare a vector containing 10 elements of type 'std::string':
+std::vector<std::string> svec (10);
 ```
->[NOTE!] 
-> Access via vec[i] does not perform bounds checking.
-> Safer access can be achieved using **vec.at(i)**, which throws an exception if i is out of range.
-
-To loop over all elements (e.g. to print each element)
-
+If necessary, we can also specify the initial value for all the elements:
 ```cpp
-for (int i=0; i<vec.size(); i++)
-  std::cout<<vec[i]<<' ';
-std::cout<<endl;
+// declare a vector containing 8 elements of type 'double', each initialised to 0:
+std::vector<double> dvec (8, 0.0);  
+```
+We can also initialise a `std::vector` using an initialiser list:
+```cpp
+// declare a vector containing 3 elements of type 'float' initialised to the respective values shown:
+std::vector<float> data = { 1.34, 3.32, -0.23 };
 ```
 
-[NOTE!] When you declare a vector such as : 
+
+
+We can query the size of the vector (the number of elements) using the `size()` method:
+```cpp
+int n = vec.size();
+```
+We can check whether the vector is empty (i.e. contains zero elements):
+```cpp
+if (vec.empty()) ...
+```
+As with C-style arrays, we can access any element using the [subscript operator](https://learn.microsoft.com/en-us/cpp/cpp/subscript-operator): 
+```cpp
+float val = vec[3]; // <- assigns the value of the element at index 3 (fourth element) to the variable 'val'
+vec[2] = 5;         // <- assigns the value 5 to the element at index 2 (third element)
+```
+
+We can remove all elements from the vector. After this call, `vec.size()` is 0:
+```cpp
+vec.clear();
+```
+
+> [!NOTE] 
+> Access via `vec[i]` does not (by default) perform bounds checking. Safer access can be achieved using `vec.at(i)`, which throws an exception if `i` is out of range.
+
+We can loop over all elements (e.g. to print each element):
+```cpp
+for (int i = 0; i < vec.size(); i++)
+  std::cout << vec[i] << ' ';
+std::cout << "\n";
+```
+
+> [!NOTE] 
+> When you declare a vector *without* specifying its size, for example: 
+> ```cpp
+> std::vector<int> vec;
+> ```
+> This declaration creates an empty vector:
+> - no elements are stored
+> - no memory is allocated for the elements
+> - `vec.size()` returns 0
+> - `vec.empty()` returns true
+> 
+> **Attempting to access elements at this point (e.g. vec[0]) results in [undefined behaviour](https://en.wikipedia.org/wiki/Undefined_behavior).**
+
+
+To add new elements to a vector, we can use [the `push_back()` method](https://www.geeksforgeeks.org/cpp/vector-push-back-cpp-stl/) which *appends* the given value to the end of the vector, making the vector *grow* in size by one element as a consequence: 
 ```cpp
 std::vector<int> vec;
+
+vec.push_back (1);
+vec.push_back (6);
+vec.push_back (10);
+
+// vec now has size 3:
+std::cout << "vec now has size " << vec.size() << "\n";
 ```
-**The size of vec is 0**
 
-This declaration creates an empty vector:
-- No elements are stored
-- No memory is allocated for elements
-- vec.size() returns 0
-- vec.empty() returns true
-
-**Attempting to access elements at this point (e.g. vec[0]) results in undefined behaviour.**
-
-
-To add new elements to a vector, we can use [the `push_back()` method](https://www.geeksforgeeks.org/cpp/vector-push-back-cpp-stl/) which  *appends* the given value to the end of the vector, making the vector *grow*
-  in size by one element as a consequence: 
-  ```cpp
-  std::vector<int> vec;
-
-  vec.push_back (1);
-  vec.push_back (6);
-  vec.push_back (10);
-
-  // vec now has size 3:
-  std::cout << "vec now has size " << vec.size() << "\n";
-  ```
-
-In addition to adding elements with push_back(), std::vector provides methods to remove elements: 
-[The `pop_back()` method](https://www.geeksforgeeks.org/cpp/vector-pop-back-in-cpp-stl/)
-  removes the last element, shrinking the vector by one.
-
+In addition to adding elements with `push_back()`, `std::vector` provides methods to remove elements: [the `pop_back()` method](https://www.geeksforgeeks.org/cpp/vector-pop-back-in-cpp-stl/) removes the last element, shrinking the vector by one.
 ```cpp
 std::vector<int> v = {1, 2, 3};
 v.pop_back();   // removes the value 3
 ```
 
-After this operation:
-- the size of the vector is reduced by one
-- the remaining elements keep their relative order
+> [!IMPORTANT]
+> Calling pop_back() on an empty vector results in [undefined behaviour](https://en.wikipedia.org/wiki/Undefined_behavior).
+>
+> Always check whether the vector is empty using the [`empty()` method](https://www.geeksforgeeks.org/cpp/vector-empty-in-cpp-stl/) before accessing or removing elements.
 
->[NOTE!] Important: calling pop_back() on an empty vector results in undefined behaviour.
-Always check whether the vector is empty using the [The `empty()` method](https://www.geeksforgeeks.org/cpp/vector-empty-in-cpp-stl/) before accessing or removing elements.
+The [`resize()` method](https://www.geeksforgeeks.org/cpp/vector-resize-c-stl/) can be used to grow or shrink the vector to the desired size, optionally setting any newly-added elements to the value specified:
+```cpp
+std::vector<int> vec = { 3, 6, 9, 12, 15 };
 
-[The `resize()` method](https://www.geeksforgeeks.org/cpp/vector-resize-c-stl/)
-  can be used to grow or shrink the vector to the desired size, optionally
-  setting any newly-added elements to the value specified:
-  ```cpp
-  std::vector<int> vec = { 3, 6, 9, 12, 15 };
+vec.resize (3);
+// vec now contains { 3, 6, 9 }
 
-  vec.resize (3);
-  // vec now contains { 3, 6, 9 }
-
-  vec.resize (6, 4);
-  // vec now contains { 3, 6, 9, 4, 4, 4 }
-  ```
+vec.resize (6, 4);
+// vec now contains { 3, 6, 9, 4, 4, 4 }
+```
 
 <br>
 
@@ -762,32 +803,33 @@ Always check whether the vector is empty using the [The `empty()` method](https:
 
 *[🔍 check your answer](_Solutions-2B#Vector example)*
 
-### Passing a std::vector to a function
+<br>
 
-A std::vector is a C++ object. When passing it to a function, it can be passed:
-- **By value** → makes a full copy (expensive) (e.g., `void print (vector<int> vec)`)
-- **By reference** → no copy, allows modification (e.g., `void print (vector<int>& vec)`)
-- **By const reference** → no copy, read-only access (recommended when not modifying) (e.g., `void print (const vector<int>& vec)`)
 
-**Best practice** → Pass vectors by const reference unless the function needs to modify them.
+### Passing a `std::vector` to a function
 
-> ▶️ Write a function that returns the mean value of a std::vector<int>, and a main() function that declares a vector of four integers initialised to {1, 2, 3, 4}, computes the mean, and prints the result.
+A `std::vector` is a C++ object. When passing it to a function, it can be passed:
+- **by value** → makes a full copy (expensive) (e.g., `void print (vector<int> vec);`)
+- **by reference** → no copy, allows modification (e.g., `void print (vector<int>& vec);`)
+- **by `const` reference** → no copy, read-only access (e.g., `void print (const vector<int>& vec);`) &ndash; recommended when not modifying.
 
-*[🔍 check your answer](_Solutions-2B#Vector as paramter)*
+**Best practice** → pass vectors by `const` reference unless the function needs to modify them.
 
 <br>
 
-Look online for further details about the `std::vector` class
-([cppreference](https://en.cppreference.com/w/cpp/container/vector),
-[cplusplus](https://cplusplus.com/reference/vector/vector/),
-[GeeksForGeeks](https://www.geeksforgeeks.org/vector-in-cpp-stl/), ...)
+> ▶️ Write a function that returns the mean value of a std::vector<int>, and a main() function that declares a vector of four integers initialised to {1, 2, 3, 4}, computes the mean, and prints the result.
+> 
+> *[🔍 check your answer](_Solutions-2B#Vector as paramter)*
+
+<br>
+
+Look online for further details about the `std::vector` class ([cppreference](https://en.cppreference.com/w/cpp/container/vector), [cplusplus](https://cplusplus.com/reference/vector/vector/), [GeeksForGeeks](https://www.geeksforgeeks.org/vector-in-cpp-stl/), ...)
 
 
 
 ## The `std::array` class 
 
-The `std::array` class is part of the C++ Standard Template Library (STL)  and is used to store a *fixed-size* array of items of the some data type. 
-Like std::vector, it is a template class, but, unlike `std::vector`, the size of a `std::array` must be known at compile time and cannot be changed while the program is running.
+The `std::array` class is part of the C++ Standard Template Library (STL)  and is used to store a *fixed-size* array of items of the some data type. Like `std::vector`, it is a *template* class, but, unlike `std::vector`, the size of a `std::array` must be known at compile time and cannot be changed while the program is running.
 
 In this sense, `std::array` plays a role similar to C-style arrays, but with important advantages: it is a proper C++ object and provides a safer and more modern interface.
 
@@ -796,57 +838,49 @@ To use it, we need to include the <array> header file:
 ```cpp
 #include <array>
 ```
-When declaring a std::array, we must specify two template parameters:
-- the type of the elements
-- the number of elements (the size)
-
+When declaring a `std::array`, we must specify two *template parameters*: the *type* of the elements, and the *number* of elements (the size). For example:
 ```cpp
-std::array<type, size>
+std::array<int,5> iArr;     // <- declares an array of 5 'int' (uninitialised)
+std::array<float,10> fArr;  // <- declares an array of 10 'float' (uninitialised)
+```
+As for the `std::vector` class, we can initialise the `std::array` contents using an initialiser list:
+```cpp
+std::array<int,4> myArr = {1, 2, 3, 4}; 
 ```
 
-**Declaring a std::array
+Key differences from `std::vector` include:
+- the size is fixed at compile time,
+- the size cannot be changed,
+- no `push_back()`, `pop_back()`, or `resize()` methods can be used.
 
-```cpp
-std::array<int, 5> iArr;  //Declare an array of 5 int (uninitialised)
+However, `std::array` still knows its own size through `myArray.size()`, and supports bounds-checked access using the `myArr.at(i)` method to access the elements.
 
-std::array<float, 10> fArr;  //Declare an array of 10 float (uninitialised)
-
-std::array<int, 4> myArr = {1, 2, 3, 4}; //Declare and initialise an array of integers
-```
-
-Key differences from `std::vector`:
-- The size is fixed at compile time
-- The size cannot be changed
-- No push_back(), pop_back(), or resize() methods can be applied
-
-However, `std::array` still:
-- Knows its own size through `myArray.size()`
-- Supports bounds-checked access using `myArr.at(i)` method to access the elements 
-
->[NOTE!]`arr.empty(`) always returns false, unlike `std::vector`, a std::array is never empty (unless its size is 0, which is rarely useful).
+> [!NOTE]
+> `arr.empty(`) always returns false: unlike `std::vector`, a std::array is never empty (unless its size is 0, which is rarely useful!).
 
 Like `std::vector`, `std::array` is a C++ object and can be passed to a function by value, by reference, or by const reference.
 
+<br>
+
 > ▶️ Write a function that computes and returns the max value of a
 std::array<int, 5>. In main(), declare a std::array<int, 5> initialised to {1, 2, 3, 4, 5}, call the function, and print the result.
+> 
+> *[🔍 check your answer](_Solutions-2B#Vector as paramter)*
 
-*[🔍 check your answer](_Solutions-2B#Vector as paramter)*
+<br>
 
 ## The range-based `for` loop
 
-Iterating over *containers* (such as a `std::vector` or `std::array`) is such a common operation that modern C++ introduced a simpler and safer way to do this: the [range-based for loop](https://www.geeksforgeeks.org/range-based-loop-c/), which looks something like this:
-
+The range-based `for` loop (introduced previously) is perfectly suited to iterating over STL containers (such as a `std::vector` or `std::array`). To recap, this is what it looks like: 
 ```cpp
 for (auto item : vec)
   statement;
 ```
-
 - the `for` keyword declares the start of the loop
 - `vec` is the *container* (e.g. a `std::vector`) whose elements we wish to iterate over
 - `item` is the variable that will contain a *copy* of each element for processing within the loop
 - `auto` is a special keyword, requesting that the compiler *deduce* the type of `item` from the context. 
-  > 🎓 Technically, what we need to specify here is the
-  > *type* of `item`, but the `auto` keyword means we can leave it up to the compiler to work this out, based on the type of element stored in `vec`.
+  > 🎓 Technically, what we need to specify here is the *type* of `item`, but the `auto` keyword means we can leave it up to the compiler to work this out, based on the type of element stored in `vec`.
 - `statement` is the code to execute for each iteration (for each element in `vec`)
 
 In the example below, we iterate over the contents of `vec`, and print out each element on its own line:
@@ -872,22 +906,26 @@ This little program will produce the output:
 31
 ```
 
-This form of looping is not only cleaner, it is also more *expressive* (it's more obvious that we are iterating over the container) and *safer* (less chance of us making mistakes with the bounds checks, etc). The recommendation is to always use a range-based `for` loop where appropriate, and only use a standard `for` loop in the (rare) cases where a range-based `for` loop can't be used (for example, if you need access to the *index* of each element within the loop, as we did in the previous example).
+This form of looping is not only cleaner, it is also more *expressive* (it's more obvious that we are iterating over the container) and *safer* (less chance of us making mistakes with the bounds checks, etc). The recommendation is to always use a range-based `for` loop where appropriate, and only use a standard `for` loop in the (rare) cases where a range-based `for` loop can't be used (for example, if you need access to the *index* of each element within the loop).
 
-> ▶️ Write the following functions
->- A function that prompts the user to enter the size of the >vector and each element. Stores the values in a vector, and returns it.
->- A function that takes a vector of integers as input and returns the product of its elements.
->- A function that takes a vector of integers as input and returns the index of the minimum element in the vector.
->
->Write a main() function that creates the vector using the input function,	calls the two functions above and	prints the product of the elements and the index of the minimum value.
->
->**Use the appropriate form of for loop depending on the task.**
+<br>
 
-*[🔍 check your answer](_Solutions-2B#Loop for Vector)*
+> ▶️ Write the following functions:
+> - A function that prompts the user to enter the size of the vector and each element, then stores the values in a vector, and returns it.
+> - A function that takes a vector of integers as input and returns the product of its elements.
+> - A function that takes a vector of integers as input and returns the index of the minimum element in the vector.
+>
+> Write a `main()` function that creates the vector using the input function, calls the other two functions above, and prints the product of the elements and the index of the minimum value.
+>
+> **Use the appropriate form of the `for` loop depending on the task.**
+>
+> *[🔍 check your answer](_Solutions-2B#Loop for Vector)*
+
+<br>
 
 ## The `std::string` class
 
-So far, we have worked mainly with basic data types and containers such as `std::vector` and `std::array`. When dealing with textual data, however, C++ provides a dedicated and much safer container: `std::string`.
+So far, we have worked mainly with numeric data types and container. When dealing with textual data, however, C++ provides a dedicated and much safer container: `std::string`.
 
 A `std::string` represents a sequence of characters whose size can change dynamically while the program is running. Unlike C-style strings (char[]), `std::string` automatically manages memory and keeps track of its own length, making it far easier and safer to use.
 
