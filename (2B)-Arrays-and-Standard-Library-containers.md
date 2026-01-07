@@ -100,7 +100,7 @@ int number = myIntArray[1];   // assign the value stored in myIntArray[1] to the
 > [!IMPORTANT] 
 > **C++ does not perform automatic bounds checking.**
 > 
-> Accessing elements outside the valid index range leads to [undefined behaviour](https://www.geeksforgeeks.org/cpp/undefined-behavior-c-cpp/) and often causes runtime errors and crashes. This is called a [buffer overflow](https://en.wikipedia.org/wiki/Buffer_overflow), and can be a [serious security flaw](https://www.veracode.com/security/buffer-overflow/): indeed, buffer overflows are commonly exploited by hackers in computer attacks!
+> Accessing elements outside the valid index range leads to [undefined behaviour](https://www.geeksforgeeks.org/cpp/undefined-behavior-c-cpp/) and often causes runtime errors and crashes. This is called a [buffer overflow](https://en.wikipedia.org/wiki/Buffer_overflow), and can be a [serious security flaw](https://www.veracode.com/security/buffer-overflow/): indeed, buffer overflows are [commonly exploited by hackers in computer attacks](https://www.theregister.com/2023/06/29/cwe_top_25_2023/)!
 
 ### Zero-Based Indexing
 
@@ -621,7 +621,7 @@ char* str = "Hello";     // <- using a pointer to 'char', which is equivalent
 > [!NOTE]
 > Note the use of single quotes (`'`) to specify a single character (of type `char`). This is called a [character literal](https://www.geeksforgeeks.org/cpp/multi-character-literal-in-c-cpp/): the compiler will substitute the letter provided with its ASCII encoding. Hence, writing `'H'` is equivalent to writing the number 72 (its ASCII code). You can only use single quotes to provide a single character.
 > 
-> In contrast, double quote (`"`) are used to specify a [string literal](https://www.geeksforgeeks.org/c/strings-in-c/) (see below): a full string or sequence of characters. These are fundamentally different types: one is a single `char`, while the other is an array of `char`. 
+> In contrast, double quote (`"`) are used to specify a [string literal](https://www.geeksforgeeks.org/c/strings-in-c/) (see below): a full string or sequence of characters. These are fundamentally different types: one is a single `char`, while the other is an *array* of `char`. 
 
 Since strings consist of arrays of characters, they are represented in C as C-style arrays of `char` &ndash; though with a few key differences. As before, a C-style array is effectively a pointer, and this is also true for C-style strings. But since strings are used so widely, there must be a mechanism to determine their size. The original developers of the C language decided to handle this by using the ASCII code 0 (the null character) as the end of string delimiter: a string is a therefore a null-terminated array of `char`. 
 
@@ -662,6 +662,7 @@ Accessing `myArray[100]` is allowed by the compiler but the program accesses mem
 
 - **`std::vector`:** this is the standard dynamic and resizable container in modern C++ for general use.
 - **`std::array`:** this is the modern, safer alternative for fixed-size arrays.
+- **`std::string`:** this is the C++ way to handle strings.
 
 These data structures are part of the Standard Template Library (STL).
 
@@ -724,6 +725,23 @@ We can query the size of the vector (the number of elements) using the `size()` 
 ```cpp
 int n = vec.size();
 ```
+
+> [!NOTE]
+> **The dot operator**
+> 
+> In the previous example, you will have noticed the use of syntax of this form:
+> ```cpp
+> mesg.size();
+> ```
+> 
+> We are using the [*dot operator*](https://www.geeksforgeeks.org/dot-operator-in-cpp/), which provides direct access to members of an *object*. It takes this general form:
+> ```cpp
+> variable.member
+> ```
+> where `variable` is an *instance* of an object (a *class* or *struct* &ndash; we'll cover these later), and `member` is a variable or function that is a *member* of that object
+> 
+> We will cover this in detail in future sessions. For now, it is sufficient to think of the dot operator as a kind of possessive: `variable`'s `member` (or the `member` of `variable`). For example, `mesg.size()` is equivalent to: `mesg`'s `size()`
+
 We can check whether the vector is empty (i.e. contains zero elements):
 ```cpp
 if (vec.empty()) ...
@@ -927,7 +945,7 @@ This form of looping is not only cleaner, it is also more *expressive* (it's mor
 
 So far, we have worked mainly with numeric data types and container. When dealing with textual data, however, C++ provides a dedicated and much safer container: `std::string`.
 
-A `std::string` represents a sequence of characters whose size can change dynamically while the program is running. Unlike C-style strings (char[]), `std::string` automatically manages memory and keeps track of its own length, making it far easier and safer to use.
+A `std::string` is effectively a specialisation of the `std::vector` that contains elements of type `char`, with added functionality specifically to handle text. As such, many features of the `std::vector` class also apply to `std::string`. It represents a sequence of characters whose size can change dynamically while the program is running. Unlike C-style strings (`char*`), `std::string` automatically manages memory and keeps track of its own length, making it far easier and safer to use.
 
 To use this class, we need to *include* the `<string>` *header*:
 ```cpp
@@ -944,17 +962,18 @@ std::string mesg = "some text";
 std::string mesg ("some text");
 ```
 
+In the above, note that `"some text"` is provided as a C-style [string literal](https://www.geeksforgeeks.org/c/strings-in-c/) (see [C-style strings](#c-style-strings) above).
+
+
 <br>
 
-> ▶️ Write a program that declare a string called `name`. Initialise it to your
-> own name, then use it to print out the greeting `Hello NAME!` (substituting
-> NAME with your own name). 
+> ▶️ Write a program that declare a string called `name`. Initialise it to your own name, then use it to print out the greeting `Hello NAME!` (substituting NAME with your own name). 
+>
+> [🔍 check your answer](_Solutions-2B#String initialization)
 
-[🔍 check your answer](_Solutions-2B#String initialization)
 <br>
 
-We can retrieve the length of the string (as an integer), or check whether
-it is empty (zero-length):
+We can retrieve the length of the string (as an integer), or check whether it is empty (zero-length):
 ```cpp
 mesg.size();
 // or equivalently:
@@ -963,84 +982,30 @@ mesg.length();
 if (mesg.empty()) ...
 ```
 
-> [!NOTE]
-> **The dot operator**
-> 
-> In the previous example, you will have noticed the use of syntax of this form:
-> ```cpp
-> mesg.size();
-> ```
-> 
-> We are using the [*dot
-> operator*](https://www.geeksforgeeks.org/dot-operator-in-cpp/), which provides
-> direct access to members of an *object*. It takes this general form:
-> ```
-> variable.member
-> ```
-> where `variable` is an *instance* of an object (a *class* or *struct* &ndash;
-> we'll cover these later), and `member` is a variable or function that is a
-> *member* of that object
-> 
-> We will cover this in detail in future sessions. For now, it is sufficient to
-> think of the dot operator as a kind of possessive: `variable`'s `member` (or
-> the `member` of `variable`). For example, `mesg.size()` is equivalent to:
-> `mesg`'s `size()`
-
 <br>
 
-> ▶️ Write a program that declare a string called `name`. Set its value by
-> reading from the terminal (with a suitable prompt!), then use a single
-> `std::cout` line to print out a message of the form:
+> ▶️ Write a program that declare a string called `name`. Set its value by reading from the terminal (with a suitable prompt!), then use a single `std::cout` line to print out a message of the form:
 > ```
 > The word "INPUT" contains 5 characters.
 > ```
 > where `INPUT` was the string entered by the user.
+>
+> [🔍 check your answer](_Solutions-2B#String length)
 
 > [!TIP]
-> You may be wondering how to print out inverted commas `"`, given that this is
-> the symbol used to delimit the string. This is another case where the escape
-> `\` symbol comes in handy: you can use the *escape sequence* `\"` to print
-> out inverted commas *without* terminating the string. 
+> You may be wondering how to print out inverted commas `"`, given that this is the symbol used to delimit the string. This is another case where the escape `\` symbol comes in handy: you can use the *escape sequence* `\"` to print out inverted commas *without* terminating the string. 
 
-[🔍 check your answer](_Solutions-2B#String length)
 
 <br>
 
-We can retrieve a single character at index `n`:
+As with `std::vector`, we can access a single character at index `n`:
 ```cpp
-mesg[n];
-```
-> [!IMPORTANT]
-> **Array indexing**
->
-> Note that the first character in the string is at index `0`. This differs
-> from Matlab, where the first element is at index `1`. Starting at zero is how
-> arrays are indexed in many (if not most) programming languages.
->
-> This means that for a vector `vec` of size `N`:
-> - the first element is at `vec[0]`
-> - the last element is at `vec[N-1]` (or alternatively: `vec[vec.size()-1]`)
->
-> What happens if you use an index less than zero, or greater than `N-1`?
-> - there is [no bounds checking](https://www.geeksforgeeks.org/accessing-array-bounds-ccpp/) (by default) in C++!
-> - an *out-of-bounds access* leads to so-called [undefined behaviour](https://en.wikipedia.org/wiki/Undefined_behavior):
->   - the program may run fine with no visible side-effects
->   - the program may crash
->   - the program may run fine at that point, but crash later
->
-> An out-of-bounds access can be exploited by hackers, and is [the biggest
-> security risk in software](https://www.theregister.com/2023/06/29/cwe_top_25_2023/)!
-
-We can set the character at index `n` to the letter `a`:
-```cpp
+std::cout << mesg[n] << "\n";
 mesg[n] = 'a';
 ```
 
 > [!IMPORTANT]
-> Note the use of *single* inverted commas (`'`) to enclose single
-> characters, and *double* inverted commas (`"`) for full strings. 
-> This is important: single characters are of type `char`, while full strings are
-> *arrays* of `char`: they are fundamentally different types.
+> As mentioned previously, Note the use of *single* inverted commas (`'`) to enclose single characters, and *double* inverted commas (`"`) for full strings.  This is important: single characters are of type `char`, while full strings are *arrays* of `char`: they are fundamentally different types.
 
 We can assign a different set of text to the string, discarding previous contents:
 ```cpp
@@ -1053,7 +1018,7 @@ mesg += " World!"    // mesg now contain "Hello World!"
 ```
 or concatenate two strings together (this returns a new `std::string`):
 ```cpp
-mesg + " How are you?";
+std::string longer_str = mesg + " How are you?";
 
 // typical use case:
 std::cout << mesg + " How are you?\n";
@@ -1083,8 +1048,7 @@ auto n = mesg.find ("World");
 // note: this returns the special value 'std::string::npos' if no match found
 ```
 
-We can extract a substring from an existing `std::string` using [the `substr()`
-method](https://www.geeksforgeeks.org/cpp/substring-in-cpp/):
+We can extract a substring from an existing `std::string` using [the `substr()` method](https://www.geeksforgeeks.org/cpp/substring-in-cpp/):
 ```cpp
 std::string filename = "myfile.txt";
 std::cout << "substring of size 3 starting from 7th character is: \"" << filename.substr (7,3) << "\"\n";
@@ -1092,178 +1056,96 @@ std::cout << "substring of size 3 starting from 7th character is: \"" << filenam
 
 <br>
 
-> ▶️ Write a program to promt the user for a filename, then read the filename
-> from standard input into a `std::string`. Check whether the file ends with a
-> `.txt` extension, and print out the filename with the `.txt` suffix removed
-> (i.e. without the last 4 characters). 
-
-<br>
-
-[🔍 check your answer](_Solutions-2B#String example)
-
-The `std::string` class offers a lot more functionality than presented here.
-However, the information above should already provide you with the necessary
-tools to tackle most tasks. For full details, have a look online
-([cppreference](https://en.cppreference.com/w/cpp/string/basic_string),
-[cplusplus](https://cplusplus.com/reference/string/string/),
-[GeeksForGeeks](https://www.geeksforgeeks.org/strings-in-cpp/), ...)
-
-
-### Better string formatting: `std::format()`
-
-**TODO**
-
-
-## The `std::vector` class
-
-The `std::vector` class is used to store a *dymically-sized* array of items of
-some data type. Here, dynamically-sized means the size of the vector can be
-modified while the program is running (in contrast to *fixed-sized arrays*,
-whose size is set at compile time, and cannot be changed later while the
-program is running). It can be used in a similar way to the `std::string`
-class. 
-
-The `std::vector` class is part of the [C++ Standard Template
-Library](https://www.geeksforgeeks.org/the-c-standard-template-library-stl/)
-(STL), and is an example of a [template
-class](https://www.geeksforgeeks.org/cpp/templates-cpp/): it is a *generic*
-container, which can be used to contain other data types. 
-
-To use it, we need to *include* the `<vector>` header file:
-```cpp
-#include <vector>
-```
-The other main difference is the way the class is *declared*. In particular, we
-need to specify the *type* of the elements to be stored in the vector within
-angled brackets (`<>`):
-
-| code | description |
-|----|----|
-| `std::vector<int> ivec;` | Declare an empty vector of `int` |
-| `std::vector<float> fvec;` | Declare an empty vector of `float` |
-| `std::vector<std::string> svec (10);` | Declare a vector of `std::string`, with 10 elements |
-| `std::vector<int> ivec (20, 0);` | Declare a vector of `int` of size 20, all initialised to zero |
-
-The *contained* data type is part of the type of a `std::vector`:
-- `std::vector` itself is not a type &ndash; you cannot create a variable of type
-  `std::vector`.
-- `std::vector<float>` is a proper data type.
-
-We will learn more about templates (much) later in the course.
-
-
-Usage is otherwise similar to the `std::string` class:
-```cpp
-std::vector<float> vec (10, 0.0);
-int n = vec.size();
-if (vec.empty()) ...
-float val = vec[3];
-vec[2] = val;
-vec.clear();
-```
-
-The `std::vector` class does however have a few other methods that are
-important to know about:
-
-- [The `push_back()`
-  method](https://www.geeksforgeeks.org/cpp/vector-push-back-cpp-stl/)
-  *appends* the value provided to the end of the vector, making the vector *grow*
-  in size by one element as a consequence: i
-  ```cpp
-  std::vector<int> vec;
-
-  vec.push_back (1);
-  vec.push_back (6);
-  vec.push_back (10);
-
-  // vec now has size 3:
-  std::cout << "vec now has size " << vec.size() << "\n";
-  ```
-- [The `pop_back()` method](https://www.geeksforgeeks.org/cpp/vector-pop-back-in-cpp-stl/)
-  removes the last element, shrinking the vector by one.
-- [The `resize()` method](https://www.geeksforgeeks.org/cpp/vector-resize-c-stl/)
-  can be used to grow or shrink the vector to the desired size, optionally
-  setting any newly-added elements to the value specified:
-  ```cpp
-  std::vector<int> vec = { 3, 6, 9, 12, 15 };
-
-  vec.resize (3);
-  // vec now contains { 3, 6, 9 }
-
-  vec.resize (6, 4);
-  // vec now contains { 3, 6, 9, 4, 4, 4 }
-  ```
-
-<br>
-
-> ▶️ Modify your code (or create a new project) to declare a vector of `int`.
-> Promt the user to enter a series of 3 integers on the terminal. Read in these
-> values using `std::cin`, and *append* them to your vector using the
-> `push_back()` method. Your program should then report the number of elements
-> in the vector, their sum, and their product. 
+> ▶️ Write a program to prompt the user for a filename, then read the filename from standard input into a `std::string`. Check whether the file ends with a `.txt` extension, and print out the filename with the `.txt` suffix removed (i.e. without the last 4 characters). 
+>
+> [🔍 check your answer](_Solutions-2B#String example)
 
 <br>
 
 
-Look online for further details about the `std::vector` class
-([cppreference](https://en.cppreference.com/w/cpp/container/vector),
-[cplusplus](https://cplusplus.com/reference/vector/vector/),
-[GeeksForGeeks](https://www.geeksforgeeks.org/vector-in-cpp-stl/), ...)
+The `std::string` class offers a lot more functionality than presented here.  However, the information above should already provide you with the necessary tools to tackle most tasks. For full details, have a look online ([cppreference](https://en.cppreference.com/w/cpp/string/basic_string), [cplusplus](https://cplusplus.com/reference/string/string/), [GeeksForGeeks](https://www.geeksforgeeks.org/strings-in-cpp/), ...)
 
 
-### The range-based `for` loop
+### String formatting
 
-Iterating over *containers* (such as a `std::vector`) is such a common
-operation that modern C++ introduced a simpler and safer way to do this: the
-[range-based for loop](https://www.geeksforgeeks.org/range-based-loop-c/),
-which looks something like this:
-
+We often want to print formatted text to terminal, for example:
 ```cpp
-for (auto item : vec)
-  statement;
+std::cout << "The user \"" << username << "\" is not logged in\n";
 ```
-
-- the `for` keyword declares the start of the loop
-- `vec` is the *container* (e.g. a `std::vector`) whose elements we wish to iterate over
-- `item` is the variable that will contain a *copy* of each element for processing within the loop
-- `auto` is a special keyword, requesting that the compiler *deduce* the type
-  of `item` from the context. 
-  > 🎓 Technically, what we need to specify here is the
-  > *type* of `item`, but the `auto` keyword means we can leave it up to the
-  > compiler to work this out, based on the type of element stored in `vec`.
-- `statement` is the code to execute for each iteration (for each element in `vec`)
-
-In the example below, we iterate over the contents of `vec`, and print out each
-element on its own line:
+But sometimes, we only want to generate the string holding this entire message, *without* printing it to terminal. In this case, we can use the [concatenation operator](geeksforgeeks.org/cpp/string-concatenation-in-cpp/):
 ```cpp
-#include <iostream>
-#include <vector>
-
-int main ()
-{
-  std::vector<int> vec = { 8, -2, 31 };
-
-  for (auto x : vec)
-    std::cout << x << "\n";
-
-  return 0;
-}
+std::string message = "The user \"" + username + "\" is not logged in";
+```
+which we could (if necessary) then print on the terminal:
+```cpp
+std::cout << message << "\n";
 ```
 
-This little program will produce the output:
+But what if we want to print information that isn't already a string, for example:
+```cpp
+std::cout << "The file \"" << filename << "\" contains a " 
+    << nrows << "x" << ncolumns << "table of data\n";
 ```
-8
--2
-31
+where `nrows` and `ncolumns` are integers?
+
+We can still to this using the string concatenation operator, but we first need to convert the numeric information to its string representation, which can be done using [the `std::to_string()` function](https://www.geeksforgeeks.org/cpp/stdto_string-in-cpp/):
+```cpp
+std::string message = "The file \"" + filename + "\" contains a " 
+    + std::to_string(nrows) + "x" + std::to_string(ncolumns) + "table of data\n";
 ```
 
-This form of looping is not only cleaner, it is also more *expressive* (it's
-more obvious that we are iterating over the container) and *safer* (less
-chance of us making mistakes with the bounds checks, etc). The recommendation
-is to always use a range-based `for` loop where appropriate, and only use a
-standard `for` loop in the (rare) cases where a range-based `for` loop can't be
-used (for example, if you need access to the *index* of each element within the
-loop, as we did in the previous example).
+#### Better string formatting: `std::format()`
+
+While this will be sufficient for our needs in many cases, C++20 introduced a more expressive alternative, which you are encouraged to use in your own code when required: [the std::format() function](https://www.geeksforgeeks.org/cpp/cpp-20-std-format/). 
+
+To use it, we first need to *include* the `<format>` header:
+```cpp
+#include <format>
+```
+
+This is what the example above would look like using `std::format()`:
+```cpp
+auto message = std::format ("The file \"{}\" contains a {}x{} table of data\n",
+    filename, nrows, ncolumns);
+```
+As you can see, the first argument consists of the *format string*, which can include placeholders in braces (`{}`), followed by the values that we wish to insert into each placeholder in order.
+
+If required, we can provide additional options to customise the formatting more precisely within each placeholder. For example:
+```cpp
+double elapsed_time;
+double result;
+...
+auto report = std::format (
+    "The algorithm completed within {:.3f}s, with final result = {:.5f}",
+    elapsed_time, result);
+```
+which ensures the time is shown with 3 digits of precision, while the final result is shown with 5 digits of precision. 
+
+There are many more options to control formatting using `std::format`. Please refer to [the online documentation](https://en.cppreference.com/w/cpp/utility/format/spec.html) for details. 
+
+<br>
+
+> ▶️ Write a program to declare the following variables:
+> ```cpp
+> std::string name = "joe";
+> int age = 26;
+> float weight = 68.3;
+> double result = 0.02342;
+> ```
+> Then print the information formatted so that it looks like this:
+> ```cpp
+> Patient "joe" (age 26, weight 68.3kg): result = 0.02342
+> ```
+> Do this using:
+> - `std::cout` directly
+> - by forming a `std::string`, using the concatenation operator
+> - by forming a `std::string`, using the `std::format()` function
+>
+> [🔍 check your answer](_Solutions-2B#format-example)
+
+<br>
+
+
 
 # Introducing Basic STL Algorithms
 
