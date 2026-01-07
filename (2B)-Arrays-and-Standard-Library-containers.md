@@ -445,44 +445,314 @@ int main() {
     // nums is now {11, 21, 31}
 }
 ```
-▶️ Exercise Write a C++ function that computes the average of a 5x4 matrix 
+▶️ Exercise Write a C++ function that computes the average of a 5x4 matrix of doubles   
+*[🔍 check your answer](_Solutions-2B#Use of matrix)*
 
 
-## Limitations and Modern Alternatives (Best Practices)
+## Limitations of C-Style array
 
-- Fixed Size Limitation: Reiterate that the size cannot be changed after declaration.
-- Bounds Checking (Lack Thereof): This is critical: highlight that C-style
-  arrays offer no automatic boundary checks. Accessing `myArray[100]` for a
-  10-element array is possible and leads to undefined behavior/crashes (a major
-  security vulnerability).
-- Modern C++ Alternatives:
-  - std::vector: Introduce std::vector as the dynamic, resizable, safer container for general use.
-  - std::array: Introduce std::array as the modern, safer alternative for fixed-size arrays that provides bounds checking and modern interface features. 
+**Fixed size limitation:** Once a C-style array is declared, its size cannot be changed.**
 
-## Multidimensional Arrays
+  >- The size must be known at compile time
+  >- You cannot add or remove elements
+  >- You cannot resize the array during execution
 
-- 2D Arrays: Introduce 2D arrays as arrays of arrays (e.g., matrices).
-- Syntax: int matrix[3][4];
-- Access: Accessing elements with two indices: matrix[row][col].
-- Passing 2D Arrays: Explain the complexities of passing 2D arrays to functions, which usually requires specifying the column size
+**Lacks of bound checking:** C-style arrays do not perform any boundary checks. 
+```cpp
+int myArray[10];
+myArray[100] = 5;   // ❌ Compiles, but is WRONG
+```  
+Accessing `myArray[100]` it is allowed by the compiler but the program accesses memory that does not belong to the array so it leads to undefined behavior/crashes (a major
+  security vulnerability) runtime.
+
+**➡️ This is one of the most dangerous aspects of C-style arrays.**
+
+## Modern C++ Alternatives:
+  - **std::vector:** It is  is the standard dynamic and resizable container in modern C++  for general use.
+  - **std::array:** is a modern, safer alternative for fixed-size arrays that provides bounds checking and modern interface features. 
+
+
+
+So far, we have worked mainly with 
+While these are fundamental, modern C++ provides a rich set of higher-level data structures designed to make programs safer, clearer, and easier to maintain.
+
+These data structures are part of the Standard Template Library (STL).
 
 # STL Containers
 
-C++ provides many more data types than the basic ones introduced above. Two of
-these are extremely useful and very widely used, and it's a good idea to become
-familiar with them early on. These include:
+So far, we have worked mainly with basic data types (int, float, char, etc.) and C-style arrays.
 
-- `std::string`: a *class* to hold an array of characters, used to represent
-  *text*
+While these are fundamental, modern C++ provides a rich set of higher-level data structures designed to make programs safer, clearer, and easier to maintain.
 
-- `std::vector<...>`: a *template class* used to hold an array of any other
-  type
+These data structures through the Standard Template Library (STL), which includes a set of containers e extremely useful and very widely used. These include:
+
+- `std::vector<...>`: a *template class* used to hold a dymically-sized container of any other type
+
+- `std::array<...>` a *template class* used to hold a fixed-sized container of any other type
+- `std::string`: a *class* to hold dymically-sized container of characters, used to represent *text*
 
 We will cover *classes* and *templates* in more detail later in the course.
 For now, we will simply look at how to use them.
 
 
+## The `std::vector` class
+
+The `std::vector` class is used to store a *dymically-sized* array of items of
+some data type. Here, dynamically-sized means the size of the vector can be
+modified while the program is running (in contrast to *fixed-sized arrays*,
+whose size is set at compile time, and cannot be changed later while the
+program is running). 
+
+
+The `std::vector` class is part of the [C++ Standard Template
+Library](https://www.geeksforgeeks.org/the-c-standard-template-library-stl/)
+(STL), and is an example of a [template
+class](https://www.geeksforgeeks.org/cpp/templates-cpp/): it is a *generic*
+container, which can be used to contain other data types. 
+
+To use it, we need to *include* the `<vector>` header file:
+```cpp
+#include <vector>
+```
+The other main difference is the way the class is *declared*. In particular, we
+need to specify the *type* of the elements to be stored in the vector within
+angled brackets (`<>`):
+
+| code | description |
+|----|----|
+| `std::vector<int> ivec;` | Declare an empty vector of `int` |
+| `std::vector<float> fvec;` | Declare an empty vector of `float` |
+| `std::vector<std::string> svec (10);` | Declare a vector of `std::string`, with 10 elements |
+| `std::vector<int> ivec (20, 0);` | Declare a vector of `int` of size 20, all initialised to zero |
+
+The *contained* data type is part of the type of a `std::vector`:
+- `std::vector` itself is not a type &ndash; you cannot create a variable of type
+  `std::vector`.
+- `std::vector<float>` is a proper data type.
+
+We will learn more about templates (much) later in the course.
+
+Below some examples of how to declare and use a vector
+
+```cpp
+std::vector<float> vec (10, 0.0); // Creates a vector named 'vec' 
+                                  // containing 10 elements,
+                                  // each initialised to the value 0.0f
+int n = vec.size();               // Return the the number of elements
+                                  // in the vector and assign it to n  (here, n = 10)
+
+if (vec.empty()) ... // Checks whether the vector is empty (i.e. contains zero elements)
+float val = vec[3]; // Assigns the the element at index 3 (fourth element) to 'val'
+
+
+vec[2] = 5; // Assigns 5 to the element at index 2 (third element)
+
+vec.clear();  // Removes all elements from the vector
+              // After this call, vec.size() == 0
+```
+>[NOTE!] 
+> Access via vec[i] does not perform bounds checking.
+> Safer access can be achieved using **vec.at(i)**, which throws an exception if i is out of range.
+
+To loop over all elements (e.g. to print each element)
+
+```cpp
+for (int i=0; i<vec.size(); i++)
+  std::cout<<vec[i]<<' ';
+std::cout<<endl;
+```
+
+[NOTE!] When you declare a vector such as : 
+```cpp
+std::vector<int> vec;
+```
+**The size of vec is 0**
+
+This declaration creates an empty vector:
+- No elements are stored
+- No memory is allocated for elements
+- vec.size() returns 0
+- vec.empty() returns true
+
+**Attempting to access elements at this point (e.g. vec[0]) results in undefined behaviour.**
+
+
+To add new elements to a vector, we can use [the `push_back()` method](https://www.geeksforgeeks.org/cpp/vector-push-back-cpp-stl/) which  *appends* the given value to the end of the vector, making the vector *grow*
+  in size by one element as a consequence: 
+  ```cpp
+  std::vector<int> vec;
+
+  vec.push_back (1);
+  vec.push_back (6);
+  vec.push_back (10);
+
+  // vec now has size 3:
+  std::cout << "vec now has size " << vec.size() << "\n";
+  ```
+
+In addition to adding elements with push_back(), std::vector provides methods to remove elements: 
+[The `pop_back()` method](https://www.geeksforgeeks.org/cpp/vector-pop-back-in-cpp-stl/)
+  removes the last element, shrinking the vector by one.
+
+```cpp
+std::vector<int> v = {1, 2, 3};
+v.pop_back();   // removes the value 3
+```
+
+After this operation:
+- the size of the vector is reduced by one
+- the remaining elements keep their relative order
+
+>[NOTE!] Important: calling pop_back() on an empty vector results in undefined behaviour.
+Always check whether the vector is empty using the [The `empty()` method](https://www.geeksforgeeks.org/cpp/vector-empty-in-cpp-stl/) before accessing or removing elements.
+
+[The `resize()` method](https://www.geeksforgeeks.org/cpp/vector-resize-c-stl/)
+  can be used to grow or shrink the vector to the desired size, optionally
+  setting any newly-added elements to the value specified:
+  ```cpp
+  std::vector<int> vec = { 3, 6, 9, 12, 15 };
+
+  vec.resize (3);
+  // vec now contains { 3, 6, 9 }
+
+  vec.resize (6, 4);
+  // vec now contains { 3, 6, 9, 4, 4, 4 }
+  ```
+
+<br>
+
+> ▶️ Write a main that declare a vector of `int`, promt the user to enter a series of 3 integers on the terminal. Read in these values using `std::cin`, and *append* them to your vector using the `push_back()` method. Your program should then report the number of elements in the vector, their sum, and their product. 
+
+*[🔍 check your answer](_Solutions-2B#Vector example)*
+
+### Passing a std::vector to a function
+
+A std::vector is a C++ object. When passing it to a function, it can be passed:
+- **By value** → makes a full copy (expensive) (e.g., `void print (vector<int> vec)`)
+- **By reference** → no copy, allows modification (e.g., `void print (vector<int>& vec)`)
+- **By const reference** → no copy, read-only access (recommended when not modifying) (e.g., `void print (const vector<int>& vec)`)
+
+**Best practice** → Pass vectors by const reference unless the function needs to modify them.
+
+> ▶️ Write a function that returns the mean value of a std::vector<int>, and a main() function that declares a vector of four integers initialised to {1, 2, 3, 4}, computes the mean, and prints the result.
+
+*[🔍 check your answer](_Solutions-2B#Vector as paramter)*
+
+<br>
+
+Look online for further details about the `std::vector` class
+([cppreference](https://en.cppreference.com/w/cpp/container/vector),
+[cplusplus](https://cplusplus.com/reference/vector/vector/),
+[GeeksForGeeks](https://www.geeksforgeeks.org/vector-in-cpp-stl/), ...)
+
+
+
+## The `std::array` class 
+
+The `std::array` class is part of the C++ Standard Template Library (STL)  and is used to store a *fixed-size* array of items of the some data type. 
+Like std::vector, it is a template class, but, unlike `std::vector`, the size of a `std::array` must be known at compile time and cannot be changed while the program is running.
+
+In this sense, `std::array` plays a role similar to C-style arrays, but with important advantages: it is a proper C++ object and provides a safer and more modern interface.
+
+To use it, we need to include the <array> header file:
+
+```cpp
+#include <array>
+```
+When declaring a std::array, we must specify two template parameters:
+- the type of the elements
+- the number of elements (the size)
+
+```cpp
+std::array<type, size>
+```
+
+**Declaring a std::array
+
+```cpp
+std::array<int, 5> iArr;  //Declare an array of 5 int (uninitialised)
+
+std::array<float, 10> fArr;  //Declare an array of 10 float (uninitialised)
+
+std::array<int, 4> myArr = {1, 2, 3, 4}; //Declare and initialise an array of integers
+```
+
+Key differences from `std::vector`:
+- The size is fixed at compile time
+- The size cannot be changed
+- No push_back(), pop_back(), or resize() methods can be applied
+
+However, `std::array` still:
+- Knows its own size through `myArray.size()`
+- Supports bounds-checked access using `myArr.at(i)` method to access the elements 
+
+>[NOTE!]`arr.empty(`) always returns false, unlike `std::vector`, a std::array is never empty (unless its size is 0, which is rarely useful).
+
+Like `std::vector`, `std::array` is a C++ object and can be passed to a function by value, by reference, or by const reference.
+
+> ▶️ Write a function that computes and returns the max value of a
+std::array<int, 5>. In main(), declare a std::array<int, 5> initialised to {1, 2, 3, 4, 5}, call the function, and print the result.
+
+*[🔍 check your answer](_Solutions-2B#Vector as paramter)*
+
+## The range-based `for` loop
+
+Iterating over *containers* (such as a `std::vector` or `std::array`) is such a common operation that modern C++ introduced a simpler and safer way to do this: the [range-based for loop](https://www.geeksforgeeks.org/range-based-loop-c/), which looks something like this:
+
+```cpp
+for (auto item : vec)
+  statement;
+```
+
+- the `for` keyword declares the start of the loop
+- `vec` is the *container* (e.g. a `std::vector`) whose elements we wish to iterate over
+- `item` is the variable that will contain a *copy* of each element for processing within the loop
+- `auto` is a special keyword, requesting that the compiler *deduce* the type of `item` from the context. 
+  > 🎓 Technically, what we need to specify here is the
+  > *type* of `item`, but the `auto` keyword means we can leave it up to the compiler to work this out, based on the type of element stored in `vec`.
+- `statement` is the code to execute for each iteration (for each element in `vec`)
+
+In the example below, we iterate over the contents of `vec`, and print out each element on its own line:
+```cpp
+#include <iostream>
+#include <vector>
+
+int main ()
+{
+  std::vector<int> vec = { 8, -2, 31 };
+
+  for (auto x : vec)
+    std::cout << x << "\n";
+
+  return 0;
+}
+```
+
+This little program will produce the output:
+```
+8
+-2
+31
+```
+
+This form of looping is not only cleaner, it is also more *expressive* (it's more obvious that we are iterating over the container) and *safer* (less chance of us making mistakes with the bounds checks, etc). The recommendation is to always use a range-based `for` loop where appropriate, and only use a standard `for` loop in the (rare) cases where a range-based `for` loop can't be used (for example, if you need access to the *index* of each element within the loop, as we did in the previous example).
+
+> ▶️ Write the following functions
+>- A function that prompts the user to enter the size of the >vector and each element. Stores the values in a vector, and returns it.
+>- A function that takes a vector of integers as input and returns the product of its elements.
+>- A function that takes a vector of integers as input and returns the index of the minimum element in the vector.
+>
+>Write a main() function that creates the vector using the input function,	calls the two functions above and	prints the product of the elements and the index of the minimum value.
+>
+>**Use the appropriate form of for loop depending on the task.**
+
+*[🔍 check your answer](_Solutions-2B#Loop for Vector)*
+
 ## The `std::string` class
+
+So far, we have worked mainly with basic data types and containers such as `std::vector` and `std::array`. When dealing with textual data, however, C++ provides a dedicated and much safer container: `std::string`.
+
+A `std::string` represents a sequence of characters whose size can change dynamically while the program is running. Unlike C-style strings (char[]), `std::string` automatically manages memory and keeps track of its own length, making it far easier and safer to use.
 
 To use this class, we need to *include* the `<string>` *header*:
 ```cpp
@@ -501,10 +771,11 @@ std::string mesg ("some text");
 
 <br>
 
-> ▶️ Modify your code to declare a string called `name`. Initialise it to your
+> ▶️ Write a program that declare a string called `name`. Initialise it to your
 > own name, then use it to print out the greeting `Hello NAME!` (substituting
 > NAME with your own name). 
 
+[🔍 check your answer](_Solutions-2B#String initialization)
 <br>
 
 We can retrieve the length of the string (as an integer), or check whether
@@ -542,7 +813,7 @@ if (mesg.empty()) ...
 
 <br>
 
-> ▶️ Modify your code to declare a string called `name`. Set its value by
+> ▶️ Write a program that declare a string called `name`. Set its value by
 > reading from the terminal (with a suitable prompt!), then use a single
 > `std::cout` line to print out a message of the form:
 > ```
@@ -556,8 +827,9 @@ if (mesg.empty()) ...
 > `\` symbol comes in handy: you can use the *escape sequence* `\"` to print
 > out inverted commas *without* terminating the string. 
 
-<br>
+[🔍 check your answer](_Solutions-2B#String length)
 
+<br>
 
 We can retrieve a single character at index `n`:
 ```cpp
@@ -645,13 +917,14 @@ std::cout << "substring of size 3 starting from 7th character is: \"" << filenam
 
 <br>
 
-> ▶️ Modify your code to promt the user for a filename, then read the filename
+> ▶️ Write a program to promt the user for a filename, then read the filename
 > from standard input into a `std::string`. Check whether the file ends with a
 > `.txt` extension, and print out the filename with the `.txt` suffix removed
 > (i.e. without the last 4 characters). 
 
 <br>
 
+[🔍 check your answer](_Solutions-2B#String example)
 
 The `std::string` class offers a lot more functionality than presented here.
 However, the information above should already provide you with the necessary
@@ -817,65 +1090,149 @@ standard `for` loop in the (rare) cases where a range-based `for` loop can't be
 used (for example, if you need access to the *index* of each element within the
 loop, as we did in the previous example).
 
-
-
-## Passing containers as arguments to a function
-
-- pass by const reference revisited
-
-
 # Introducing Basic STL Algorithms
 
 ## The Philosophy of the STL
 
-- Separation of Concerns: Explain the core STL philosophy: containers store
-  data, algorithms operate on data, and iterators connect the two.
-- Generic Programming: Introduce the concept that algorithms are generic
-  (templates) and work on any container type that provides the required
-  interface (iterators).
+A central design principle of the C++ Standard Template Library (STL) is **separation of concerns**.
+Rather than combining data storage and operations into a single component, the STL clearly separates responsibilities into three distinct parts:
+- Containers -> to store the data
+- Algorithms -> to operate on the data
+- Iterators -> to connect Containers and Algorothms 
+
+### Containers: Store Data
+Containers are responsible only for storing and managing data.
+They decide:
+- how elements are stored in memory,
+- how memory is allocated and deallocated,
+- how elements are accessed.
+
+Examples include: `std::vector`, `std::array`, `std::list`, `std::string`
+
+Containers do not implement operations such as sorting, searching, or counting. Their responsiility is purely data storage and access.
+
+### Algorithms: Operate on Data
+Algorithms perform operations on sequences of elements, such as:
+- searching (std::find)
+- counting (std::count)
+- sorting (std::sort)
+
+Crucially, algorithms:
+- do not know which container they are operating on,
+- do not manage memory,
+- operate only on ranges of elements.
+
+This makes algorithms reusable and independent of the underlying data structure.
+
+### Iterators: Connect Containers and Algorithms
+
+Iterators act as the bridge between containers and algorithms. They:
+- provide a uniform way to access elements,
+- are smart pointers that allow algorithms to traverse container elements,
+- hide the container’s internal memory layout.
+
+As an example the following instruction sorts the elements of the container *v* from beginning to end, provided the container supports random-access iterators.
+
+```cpp
+std::sort(v.begin(), v.end());
+```
+
+Common random-access iterators: 
+- `begin()` and `end()` return pointers to the first and past the last elements of *v*.
+- `cbegin()` and `cend()`: they behave like begin() and end(), but do not allow modification of the elements.
+
+<br>
+
+>[NOTE!]The STL favours *generic programming*, enabling a small set of algorithms to work across many data structures. STL algorithms are implemented using templates, which means 
+>- algorithms are not tied to a specific container type
+>- the same algorithm can operate on different containers
+>- only a required interface must be provided
+
+ **Not all algorithms work with all containers, each algorithm specifies the type of iterators it requires (e.g. random-access, bidirectional).**
+
 - Efficiency and Reliability: Discuss that STL algorithms are highly optimized
   and battle-tested, making them safer and more efficient than writing custom
   loops for common tasks.
 
-## Iterators: The Bridge Between Containers and Algorithms
+## Efficiency and Reliability of STL Algorithms
+STL algorithms are designed to be:
+- Highly optimized: Implemented by experts and tuned for performance.
+- Battle-tested: Used and tested across millions of lines of production code.
+- Reliable: Carefully specified by the C++ standard and extensively validated.
+- Clear and expressive; Code states what is being done, not how.
 
-Iterators are crucial for the STL. They are the "interface" used by algorithms
-to access container elements.
-
-- Concept of an Iterator: Explain iterators as smart pointers that can traverse
-  a container.
-- Common Iterator Functions: Introduce `begin()` and `end()` member functions
-  provided by containers like `std::vector`.
-  - `begin()`: Points to the first element.
-  - `end()`: Points to one past the last element (the end sentinel).
-- Range-Based Loops (Review/Reinforcement): Connect iterators back to
-  range-based for loops (for (auto element : container)) as a simple syntax
-  that uses iterators internally.
-- `cbegin()` and `cend()`: Introduce constant iterators for read-only access.
+Use STL algorithms whenever a suitable one exists.
+They are safer, clearer, and typically more efficient than custom loops.
 
 ## Basic Non-Modifying Algorithms
+Non-modifying algorithms are STL algorithms that do not change the contents of a container or size.
+They examine elements, compute values, or search for information, but leave the original data unchanged.
 
-Start with algorithms that read data but do not change the container's contents
-or size.
+These algorithms are typically used to:
+	•	search for elements
+	•	count occurrences
+	•	test conditions
+	•	compute simple properties of a container
 
-- `std::for_each`: A simple algorithm to apply a function or lambda to every
-  element in a range.
-- `std::count` / `std::count_if`: Counting occurrences of a specific value or
-  elements matching a specific condition (predicate).
-- `std::find` / `std::find_if`: Locating the first occurrence of a value or an
-  element matching a condition, returning an iterator to that element or
-  `end()` if not found.
-- `std::all_of` / `std::any_of` / `std::none_of`: Checking if all, any, or none
-  of the elements in a range meet a certain condition.
+Examples (given a container *v*):
+- `std::count(v.begin(), v.end(), value)` : Counting occurrences of a specific value.
+- `std::find(v.begin(), v.end(), value)`: Locating the first occurrence of a value, returning an iterator to that element orcthe end iterator of the range (e.g. `v.end()`).
+` if not found.
+
+```cpp
+#include <algorithm>
+#include <vector>
+#include <iostream>
+
+int main()
+{
+    std::vector<int> v = {1, 2, 3, 2, 4, 2};
+
+    int n = std::count(v.begin(), v.end(), 2); //count the number of 2 in v
+    std::cout << "Number of 2s: " << n << std::endl;
+
+    auto it = std::find(v.begin(), v.end(), 8); //Searches for the first occurrence of 8.  
+    if (it != v.end()) {
+        std::cout << "Value found: " << *it << std::endl;
+    } else {
+        std::cout << "Value not found" << std::endl;
+    }
+}
+```
+<br>
+
+>▶️ Write a C++ program that declares an empty std::vector<int> and repeatedly prompts the user to enter integer values from the terminal. Input should continue until the user enters the character q, at which point input terminates.
+>
+>Once the input phase is complete, the program should count how many times the value 4 appears in the vector and print the result. Use an appropriate STL algorithm to perform this operation.
+>
+>Next, the program should search for the first occurrence of the value 7 in the vector. If the value is found, print both the value and its index within the vector; if it is not found, print an appropriate message indicating that the value does not occur in the vector.
+>
+>You should organise your program using functions where appropriate, pass vectors safely to functions, and use iterators to traverse the container.
+
+[🔍 check your answer](_Solutions-2B#Non Modifying Algorithms)
 
 ## Basic Modifying Algorithms
 
-Next, introduce algorithms that change the order or values of the elements
-within the container.
+Modifying algorithms are STL algorithms that change the contents or the order of elements in a container. Unlike non-modifying algorithms, these operations alter the data stored in the container.
+
+They
+- are commonly used to reorder elements (e.g. sorting, reversing), transform values, replace specific values. 
+- operate on a range of elements defined by iterators,
+- usually return void or an iterator,
+- require non-const iterators, since elements are changed.
+
+### std::sort`
+The foundational sorting algorithm for efficient ordering of
+elements, sorts the elements in a range into ascending order. 
+```cpp
+std::sort(v.begin(), v.end());
+```
+
 
 - `std::erase`: necessary to remove elements from a vector.
 - `std::sort`: The foundational sorting algorithm for efficient ordering of
   elements.
+
 - `std::reverse`: Reversing the order of elements in a range.
 - `std::transform`: Applying a function to every element and storing the result
   elsewhere (often in a different vector).
