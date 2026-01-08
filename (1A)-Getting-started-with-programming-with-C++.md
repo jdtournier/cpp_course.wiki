@@ -1,149 +1,66 @@
 # What is C++?
 
-C++ is a widely-used general-purpose programming language, ranked second on the
-[TIOBE programming community index](https://www.tiobe.com/tiobe-index/) (after
-[Python](https://www.python.org/)). It is used for high-performance and/or
-resource-constrained software, and can be used for a wide range of
-applications: embedded systems, operating systems, desktop applications,
-telecoms infrastructure, ...
+C++ is a widely-used general-purpose programming language, ranked second on the [TIOBE programming community index](https://www.tiobe.com/tiobe-index/) (after [Python](https://www.python.org/)). It is used for high-performance and/or resource-constrained software, and can be used for a wide range of applications: embedded systems, operating systems, desktop applications, telecoms infrastructure, ...
 
-C++ was first released in 1985 by Bjarne Stroustrup as an extension to the [C
-language](https://en.wikipedia.org/wiki/C_%28programming_language%29). It was
-first standardised by the [International Organization for Standardization
-(ISO)](https://www.iso.org/) in 1998, and there have been many versions of the
-standard since (bold denotes fundamental changes): - **C++98**, C++03, **C++11**, C++14, C++17, **C++20**, C++23, **C++26** (under development)
+C++ was first released in 1985 by Bjarne Stroustrup as an extension to the [C language](https://en.wikipedia.org/wiki/C_%28programming_language%29). It was first standardised by the [International Organization for Standardization (ISO)](https://www.iso.org/) in 1998, and there have been many versions of the standard since (bold denotes fundamental changes): **C++98**, C++03, **C++11**, C++14, C++17, **C++20**, C++23, **C++26** (under development).
 
 On this course, we will be using the **C++20 version of the standard**
 
 Specific features of C++:
 - It supports [Object-Oriented Programming (OOP)](https://www.geeksforgeeks.org/introduction-of-object-oriented-programming/), as well as [generic](https://www.geeksforgeeks.org/generics-in-c/) and [functional programming](https://www.geeksforgeeks.org/functional-programming-paradigm/)
-- It is a [compiled
-  language](https://www.geeksforgeeks.org/difference-between-compiled-and-interpreted-language/):
-  the code you write must be *compiled* to native [machine
-  instructions](https://www.geeksforgeeks.org/computer-organization-architecture/machine-instructions/)
-  before execution. This should in theory provides the highest performance,
-  avoiding the overhead of interpreting the instructions at runtime. It also
-  provides an opportunity to detect certain classes of errors at an earlier
-  stage, before any attempt is made at running the program. It also allows the
-  compiler to apply various optimisation techniques to produce more efficient
-  code. However, the compile cycle can be lengthy, slowing down the development
-  process.
-- It uses [static
-  typing](https://www.geeksforgeeks.org/type-systemsdynamic-typing-static-typing-duck-typing/):
-  data types are known and checked at compile-time, not runtime. This ensures
-  the code is well-defined and allows the compiler to catch many types of
-  errors at compile time, before even trying to run the code. It does however
-  require more discipline when writing the code. 
+- It is a [compiled language](https://www.geeksforgeeks.org/difference-between-compiled-and-interpreted-language/): the code you write must be *compiled* to native [machine instructions](https://www.geeksforgeeks.org/computer-organization-architecture/machine-instructions/) before execution. This should in theory provides the highest performance, avoiding the overhead of interpreting the instructions at runtime. It also provides an opportunity to detect certain classes of errors at an earlier stage, before any attempt is made at running the program. It also allows the compiler to apply various optimisation techniques to produce more efficient code. However, the compile cycle can be lengthy, slowing down the development process.
+- It uses [static typing](https://www.geeksforgeeks.org/type-systemsdynamic-typing-static-typing-duck-typing/): data types are known and checked at compile-time, not runtime. This ensures the code is well-defined and allows the compiler to catch many types of errors at compile time, before even trying to run the code. It does however require more discipline when writing the code. 
 
 
 ## What this course will *not* cover
 
-Bear in mind that this is an *introductory* course to C++ and Object-Oriented
-Programming. It is not possible to cover all of the many features, idioms,
-design patterns and other idiosyncracies of the language within a short 10 week
-course. This course will therefore only cover the basics of the language, and
-focus on the minimum required to write small but effective programs.
+Bear in mind that this is an *introductory* course to C++ and Object-Oriented Programming. It is not possible to cover all of the many features, idioms, design patterns and other idiosyncracies of the language within a short 10 week course. This course will therefore only cover the basics of the language, and focus on the minimum required to write small but effective programs.
 
-Of the topics *not* covered on this course, the most notable is manual memory
-management; this would be considered fundamental in many other courses.
-However, the general recommendation for modern C++ is to avoid manually
-managing your own memory if possible, given how easy it is to get it wrong and
-introduce potentially hard-to-find errors in your programs (which can often
-also have serious security implications!). Bear in mind that you may need to
-learn about this (and other topics) if you wish to become profficient in C++.
+Of the topics *not* covered on this course, the most notable is manual memory management; this would be considered fundamental in many other courses.  However, the general recommendation for modern C++ is to avoid manually managing your own memory if possible, given how easy it is to get it wrong and introduce potentially hard-to-find errors in your programs (which can often also have serious security implications!). Bear in mind that you may need to learn about this (and other topics) if you wish to become profficient in C++.
 
 
 # The development environment
 
 ## The IDE: integrated development environment
 
-Most programmers will use an [integrated development
-environment](https://www.geeksforgeeks.org/blogs/what-is-ide/) to write and
-test their code. Most IDEs provide an interface including an editor window,
-utilities for file management (including revision control), for compiling and
-running code, and for debugging, and access to a terminal, amongst many other
+Most programmers will use an [integrated development environment](https://www.geeksforgeeks.org/blogs/what-is-ide/) to write and test their code. Most IDEs provide an interface including an editor window, utilities for file management (including revision control), for compiling and running code, and for debugging, and access to a terminal, amongst many other
 features.
 
-There are many IDEs available, with some being more suited to
-different languages. On this course, we will use the popular [Visual Studio
-Code (VSCode)](https://code.visualstudio.com/) IDE. 
+There are many IDEs available, with some being more suited to different languages. On this course, we will use the popular [Visual Studio Code (VSCode)](https://code.visualstudio.com/) IDE. 
 
-Setting up your development environment can be tricky, and is often the biggest
-hurdle facing begginers. To avoid any issues around installation, we will use
-[GitHub](https://github.com/)'s online [CodeSpaces
-service](https://github.com/features/codespaces), which provides a running
-instance of VSCode hosted on the cloud, and accessible through any web browser.
-This means you will be able to log onto your own codespace from anywhere, and
-pick up where you left off, without having to set anything up on your own
-computer.
+Setting up your development environment can be tricky, and is often the biggest hurdle facing begginers. To avoid any issues around installation, we will use [GitHub](https://github.com/)'s online [CodeSpaces service](https://github.com/features/codespaces), which provides a running instance of VSCode hosted on the cloud, and accessible through any web browser.  This means you will be able to log onto your own codespace from anywhere, and pick up where you left off, without having to set anything up on your own computer.
 
 ## The terminal
 
-On this course, we will use the *terminal* to compile and run the code. While
-it is possible to write C++ code without using the terminal, this severely
-limits how you can use your programs. In practice, the terminal provides a much
-more flexible and powerful way to run your programs and interact with them
-&ndash; especially as a beginner. More generally, using a terminal is a very
-useful skill and will prove useful in many other contexts, for example when
-undertaking your final-year projects &ndash; it really is worth spending some
-time getting familiar with it! 
+On this course, we will use the *terminal* to compile and run the code. While it is possible to write C++ code without using the terminal, this severely limits how you can use your programs. In practice, the terminal provides a much more flexible and powerful way to run your programs and interact with them &ndash; especially as a beginner. More generally, using a terminal is a very useful skill and will prove useful in many other contexts, for example when undertaking your final-year projects &ndash; it really is worth spending some time getting familiar with it! 
 
-The terminal provides access to the
-[command-line](https://www.geeksforgeeks.org/operating-systems/what-is-command-line-interface-cli/),
-which is a text-based interface used to interact with a computer's operating
-system. It allows you to type in commands for the system to execute, and to view any
-output these commands produce. It is also known as the *command-line terminal*,
-*command-line interface (CLI)*, *console*, or *shell*. 
+The terminal provides access to the [command-line](https://www.geeksforgeeks.org/operating-systems/what-is-command-line-interface-cli/), which is a text-based interface used to interact with a computer's operating system. It allows you to type in commands for the system to execute, and to view any output these commands produce. It is also known as the *command-line terminal*, *command-line interface (CLI)*, *console*, or *shell*. 
 
 > [!NOTE]
 > In reality, the command-line interface consists of two interacting parts: 
-> - the *terminal* itself is responsible for displaying the text to the user,
->   and taking input from the user. It is not responsible for taking any
->   further action; it merely acts as an intermediary between the user and the *shell*.
-> - the *shell* or *command-interpreter* is a program that interact with the
->   terminal, and processes and produces text. It is responsible for
->   *interpreting* the user's input, and running any programs as instructed. 
+> - the *terminal* itself is responsible for displaying the text to the user, and taking input from the user. It is not responsible for taking any further action; it merely acts as an intermediary between the user and the *shell*.
+> - the *shell* or *command-interpreter* is a program that interact with the terminal, and processes and produces text. It is responsible for *interpreting* the user's input, and running any programs as instructed. 
 > 
-> In essence, the *shell* is the 'brains' of the command-line interface, with the
-> *terminal* itself providing the front end (a graphical interface that the user
-> can interact with).
+> In essence, the *shell* is the 'brains' of the command-line interface, with the *terminal* itself providing the front end (a graphical interface that the user can interact with).
 > 
-> There are [many different terminals available](https://en.wikipedia.org/wiki/List_of_terminal_emulators), and
-> [many different shells available](https://en.wikipedia.org/wiki/List_of_command-line_interpreters),
-> which can all be used in different combinations. 
+> There are [many different terminals available](https://en.wikipedia.org/wiki/List_of_terminal_emulators), and [many different shells available](https://en.wikipedia.org/wiki/List_of_command-line_interpreters), which can all be used in different combinations. 
 
 
-On this course, we will rely on the [terminal provided by
-VSCode](https://code.visualstudio.com/docs/terminal/getting-started), and the
-widely-used [Bourne-Again shell
-(BASH)](https://en.wikipedia.org/wiki/Bash_%28Unix_shell%29), which is the
-default on most Unix-based operating systems. The instructions on this course
-are specific to the BASH shell, and will work in most Unix environments
-(including macOS).
+On this course, we will rely on the [terminal provided by VSCode](https://code.visualstudio.com/docs/terminal/getting-started), and the widely-used [Bourne-Again shell (BASH)](https://en.wikipedia.org/wiki/Bash_%28Unix_shell%29), which is the default on most Unix-based operating systems. The instructions on this course are specific to the BASH shell, and will work in most Unix environments (including macOS).
 
 > [!TIP]
->  Familiarity with the terminal and the command-line will help greatly 
-> with your performance on this module, and enhance your ability to handle
-> computers in other contexts (not just for C++!). It is strongly recommended
-> that you take the time to experiment with the terminal and practice until you
-> feel confident. We strongly encourage you to go through our [Introduction to
-> the Unix command-line](https://command-line-tutorial.reagqdthedocs.io/)
-> tutorial, in addition to this document and the associated worksheet.
+>  Familiarity with the terminal and the command-line will help greatly with your performance on this module, and enhance your ability to handle computers in other contexts (not just for C++!). It is strongly recommended that you take the time to experiment with the terminal and practice until you feel confident. We strongly encourage you to go through our [Introduction to the Unix command-line](https://command-line-tutorial.readthedocs.io/) tutorial, in addition to this document and the associated worksheet.
 
 ## Accessing the terminal
 
-When first starting VSCode, you should be presented with a view similar to that
-shown below, comprising of the sidebar on the left, the main editor in the
-middle, and a panel at the bottom that contains a number of tabs. One of these
-tabs is the `TERMINAL`: this is what we will focus on for now. 
+When first starting VSCode, you should be presented with a view similar to that shown below, comprising of the sidebar on the left, the main editor in the middle, and a panel at the bottom that contains a number of tabs. One of these tabs is the `TERMINAL`: this is what we will focus on for now. 
 
 ![Screenshot of default VScode window](assets/codespace_when_ready.png)
 
 
 ### The command prompt
 
-When started, the terminal will display a *prompt*, and wait for you to enter
-commands.  The prompt will (typically) take the form:
+When started, the terminal will display a *prompt*, and wait for you to enter commands.  The prompt will (typically) take the form:
 ```
 user@hostname:folder $
 ```
@@ -151,44 +68,25 @@ user@hostname:folder $
 where:
 - `user` is your current username
 - `hostname` is the name of the computer this session is currently running on
-- `folder` is the folder you are currently operating in (the _current working
-  directory_)
+- `folder` is the folder you are currently operating in (the _current working directory_)
 
 > [!TIP]
 > The `~` symbol is used as a shorthand for your home folder (see below)
 
 > [!WARNING]
-> Don't be surprised if the prompt looks different when working
-> in different environments. The information shown in the prompt can be
-> [customised](https://linuxconfig.org/bash-prompt-basics), and it is not
-> uncommon for it to look quite different. In fact, the prompt in GitHub
-> Codespaces is itself heavily customised.
+> Don't be surprised if the prompt looks different when working in different environments. The information shown in the prompt can be [customised](https://linuxconfig.org/bash-prompt-basics), and it is not uncommon for it to look quite different. In fact, the prompt in GitHub Codespaces is itself heavily customised.
 
-The *prompt* is a visual cue that the command-line interface is ready for you
-to type in the next command. It will be displayed after the previous command has
-finished running.
+The *prompt* is a visual cue that the command-line interface is ready for you to type in the next command. It will be displayed after the previous command has finished running.
 
 
 # Files and folders
 
-A crucial aspect of working with the command-line is working with files and
-folders. We will often need to specify which file our program is supposed to
-process, or exactly where the command we wish to run is located. This requires
-an understanding of how data are stored in *files* and organised in *folders*,
-and how to specify a file or folder on the command-line. 
+A crucial aspect of working with the command-line is working with files and folders. We will often need to specify which file our program is supposed to process, or exactly where the command we wish to run is located. This requires an understanding of how data are stored in *files* and organised in *folders*, and how to specify a file or folder on the command-line. 
 
-You should already be familiar with using folders on your computer to organise
-your documents. In computers, such folders are formally called 
-[directories](https://en.wikipedia.org/wiki/Directory_%28computing%29). 
-Directories are simple structures that are used to group a number of files or
-other directories together. Because any directory can contain any number of other
-directories, they can be used to form a hierarchical data storage system; this
-is formally known as the
-[filesystem](https://en.wikipedia.org/wiki/Hierarchical_file_system).
+You should already be familiar with using folders on your computer to organise your documents. In computers, such folders are formally called [directories](https://en.wikipedia.org/wiki/Directory_%28computing%29).  Directories are simple structures that are used to group a number of files or other directories together. Because any directory can contain any number of other directories, they can be used to form a hierarchical data storage system; this is formally known as the [filesystem](https://en.wikipedia.org/wiki/Hierarchical_file_system).
 
 
-Here is an illustration of how this might be used to structure a C++ project,
-for example:
+Here is an illustration of how this might be used to structure a C++ project, for example:
 
 ```
 📂 /home/donald/cpp_course
@@ -211,220 +109,144 @@ for example:
 
 
 > [!IMPORTANT]
-> If you are unfamiliar with the concept of files and folders, [here is a very good
-> overview](https://www.hendrik-erz.de/post/understanding-files-and-folders-a-primer)
-> that you are strongly encouraged to read. 
+> If you are unfamiliar with the concept of files and folders, [here is a very good overview](https://www.hendrik-erz.de/post/understanding-files-and-folders-a-primer) that you are strongly encouraged to read. 
 
 ## The working directory
 
-Every program, including the terminal, runs within a specific location in the
-filesystem. In other words, it runs within its own [working
-directory](https://en.wikipedia.org/wiki/Working_directory). When invoked from
-the terminal, your commands will typically start in the terminal's *current
-working directory*.  
+Every program, including the terminal, runs within a specific location in the filesystem. In other words, it runs within its own [working directory](https://en.wikipedia.org/wiki/Working_directory). When invoked from the terminal, your commands will typically start in the terminal's *current working directory*.  
 
-The working directory is also important since your program can refer to
-the files and folder in its working directory using their name &ndash; no need
-to also specify which folder they might stored in. By running your program
-within the directory (folder) that contains the data to be processed, it is
-simple to specify which files your program needs to access.
+The working directory is also important since your program can refer to the files and folder in its working directory using their name &ndash; no need to also specify which folder they might stored in. By running your program within the directory (folder) that contains the data to be processed, it is simple to specify which files your program needs to access.
 
-In the codespace environment, you can see the terminal's
-current working directory in the *prompt*, shown in blue. More generally, you
-can also query it using the `pwd` command:
+In the codespace environment, you can see the terminal's current working directory in the *prompt*, shown in blue. More generally, you can also query it using the `pwd` command:
 
 ### The `pwd` command
 
-The [pwd](https://www.geeksforgeeks.org/linux-unix/pwd-command-in-linux-with-examples/)
-command stands for *print working directory*, and as expected, it displays the
-*current working directory*:
+The [pwd](https://www.geeksforgeeks.org/linux-unix/pwd-command-in-linux-with-examples/) command stands for *print working directory*, and as expected, it displays the *current working directory*:
 
 ```bash
-@user ➜ /workspaces/oop_codespace (codespace) $ pwd
-/workspaces/oop_codespace
+@user ➜ /workspaces/cpp_course (main) $ pwd
+/workspaces/cpp_course
 ```
 <br>
 
-> ▶️ Type the `pwd` command into the terminal now (and press return to execute). Is
-> your terminal also running within the `/workspaces/oop_codespace` folder?
+> ▶️ Type the `pwd` command into the terminal now (and press return to execute). Is your terminal also running within the `/workspaces/cpp_course` folder?
 
 <br>
 
 
 ## Listing files and folders in a directory
 
-You can see the files and folders contained in the *current working directory*
-using the `ls` command:
+You can see the files and folders contained in the *current working directory* using the `ls` command:
 
 ### The `ls` command
 
-The [ls](https://www.geeksforgeeks.org/linux-unix/ls-command-in-linux/) command
-is short for *list contents*, and prints out a list of the files and folders
-contained in the current working directory:
+The [ls](https://www.geeksforgeeks.org/linux-unix/ls-command-in-linux/) command is short for *list contents*, and prints out a list of the files and folders contained in the current working directory:
 
 ```bash
-@user ➜ /workspaces/oop_codespace (codespace) $ ls
+@user ➜ /workspaces/cpp_course (main) $ ls
 README.md
 ```
 <br>
 
-> ▶️ Type this command into your terminal now. Do you also see the same files
-> listed?
+> ▶️ Type this command into your terminal now. Do you also see the same files listed?
 
 <br>
 
-> ▶️ Create a new file using the `EXPLORER` sidebar interface (see screenshot
-> below), and call it `my_program.cpp`. Now return to the terminal and type the
-> `ls` command again. Do you see your new file in the listing?
+> ▶️ Create a new file using the `EXPLORER` sidebar interface (see screenshot below), and call it `my_program.cpp`. Now return to the terminal and type the `ls` command again. Do you see your new file in the listing?
 > 
 > ![Creating a new file using the VScode explorer](assets/new_file.png)
 
 <br>
 
-> ▶️ Create a new folder using the `EXPLORER` sidebar interface (see screenshot
-> below), and call it `my_project`. Now return to the terminal and type the `ls`
-> command again. Do you see your new folder in the listing?
+> ▶️ Create a new folder using the `EXPLORER` sidebar interface (see screenshot below), and call it `my_project`. Now return to the terminal and type the `ls` command again. Do you see your new folder in the listing?
 > 
 > ![Creating a new file using the VScode explorer](assets/new_folder.png)
 
 <br>
 
-> ▶️ Look at the files and folders listed in the `EXPLORER` sidebar: these should
-> match exactly what you see when using the `ls` command, since they are both
-> providing a view into the *same* directory. 
+> ▶️ Look at the files and folders listed in the `EXPLORER` sidebar: these should match exactly what you see when using the `ls` command, since they are both providing a view into the *same* directory. 
 
 <br>
 
 # More about *commands*
 
-When typing in a command on the terminal, the first 'word' is the command name,
-and will typically correspond to a file on your computer that contains the code
-to be executed &ndash; which will often be your own program!
+When typing in a command on the terminal, the first 'word' is the command name, and will typically correspond to a file on your computer that contains the code to be executed &ndash; which will often be your own program!
 
-Subsequent 'words' are called *arguments*, and will be passed to the command
-when it is executed. This is the primary mechanism by which we can interact
-with our programs: it allows us to specify which files are to be processed,
-using what parameters, or any other information necessary for our program to
-perform the actions we expect it to do.
+Subsequent 'words' are called *arguments*, and will be passed to the command when it is executed. This is the primary mechanism by which we can interact with our programs: it allows us to specify which files are to be processed, using what parameters, or any other information necessary for our program to perform the actions we expect it to do.
 
-By convention, commands often treat certain arguments as *options*. Such
-*options* typically start with a single or double dash, following by a single
-letter or longer (and more descriptive word) respectively. For example, many
-commands will accept an option such as `-h` or `--help` (and may accept
-either), which results in the command printing a brief help page. 
+By convention, commands often treat certain arguments as *options*. Such *options* typically start with a single or double dash, following by a single letter or longer (and more descriptive word) respectively. For example, many commands will accept an option such as `-h` or `--help` (and may accept either), which results in the command printing a brief help page. 
 
-A command may be able to run without any arguments, or it may refuse to run
-without them &ndash; this depends on what the command is designed to do, and
-how the original developers intended it to be used! We will see how to interact
-with command-line arguments for our own programs in due course.
+A command may be able to run without any arguments, or it may refuse to run without them &ndash; this depends on what the command is designed to do, and how the original developers intended it to be used! We will see how to interact with command-line arguments for our own programs in due course.
 
 
 ## Command-line arguments
 
-We have so far used commands like `pwd` and `ls` without any additional
-[arguments](https://en.wikipedia.org/wiki/Command-line_interface#Arguments).
-But we can provide additional information to many commands to tell them more
-precisely what we need them to do. 
+We have so far used commands like `pwd` and `ls` without any additional [arguments](https://en.wikipedia.org/wiki/Command-line_interface#Arguments).  But we can provide additional information to many commands to tell them more precisely what we need them to do. 
 
-For example, the `ls` command will by itself display the contents of the
-current directory. But if we provide the name of a different directory, we can
-ask it to list the contents of *that* directory:
+For example, the `ls` command will by itself display the contents of the current directory. But if we provide the name of a different directory, we can ask it to list the contents of *that* directory:
 
 <br>
 
-> ▶️ Type `ls my_project` (note: this relies on you having created the `my_project`
-> folder as instructed above). Do you see any files listed?
+> ▶️ Type `ls my_project` (note: this relies on you having created the `my_project` folder as instructed above). Do you see any files listed?
 > 
 > ```bash
-> @user ➜ /workspaces/oop_codespace (codespace) $ ls my_project
+> @user ➜ /workspaces/cpp_course (main) $ ls my_project
 > ```
 
 <br>
 
-> ▶️ The previous command was not very interesting as the `my_project` folder is
-> currently empty. Use the `EXPLORER` sidebar to create a new file called
-> `main.cpp`, within the `my_project` folder. For this to work, you need to first
-> *select* the `my_project` folder to highlight it, as shown in the screenshot
-> below, then press the 'New file' button. 
+> ▶️ The previous command was not very interesting as the `my_project` folder is currently empty. Use the `EXPLORER` sidebar to create a new file called `main.cpp`, within the `my_project` folder. For this to work, you need to first *select* the `my_project` folder to highlight it, as shown in the screenshot below, then press the 'New file' button. 
 > 
 > ![Creating a new file within a folder](assets/new_nested_file.png)
 > 
-> Now return to the terminal and try the `ls my_project` command again. Do you
-> see your new file in the listing? 
+> Now return to the terminal and try the `ls my_project` command again. Do you see your new file in the listing? 
 
 <br>
 
-In the example above, the `ls` command was used with a single command-line
-argument: the name of the folder to be listed, `my_project`. This is a general
-principle: when typing a command, the first 'word' is the *name* of the
-command, followed by any *arguments* separated by spaces.
+In the example above, the `ls` command was used with a single command-line argument: the name of the folder to be listed, `my_project`. This is a general principle: when typing a command, the first 'word' is the *name* of the command, followed by any *arguments* separated by spaces.
 
-You'll note that this will create problems when filenames themselves
-contain spaces, which is why this is *strongly* discouraged when programming. 
+You'll note that this will create problems when filenames themselves contain spaces, which is why this is *strongly* discouraged when programming. 
 
 <br>
 
-> ▶️ Create a new folder with `oop_codespace`, called `another project` &ndash; this time, leave a
-> space in the folder name. 
+> ▶️ Create a new folder with `cpp_course`, called `another project` &ndash; this time, leave a space in the folder name. 
 >
 > Now return to the terminal and try to list your new folder. Can you guess what happened?
 
 > [!CAUTION]
-> Watch out for *where* you create your folder: you'll probably still
-> have the `my_project` folder selected, and if you don't *deselect* it first
-> by clicking elsewhere to make sure it is no longer highlighted, you'll be
-> creating your new folder within the `my_project` folder.
+> Watch out for *where* you create your folder: you'll probably still have the `my_project` folder selected, and if you don't *deselect* it first by clicking elsewhere to make sure it is no longer highlighted, you'll be creating your new folder within the `my_project` folder.
 
  
 > [!NOTE]
-> There are ways to handle spaces in filenames, for example by enclosing the
-> whole argument in inverted commas (e.g. `ls "another project"`). But given
-> how often problems arise due to spaces in filenames, it is **much** easier
-> simply to avoid them altogether.
+> There are ways to handle spaces in filenames, for example by enclosing the whole argument in inverted commas (e.g. `ls "another project"`). But given how often problems arise due to spaces in filenames, it is **much** easier simply to avoid them altogether.
 
 <br>
 
 ### The `touch` command
 
-The [touch](https://www.geeksforgeeks.org/linux-unix/touch-command-in-linux-with-examples/)
-command can be used to create new empty files (though technically its purpose
-is to update a file's modification time), by providing the name of the
-file to be created as the *argument*.
+The [touch](https://www.geeksforgeeks.org/linux-unix/touch-command-in-linux-with-examples/) command can be used to create new empty files (though technically its purpose is to update a file's modification time), by providing the name of the file to be created as the *argument*.
 
 <br>
 
-> ▶️ Enter the following command into the terminal: `touch another_program.cpp`.
-> Then enter the `ls` command again. Do you see a new file called
-> `another_program.cpp` in the listing?
+> ▶️ Enter the following command into the terminal: `touch another_program.cpp`. Then enter the `ls` command again. Do you see a new file called `another_program.cpp` in the listing?
 
 <br>
 
 ### The `mkdir` command
 
-the [mkdir](https://www.geeksforgeeks.org/linux-unix/mkdir-command-in-linux-with-examples/)
-command is used to create folders or *directories*, by providing the name of
-the folder to be created as the *argument*.
+The [mkdir](https://www.geeksforgeeks.org/linux-unix/mkdir-command-in-linux-with-examples/) command is used to create folders or *directories*, by providing the name of the folder to be created as the *argument*.
 
 <br>
 
-> ▶️ Enter the following command into the terminal: `mkdir another_project`. Then
-> enter the `ls` command again. Do you see a new folder called `another_project`
-> in the listing?
+> ▶️ Enter the following command into the terminal: `mkdir another_project`. Then enter the `ls` command again. Do you see a new folder called `another_project` in the listing?
 
 <br>
 
 ## Command-line options
 
-By convention, some specially-formatted arguments can be used to provide
-optional information to the command, which will typically modify the behaviour
-of the command in some way. These are called 
-[command-line options](https://en.wikipedia.org/wiki/Command-line_interface#Command-line_option),
-and in the Unix convention, consist of a single *dash* or *hyphen* (`-`)
-followed by a letter (short version), or two dashes followed by a longer word
-(long version).
+By convention, some specially-formatted arguments can be used to provide optional information to the command, which will typically modify the behaviour of the command in some way. These are called [command-line options](https://en.wikipedia.org/wiki/Command-line_interface#Command-line_option), and in the Unix convention, consist of a single *dash* or *hyphen* (`-`) followed by a letter (short version), or two dashes followed by a longer word (long version).
 
-For example, many commands accept the `-h` or `--help` option &ndash; including
-the `ls` command:
+For example, many commands accept the `-h` or `--help` option &ndash; including the `ls` command:
 
 <br>
 
@@ -436,272 +258,174 @@ the `ls` command:
 
 <br>
 
-The `ls` command accepts many other options &ndash; see the [documentation
-online](https://www.geeksforgeeks.org/linux-unix/ls-command-in-linux/) for a
-more comprehensive overview. 
+The `ls` command accepts many other options &ndash; see the [documentation online](https://www.geeksforgeeks.org/linux-unix/ls-command-in-linux/) for a more comprehensive overview. 
 
 Options can be combined with regular arguments if required:
 
 <br> 
 
-> ▶️ Try producing a [long
-> listing](https://linuxconfig.org/understanding-of-ls-command-with-a-long-listing-format-output-with-permission-bits)
-> for the files in the folder `my_project`, along with the full details for
-> each file. 
+> ▶️ Try producing a [long listing](https://linuxconfig.org/understanding-of-ls-command-with-a-long-listing-format-output-with-permission-bits) for the files in the folder `my_project`, along with the full details for each file. 
 
 <br>
 
-It is not always obvious to figure out how to use a command, what arguments is
-expects, and what options is accepts. Try running the command with the `--help`
-option. If that doesn't work, you can always find the documentation online
-(along with helpful tutorials, etc.)!
+It is not always obvious to figure out how to use a command, what arguments is expects, and what options is accepts. Try running the command with the `--help` option. If that doesn't work, you can always find the documentation online (along with helpful tutorials, etc.)!
 
 
 
 ## Changing the current working directory
 
-In general, we will want to write our programs within their own folders, as
-they will often consist of several files. We can create folders using
-the `EXPLORER` sidebar in VSCode, or the
-[mkdir](https://www.geeksforgeeks.org/linux-unix/mkdir-command-in-linux-with-examples/)
-command introduced above. We can then change our current working directory
-using the `cd` command.
+In general, we will want to write our programs within their own folders, as they will often consist of several files. We can create folders using the `EXPLORER` sidebar in VSCode, or the [mkdir](https://www.geeksforgeeks.org/linux-unix/mkdir-command-in-linux-with-examples/) command introduced above. We can then change our current working directory using the `cd` command.
 
 ### The `cd` command
 
-The [cd](https://www.geeksforgeeks.org/linux-unix/cd-command-in-linux-with-examples/)
-command stands for *change directory*, and allows us to modify the terminal's
-current working directory. 
+The [cd](https://www.geeksforgeeks.org/linux-unix/cd-command-in-linux-with-examples/) command stands for *change directory*, and allows us to modify the terminal's current working directory. 
 
-When running `cd` with an argument, the argument is taken to be the name of the
-folder to change into, *relative to the current working directory* (we will see
-what that means later). 
+When running `cd` with an argument, the argument is taken to be the name of the folder to change into, *relative to the current working directory* (we will see what that means later). 
 
 > [!CAUTION]
-> If no arguments are provided, `cd` changes the current working directory to the
-> current user's [home folder](https://en.wikipedia.org/wiki/Home_directory).
+> If no arguments are provided, `cd` changes the current working directory to the current user's [home folder](https://en.wikipedia.org/wiki/Home_directory).
 > 
-> However, on GitHub Codespaces, the home folder is not the same as the
-> workspace folder! If you need to return to the main workspace folder, use the
-> following command:
+> However, on GitHub Codespaces, the home folder is not the same as the workspace folder! If you need to return to the main workspace folder, use the following command:
 > ```bash
-> @user ➜ ~ (codespace) $ cd $CODESPACE_VSCODE_FOLDER
+> @user ➜ ~ (main) $ cd $CODESPACE_VSCODE_FOLDER
 > ```
 
 <br>
 
-> ▶️ Change directory into the `my_project` folder (note that this assumes you
-> have already created this folder earlier):
+> ▶️ Change directory into the `my_project` folder (note that this assumes you have already created this folder earlier):
 > 
 > ```bash
-> @jdtournier ➜ /workspaces/oop_codespace (main) $ cd my_project
+> @jdtournier ➜ /workspaces/cpp_course (main) $ cd my_project
 > ```
 > 
-> Verify your current working directory using the `pwd` command. Also check which
-> files are present in this folder using the `ls` command.
+> Verify your current working directory using the `pwd` command. Also check which files are present in this folder using the `ls` command.
 
 <br>
 
 
 ## Command-line tips & tricks
 
-Typing long commands over and over again can quickly get tiresome.
-Thankfully, modern command interpreters provide handy shortcuts to make life
-easier &ndash; please get used to them as early as you can!
+Typing long commands over and over again can quickly get tiresome. Thankfully, modern command interpreters provide handy shortcuts to make life easier &ndash; please get used to them as early as you can!
 
-- [**command history**](https://en.wikipedia.org/wiki/Command_history): the
-  **up/down arrows** allow you recall previously typed commands, which you can
-  then edit and modify as required (using the left/right arrows). This is very
-  useful when you've made a simple typo on a long command!
+- [**command history**](https://en.wikipedia.org/wiki/Command_history): the **up/down arrows** allow you recall previously typed commands, which you can then edit and modify as required (using the left/right arrows). This is very useful when you've made a simple typo on a long command!
 
-- [**tab completion**](https://en.wikipedia.org/wiki/Command-line_completion):
-  the **TAB key** asks the shell to complete the current word if it has enough
-  information to do so. For example, typing `cd Doc`, then pressing `TAB` will
-  complete the command to `cd Documents` 
+- [**tab completion**](https://en.wikipedia.org/wiki/Command-line_completion): the **TAB key** asks the shell to complete the current word if it has enough information to do so. For example, typing `cd Doc`, then pressing `TAB` will complete the command to `cd Documents` 
   - *provided* there is a `Documents` folder at that location
   - *and* there are no other folders that start with `Doc`
 
 > [!IMPORTANT]
-> You are **strongly** encouraged to learn more about how to use the
-> terminal.  Please take a look through any of the many tutorials available
-> online, in particular our own [Introduction to the Unix
-> command-line](https://command-line-tutorial.readthedocs.io/)]
+> You are **strongly** encouraged to learn more about how to use the terminal.  Please take a look through any of the many tutorials available online, in particular our own [Introduction to the Unix command-line](https://command-line-tutorial.readthedocs.io/)]
 
 
 ## Essential commands
 
-To make effective use of the terminal, there are a few essential commands to
-know about:
+To make effective use of the terminal, there are a few essential commands to know about:
 
-- **[pwd](https://www.geeksforgeeks.org/linux-unix/pwd-command-in-linux-with-examples/):**
-  print the current working directory
-- **[ls](https://www.geeksforgeeks.org/linux-unix/ls-command-in-linux/):** list
-  files and folders in the current working directory, or in the location
-  specified as the (optional) argument
-- **[cd](https://www.geeksforgeeks.org/linux-unix/cd-command-in-linux-with-examples/):**
-  change the current working directory
-- **[mkdir](https://www.geeksforgeeks.org/linux-unix/mkdir-command-in-linux-with-examples/):**
-  create a new directory (folder)
-- **[rmdir](https://www.geeksforgeeks.org/linux-unix/rmdir-command-in-linux-with-examples/):**
-  remove an empty directory 
-- **[cp](https://www.geeksforgeeks.org/linux-unix/cp-command-linux-examples/):**
-  copy files or folders
-- **[mv](https://www.geeksforgeeks.org/linux-unix/mv-command-linux-examples/):**
-  move files or folders to a different location, and/or rename them
-- **[rm](https://www.geeksforgeeks.org/linux-unix/rm-command-linux-examples/):**
-  remove files (and optionally entire folders)
+- **[pwd](https://www.geeksforgeeks.org/linux-unix/pwd-command-in-linux-with-examples/):** print the current working directory
+- **[ls](https://www.geeksforgeeks.org/linux-unix/ls-command-in-linux/):** list files and folders in the current working directory, or in the location specified as the (optional) argument
+- **[cd](https://www.geeksforgeeks.org/linux-unix/cd-command-in-linux-with-examples/):** change the current working directory
+- **[mkdir](https://www.geeksforgeeks.org/linux-unix/mkdir-command-in-linux-with-examples/):** create a new directory (folder)
+- **[rmdir](https://www.geeksforgeeks.org/linux-unix/rmdir-command-in-linux-with-examples/):** remove an empty directory 
+- **[cp](https://www.geeksforgeeks.org/linux-unix/cp-command-linux-examples/):** copy files or folders
+- **[mv](https://www.geeksforgeeks.org/linux-unix/mv-command-linux-examples/):** move files or folders to a different location, and/or rename them
+- **[rm](https://www.geeksforgeeks.org/linux-unix/rm-command-linux-examples/):** remove files (and optionally entire folders)
 
-You will hopefully quickly become familiar with them over the course of this
-module. 
+You will hopefully quickly become familiar with them over the course of this module. 
 
 
 # Absolute and relative paths
 
-You can already refer to folders and files that reside in the current working
-directory &ndash; and in many cases this is sufficient. However, we can always
-refer to any file or folder on the system, by providing its 
-[relative or absolute path](https://www.geeksforgeeks.org/linux-unix/absolute-relative-pathnames-unix/).
+You can already refer to folders and files that reside in the current working directory &ndash; and in many cases this is sufficient. However, we can always refer to any file or folder on the system, by providing its [relative or absolute path](https://www.geeksforgeeks.org/linux-unix/absolute-relative-pathnames-unix/).
 
 ## Absolute path
 
-The concept of an absolute path makes sense by analogy with a tree: branches
-are folders, and leaves are files. Starting from the *root* of the tree, we
-specify each branch in turn that will eventually reach the target file or
-folder we are interested in. 
+The concept of an absolute path makes sense by analogy with a tree: branches are folders, and leaves are files. Starting from the *root* of the tree, we specify each branch in turn that will eventually reach the target file or folder we are interested in. 
 
-In Unix, the *root* of the *filesystem* is denoted as a simple forward slash
-(`/`). If we write the path starting with a forward slash, this  indicates that
-it is an *absolute path*, since we are starting from the root. 
+In Unix, the *root* of the *filesystem* is denoted as a simple forward slash (`/`). If we write the path starting with a forward slash, this  indicates that it is an *absolute path*, since we are starting from the root. 
 
-In Unix, nested folders are also separated by a forward slash (this referred to as
-the [path separator](https://en.wikipedia.org/wiki/Path_%28computing%29)) (also
-known as the *path delimiter*, or *directory delimiter*). This differs from
-Microsoft Windows, which uses the backslash (`\`) as the path separator.
+In Unix, nested folders are also separated by a forward slash (this referred to as the [path separator](https://en.wikipedia.org/wiki/Path_%28computing%29)) (also known as the *path delimiter*, or *directory delimiter*). This differs from Microsoft Windows, which uses the backslash (`\`) as the path separator.
 
-To illustrate, the absolute path to our `main.cpp` file, which we created in
-the `my_project` folder, is:
+To illustrate, the absolute path to our `main.cpp` file, which we created in the `my_project` folder, is:
 ```
-/workspaces/oop_codespace/my_project/main.cpp
+/workspaces/cpp_course/my_project/main.cpp
 ```
-This means that it resides within the `my_project` folder, which itself resides
-within the `oop_codespace` folder, which itself resides within the `workspaces`
-folder, which resides in the root folder. 
+This means that it resides within the `my_project` folder, which itself resides within the `cpp_course` folder, which itself resides within the `workspaces` folder, which resides in the root folder. 
 
 
 ## Relative path
 
-Alternatively, we can specify a file *relative to the current working
-directory* using its *relative path*. Indeed, this is what we have been doing
-so far. In this case, we provide the sequence of folders and files that will
-take us from the current working directory to the file or folder we are
-interested in. To use relative paths properly, we must therefore always keep an
-eye on our current working directory!
+Alternatively, we can specify a file *relative to the current working directory* using its *relative path*. Indeed, this is what we have been doing so far. In this case, we provide the sequence of folders and files that will take us from the current working directory to the file or folder we are interested in. To use relative paths properly, we must therefore always keep an eye on our current working directory!
 
-For example, if our current working directory is `/workspaces/oop_codespace`
-(the initial workspace folder), we can refer to the `README.md` simply as
-`README.md`, or to our `my_project` folder simply as `my_project`: both reside
-within the current working directory. 
+For example, if our current working directory is `/workspaces/cpp_course` (the initial workspace folder), we can refer to the `README.md` simply as `README.md`, or to our `my_project` folder simply as `my_project`: both reside within the current working directory. 
 
-But we can also refer to the `main.cpp` file we created earlier in the
-`my_project` folder: `my_project/main.cpp`. Conceptually, the system will join
-together or *concatenate* the *current working directory*
-(`/workspaces/oop_codespace`) with the *relative path* we provided
-(`my_project/main.cpp`), and insert the *path separator* in between. As you can
-see, this produces the same *absolute path* as we discussed earlier for that
-same file. 
+But we can also refer to the `main.cpp` file we created earlier in the `my_project` folder: `my_project/main.cpp`. Conceptually, the system will join together or *concatenate* the *current working directory* (`/workspaces/cpp_course`) with the *relative path* we provided (`my_project/main.cpp`), and insert the *path separator* in between. As you can see, this produces the same *absolute path* as we discussed earlier for that same file. 
 
-We can use this concept to work more easily within our project folder, since we
-can refer to all the files and folders contained within it using much shorter
-*relative paths*. But we can also refer to files within subfolders, or even
-outside of the current folder, using longer relative paths. The following
-exercises will help to illustrate this. 
+We can use this concept to work more easily within our project folder, since we can refer to all the files and folders contained within it using much shorter *relative paths*. But we can also refer to files within subfolders, or even outside of the current folder, using longer relative paths. The following exercises will help to illustrate this. 
 
 
 ## Special directory names
 
-To navigate around the filesystem, we also need to know a few shorthands for
-special folders. These include:
+To navigate around the filesystem, we also need to know a few shorthands for special folders. These include:
 
 - **The current working directory: `.`** \
-  This allows you to refer to the current working directory, which is useful in
-  various circumstances (we will come across some of these later).
+  This allows you to refer to the current working directory, which is useful in various circumstances (we will come across some of these later).
 
 - **The parent folder of the current working directory: `..`** \
-  This allows you to refer to the folder one level up in the hierarchy, which
-  is essential to change directory back one level. 
+  This allows you to refer to the folder one level up in the hierarchy, which is essential to change directory back one level. 
 
 - **The current user's [home folder](https://en.wikipedia.org/wiki/Home_directory): `~`** \
-  This allows you to refer to your own home folder (remember that in GitHub
-  Codespaces, your project is *not* located within your home folder).
+  This allows you to refer to your own home folder (remember that in GitHub Codespaces, your project is *not* located within your home folder).
 
 - **The *previous* working directory: `-`** \
-  This only works with the `cd` command, but is useful to return to the
-  previous folder, using the `cd -` command.
+  This only works with the `cd` command, but is useful to return to the previous folder, using the `cd -` command.
 
 
 <br>
 
-> ▶️ Assuming you are currently in the `my_project` folder, return to the original
-> workspace folder using the special `..` identifier: 
+> ▶️ Assuming you are currently in the `my_project` folder, return to the original workspace folder using the special `..` identifier: 
 > ```bash
-> @jdtournier ➜ /workspaces/oop_codespace/my_project (main) $ cd ..
+> @jdtournier ➜ /workspaces/cpp_course/my_project (main) $ cd ..
 > ```
 > 
-> Verify that you are back in the original workspace folder using the `pwd`
-> command, and list the contents using `ls`.
+> Verify that you are back in the original workspace folder using the `pwd` command, and list the contents using `ls`.
 
 <br>
 
-These can all be used when specifying file paths, and can be inserted wherever
-a 'regular' folder name would have appeared &ndash; including as part of a
-longer path. This can be useful in many contexts. For example, assuming your
-working directory is `/workspaces/oop_codespace/my_project`:
+These can all be used when specifying file paths, and can be inserted wherever a 'regular' folder name would have appeared &ndash; including as part of a longer path. This can be useful in many contexts. For example, assuming your working directory is `/workspaces/cpp_course/my_project`:
 
 - `ls ..`  <br> 
-  list the contents of the parent of the current working directory
-  (i.e. `/workspaces/oop_codespace`)
+  list the contents of the parent of the current working directory (i.e. `/workspaces/cpp_course`)
 - `ls ../data` <br> 
-  list the contents of the folder `data` that resides alongside the
-  current working directory (i.e. the `/workspaces/oop_codespace/data` folder)
+  list the contents of the folder `data` that resides alongside the current working directory (i.e. the `/workspaces/cpp_course/data` folder)
 - `cp ../data/subject1.txt .` <br> 
-  copy the file `subject1.txt` that resides in the
-  `data` folder alongside the current working directory (i.e. the file
-  `/workspaces/oop_codespace/data/subject1.txt`) into the current folder.
+  copy the file `subject1.txt` that resides in the `data` folder alongside the current working directory (i.e. the file `/workspaces/cpp_course/data/subject1.txt`) into the current folder.
 
 
 
 
 ## The `tree` command
 
-The [tree](https://www.geeksforgeeks.org/linux-unix/tree-command-unixlinux/)
-command displays files and folders recursively and presents them in a tree
-structure. This is useful to quickly inspect more complex folder structures,
-which we may come across later on.
+The [tree](https://www.geeksforgeeks.org/linux-unix/tree-command-unixlinux/) command displays files and folders recursively and presents them in a tree structure. This is useful to quickly inspect more complex folder structures, which we may come across later on.
 
 > [!WARNING]
-> On most systems, the
-> [tree](https://www.geeksforgeeks.org/linux-unix/tree-command-unixlinux/)
-> command is not installed by default.  If you work on different environments,
-> don't be surprised if it's not available &ndash; you may need to install it
-> yourself.
+> On most systems, the [tree](https://www.geeksforgeeks.org/linux-unix/tree-command-unixlinux/) command is not installed by default.  If you work on different environments, don't be surprised if it's not available &ndash; you may need to install it yourself.
 
 
 <br> 
 
 > ▶️ Set your current working directory to the original workspace folder:
 > ```bash
-> @jdtournier ➜ /workspaces/oop_codespace/my_project (main) $ cd $CODESPACE_VSCODE_FOLDER
+> @jdtournier ➜ /workspaces/cpp_course/my_project (main) $ cd $CODESPACE_VSCODE_FOLDER
 > ```
 > Now try the `tree` command:
 > ```bash
-> @jdtournier ➜ /workspaces/oop_codespace (main) $ tree
+> @jdtournier ➜ /workspaces/cpp_course (main) $ tree
 > ```
 > What do you see?
 
 <br>
 
-> ▶️ Let's create a more complex file structure. Type the following commands (you
-> can simply copy/paste them as one):
+> ▶️ Let's create a more complex file structure. Type the following commands (you can simply copy/paste them as one):
 > ```
 > touch my_project/my_functions.h
 > mkdir my_project/data
@@ -715,144 +439,102 @@ which we may come across later on.
 > touch another_project/utils.cpp
 > ```
 > 
-> Now try the `tree` command again. What do you see? How does that compare to
-> what you see in the `EXPLORER` sidebar?
+> Now try the `tree` command again. What do you see? How does that compare to what you see in the `EXPLORER` sidebar?
 
 <br>
 
-> ▶️ Without changing your current working directory, can you list the contents of
-> the `data` folder within the `my_project` folder?
+> ▶️ Without changing your current working directory, can you list the contents of the `data` folder within the `my_project` folder?
 
 <br>
 
-> ▶️ Change directory to the `another_project` folder. Can you use a *relative
-> path* to list the contents of the `data` folder within the `my_project` folder?
+> ▶️ Change directory to the `another_project` folder. Can you use a *relative path* to list the contents of the `data` folder within the `my_project` folder?
 
 > [!TIP]
-> Remember that the `my_project` folder resides within the *parent folder* of
-> the `another_project` folder &ndash; and that we can refer to a parent folder
-> using the `..` special identifier. 
+> Remember that the `my_project` folder resides within the *parent folder* of the `another_project` folder &ndash; and that we can refer to a parent folder using the `..` special identifier. 
 
 <br>
 
 
 ## Navigating the filesystem using `cd`
 
-We've already seen how to use the `cd` command to change our current working
-directory, by providing the location of the folder to move to as the command
-argument. This location can be either as a relative or absolute path. 
+We've already seen how to use the `cd` command to change our current working directory, by providing the location of the folder to move to as the command argument. This location can be either as a relative or absolute path. 
 
 <br> 
 
 > ▶️ Make sure your current working directory is set to `another_project`:
 > ```bash
-> @jdtournier ➜ /workspaces/oop_codespace/ (main) $ cd /workspaces/oop_codespace/another_project
+> @jdtournier ➜ /workspaces/cpp_course/ (main) $ cd /workspaces/cpp_course/another_project
 > ```
-> Now change directory to the `my_project` folder using a single call to `cd` with
-> a *relative* path. Verify using `pwd`, and check the contents using `ls`.
+> Now change directory to the `my_project` folder using a single call to `cd` with a *relative* path. Verify using `pwd`, and check the contents using `ls`.
 
 <br>
 
-> ▶️ Move to the `/workspaces/oop_codespace/my_project/data` folder using a
-> single call to `cd`, this time using its *absolute* path.
+> ▶️ Move to the `/workspaces/cpp_course/my_project/data` folder using a single call to `cd`, this time using its *absolute* path.
 
 <br>
 
-> ▶️ Starting from the `/workspaces/oop_codespace/my_project/data` folder, move
-> to the `another_project` folder using a single *relative* path.
+> ▶️ Starting from the `/workspaces/cpp_course/my_project/data` folder, move to the `another_project` folder using a single *relative* path.
 
 <br>
 
 
 ## The `cp` command
 
-We can copy files using the
-[cp](https://www.geeksforgeeks.org/linux-unix/cp-command-linux-examples/)
-command, by providing the *path* to the file to be copied as the first argument
-(the *source*), and the *path* to the destination file or folder. If the
-destination is a file, this will be the filename of the copy. If the
-destination is an existing folder, the filename of the copy will be the same as
-the source, but placed within the destination folder. 
+We can copy files using the [cp](https://www.geeksforgeeks.org/linux-unix/cp-command-linux-examples/) command, by providing the *path* to the file to be copied as the first argument (the *source*), and the *path* to the destination file or folder. If the destination is a file, this will be the filename of the copy. If the destination is an existing folder, the filename of the copy will be the same as the source, but placed within the destination folder. 
 
 
 <br>
 
-> ▶️ With your current working directory set to the `another_project` folder, use
-> the `cp` command to copy the `utils.h` file to the `my_project` folder. 
+> ▶️ With your current working directory set to the `another_project` folder, use the `cp` command to copy the `utils.h` file to the `my_project` folder. 
 
 <br>
 
-> ▶️ With your current working directory set to the original workspace folder
-> (`/workspaces/oop_codespace`), use the `cp` command to copy the `utils.cpp`
-> file in the `another_project` folder into the `my_project` folder. 
+> ▶️ With your current working directory set to the original workspace folder (`/workspaces/cpp_course`), use the `cp` command to copy the `utils.cpp` file in the `another_project` folder into the `my_project` folder. 
 
 <br>
 
 
 ## The `mv` command
 
-We can use the
-[mv](https://www.geeksforgeeks.org/linux-unix/mv-command-linux-examples/)
-command to move a file to a different folder, and/or rename the file. As was
-the case with `cp`, this command expects two arguments: the path to the source
-file, and the path to the destination file or folder. If the destination is a
-folder, the file will be moved into that folder with the same name. If the
-destination is a file, the file will be renamed in the process (note that the
-destination file can be in the same or a different folder). 
+We can use the [mv](https://www.geeksforgeeks.org/linux-unix/mv-command-linux-examples/) command to move a file to a different folder, and/or rename the file. As was the case with `cp`, this command expects two arguments: the path to the source file, and the path to the destination file or folder. If the destination is a folder, the file will be moved into that folder with the same name. If the destination is a file, the file will be renamed in the process (note that the destination file can be in the same or a different folder). 
 
 
 <br>
 
-> ▶️ With your current working directory set to the original workspace folder
-> (`/workspaces/oop_codespace`), use the `mv` command to rename the
-> `another_project` folder to `second_project`
+> ▶️ With your current working directory set to the original workspace folder (`/workspaces/cpp_course`), use the `mv` command to rename the `another_project` folder to `second_project`
 
 <br>
 
-> ▶️ Use the `mv` command to rename the `main.cpp` file in the `my_project` folder
-> to `loader.cpp`. Try to do this within the main workspace folder, or within the
-> `my_project` folder.
+> ▶️ Use the `mv` command to rename the `main.cpp` file in the `my_project` folder to `loader.cpp`. Try to do this within the main workspace folder, or within the `my_project` folder.
 
 <br>
 
-> ▶️ Use the `mv` command to move your newly-renamed `loader.cpp` file from the
-> `my_project` folder to the (also freshly-renamed) `second_project` folder. Try
-> to do this from within the main workspace folder, from within the `my_project`
-> folder, and from the `second_project` folder. 
+> ▶️ Use the `mv` command to move your newly-renamed `loader.cpp` file from the `my_project` folder to the (also freshly-renamed) `second_project` folder. Try to do this from within the main workspace folder, from within the `my_project` folder, and from the `second_project` folder. 
 
 > [!TIP]
-> For that last question, remember that you can refer to the current folder
-> using the `.` special identifier. 
+> For that last question, remember that you can refer to the current folder using the `.` special identifier. 
 
 <br>
 
 
 ## The `rm` command
 
-We can also remove or delete files using the 
-[rm](https://www.geeksforgeeks.org/linux-unix/rm-command-linux-examples/)
-command, by providing the path to the file to be removed as the argument. We
-can provide multiple arguments to the `rm` command to remove multiple files at
-the same time.
+We can also remove or delete files using the [rm](https://www.geeksforgeeks.org/linux-unix/rm-command-linux-examples/) command, by providing the path to the file to be removed as the argument. We can provide multiple arguments to the `rm` command to remove multiple files at the same time.
 
 > [!CAUTION]
-> Be careful with the `rm` command: **it will delete files *permanently*!**
-> There is no 'Trash' or 'Recyble Bin' here.
+> Be careful with the `rm` command: **it will delete files *permanently*!** There is no 'Trash' or 'Recyble Bin' here.
 
 
 <br>
 
-> ▶️ Use the `rm` command to delete the `main.cpp` file from the `second_project`
-> folder.
+> ▶️ Use the `rm` command to delete the `main.cpp` file from the `second_project` folder.
 
 <br>
 
-> We can also delete entire folders and all of their contents by providing the
-> `-r` option to the `rm` command (the `-r` stands for *recursive*).
+> We can also delete entire folders and all of their contents by providing the `-r` option to the `rm` command (the `-r` stands for *recursive*).
 
 > [!CAUTION]
-> Be **very** careful with the `rm -r` command: **it is easy to delete entire
-> projects that way!**
+> Be **very** careful with the `rm -r` command: **it is easy to delete entire projects that way!**
 
 
 <br>
@@ -863,56 +545,26 @@ the same time.
 
 
 > [!TIP]
-> If you mess anything up (e.g. by removing the wrong thing...), no
-> problem!
+> If you mess anything up (e.g. by removing the wrong thing...), no problem!
 >
-> Remember that you can easily start from scratch again: simply close
-> the browser window where your codespace is displayed, then go back to the
-> main page, click on the green `Code` button, and delete the workspace.
-> You can then start another fresh one and carry on. 
+> Remember that you can easily start from scratch again: simply close the browser window where your codespace is displayed, then go back to the main page, click on the green `Code` button, and delete the workspace. You can then start another fresh one and carry on. 
 
 
 
 # Programming in C++
 
-So far, we have been using existing programs and commands. It's time to write
-our own!
+So far, we have been using existing programs and commands. It's time to write our own!
 
 Writing a program in C++ involves the following steps:
 
 1. **Create or modify the text file(s) containing our C++ code.**<br>
-   C++ files will normally have the suffix `.cpp`. To write the code, we will
-   need to use a suitable [text editor](https://en.wikipedia.org/wiki/Text_editor), 
-   designed to handle [plain text](https://en.wikipedia.org/wiki/Plain_text)
-   documents (word processing software such as Microsoft Word is *not*
-   appropriate!). There are 
-   [plenty of editors](https://en.wikipedia.org/wiki/List_of_text_editors)
-   available, but on this course we will use the editor provided as part of
-   VSCode.
+   C++ files will normally have the suffix `.cpp`. To write the code, we will need to use a suitable [text editor](https://en.wikipedia.org/wiki/Text_editor), designed to handle [plain text](https://en.wikipedia.org/wiki/Plain_text) documents (word processing software such as Microsoft Word is *not* appropriate!). There are [plenty of editors](https://en.wikipedia.org/wiki/List_of_text_editors) available, but on this course we will use the editor provided as part of VSCode.
 
 2. **Compile our code.**<br>
-   This involves invoking the compiler on our code
-   file(s) so that it can translate our C++ human-readable code into binary
-   [machine instructions](https://www.geeksforgeeks.org/computer-organization-architecture/machine-instructions/).
-   The [compiler](https://www.geeksforgeeks.org/compiler-design/introduction-to-compilers/)
-   is a complex set of programs that will check our code is valid,
-   convert it into some internal representation, [perform various optimisations](https://en.wikipedia.org/wiki/Optimizing_compiler) as
-   appropriate, convert this to [assembly
-   language](https://en.wikipedia.org/wiki/Assembly_language), and finally convert
-   this into native binary [machine
-   code](https://en.wikipedia.org/wiki/Machine_code) instructions. The result is
-   an [executable file](https://en.wikipedia.org/wiki/Executable), which
-   contains code that the CPU on your computer can execute directly.
+   This involves invoking the compiler on our code file(s) so that it can translate our C++ human-readable code into binary [machine instructions](https://www.geeksforgeeks.org/computer-organization-architecture/machine-instructions/).  The [compiler](https://www.geeksforgeeks.org/compiler-design/introduction-to-compilers/) is a complex set of programs that will check our code is valid, convert it into some internal representation, [perform various optimisations](https://en.wikipedia.org/wiki/Optimizing_compiler) as appropriate, convert this to [assembly language](https://en.wikipedia.org/wiki/Assembly_language), and finally convert this into native binary [machine code](https://en.wikipedia.org/wiki/Machine_code) instructions. The result is an [executable file](https://en.wikipedia.org/wiki/Executable), which contains code that the CPU on your computer can execute directly.
 
 3. **Invoke the resulting executable.**<br>
-   We can now run the executable file produced by the compilation step, test it,
-   and (most of the time) go back to step 1 and modify our C++ program as
-   necessary. On this course, we will invoke the programs we write on the
-   terminal, which will allow us to provide [command-line
-   arguments](https://en.wikipedia.org/wiki/Command-line_interface#Arguments) to
-   the program, and interact with it through its [standard input and output
-   streams](https://en.wikipedia.org/wiki/Standard_streams) (more on that in
-   later sessions!).
+   We can now run the executable file produced by the compilation step, test it, and (most of the time) go back to step 1 and modify our C++ program as necessary. On this course, we will invoke the programs we write on the terminal, which will allow us to provide [command-line arguments](https://en.wikipedia.org/wiki/Command-line_interface#Arguments) to the program, and interact with it through its [standard input and output streams](https://en.wikipedia.org/wiki/Standard_streams) (more on that in later sessions!).
 
 
 
@@ -969,7 +621,7 @@ confusion: everything in that folder relates to that project, and nothing else.
 > ▶️ Now, change your working directory to that folder, using the `cd` command.
 > 
 > Verify that your current working directory is
-> `/workspaces/oop_codespace/hello_world`, as expected. You can do this using the
+> `/workspaces/cpp_course/hello_world`, as expected. You can do this using the
 > `pwd` command, or by looking at your prompt (remember: the text in blue
 > corresponds to your current working directory).
 
@@ -1066,7 +718,7 @@ of the executable to be produced using the `-o` option:
 > ▶️ Compile your `main.cpp` file to produce an executable called `hello`, using
 > the following command:
 > ```bash
-> @jdtournier ➜ /workspaces/oop_codespace/hello_world (week_1A) $ g++ main.cpp -o hello
+> @jdtournier ➜ /workspaces/cpp_course/hello_world (week_1A) $ g++ main.cpp -o hello
 > ```
 > 
 > Verify that the executable `hello` was indeed produced by listing the contents of the
@@ -1103,7 +755,7 @@ risk](https://www.expressvpn.com/blog/cybersecurity-lessons-a-path-vulnerability
 
 > ▶️ Try running your command using its *absolute* path:
 > ```bash
-> @jdtournier ➜ /workspaces/oop_codespace/hello_world (week_1A) $ /workspaces/oop_codespace/hello_world/hello
+> @jdtournier ➜ /workspaces/cpp_course/hello_world (week_1A) $ /workspaces/cpp_course/hello_world/hello
 > Hello, World!
 > ```
 
@@ -1124,7 +776,7 @@ executable as being in the current folder, using the `.` special specifier
 
 > ▶️ Try running your command using its *relative* path:
 > ```bash
-> @jdtournier ➜ /workspaces/oop_codespace/hello_world (week_1A) $ ./hello
+> @jdtournier ➜ /workspaces/cpp_course/hello_world (week_1A) $ ./hello
 > Hello, World!
 > ```
 
