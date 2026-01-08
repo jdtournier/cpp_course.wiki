@@ -132,7 +132,7 @@ When using a regular `for` loop, it is common to declare an index variable (ofte
 int scores[5] = {10, 20, 30, 40, 50};
 
 for (int i = 0; i < 5; i++) {
-    std::cout << "Element " << i << ": " << scores[i] << std::endl;
+    std::cout << "Element " << i << ": " << scores[i] << "\n";
 }
 ```
 
@@ -143,7 +143,7 @@ While the regular `for` loop is effective, The C++11 standard introduced a more 
 Its syntax takes this form:
 ```cpp
 for (int value : scores) {
-    std::cout << value << std::endl;
+    std::cout << value << "\n";
 }
 ```
 In this case, the contents of the brackets after the `for` keyword differ substantially: we first declare a variable that will hold each element in turn, for each iteration. This variable should be of a type compatible with the elements stored in the array (an `int` in this case). We then have a colon (`:`) followed by the container (array) that we wish to loop over. The body of the `for` loop (the contents within the braces `{}`) will then be executed for each element, with the value of each element available in the variable we declared (`value` in the example above). 
@@ -155,7 +155,7 @@ We can read this as: for each element in `scores`, copy the element into the `in
 We introduced the [`auto` keyword]((1B)-Variables,-data-types,-and-control-flow#the-auto-keyword) in an earlier session, as a way of allowing the compiler to deduce the type we need from the context. This is often used with range-based `for` loops, for example:
 ```cpp
 for (auto value : scores) {
-    std::cout << value << std::endl;
+    std::cout << value << "\n";
 }
 ```
 Here, the compiler can deduce that the appropriate type for `value` must be `int`, since that is the type of the elements stored in `scores`.
@@ -179,7 +179,7 @@ However, in many cases we also need to know the index itself (i.e. the position 
 > 3. uses a `for` loop to print each element and its index,
 > 4. uses a range-based `for` loop to compute and print the sum of all elements.
 >
-> *[🔍 check your answer](_Solutions-2B#Use_of_1D_Arrays)*
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/1d_array/main.cpp)*
 >
 <br>
 
@@ -267,7 +267,7 @@ for (int i = 0; i < 2; ++i) {          // <- loop over rows
     for (int j = 0; j < 3; ++j) {      // <- loop over columns
         std::cout << matrix[i][j] << " ";
     }
-    std::cout << std::endl;     // <- insert a new line after each row
+    std::cout << "\n";     // <- insert a new line after each row
 }
 ```
 Output:
@@ -283,7 +283,7 @@ for (auto& row : matrix) {     // <- loop over rows
     for (int value : row) {    // <- loop over elements inside the row
         std::cout << value << " ";
     }
-    std::cout << std::endl;
+    std::cout << "\n";
 }
 ```
 The outer loop iterates over all the rows of the `matrix`: the element `matrix[0]` is itself an array of 3 `int` elements (as is `matrix[1]` and `matrix[2]`). Therefore, with the outer loop:
@@ -301,7 +301,7 @@ we iterate *once per row*, not once per element as was the case for the 1D array
 >     for (int value : row) {       // <- here, we can still capture each element by copy since an int is small
 >         std::cout << value << " ";
 >     }
->     std::cout << std::endl;
+>     std::cout << "\n";
 > }
 > ```
 
@@ -317,7 +317,7 @@ we iterate *once per row*, not once per element as was the case for the 1D array
 > 4. computes the sum and the average of all elements using a range-based `for` loop,
 > 5. prints the average and sum on the terminal.
 > 
-> *[🔍 check your answer](_Solutions-2B#Use of 2D Arrays)*
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/2d_array/main.cpp)*
 
 <br>
 
@@ -456,11 +456,11 @@ std::cout<< p;    // <- the raw value of p is the address of x: prints e.g., 0x7
 <br>
  
 > ▶️ Write a C++ program that:
-> 1. declares an integer variable x and assign it a value.
+> 1. declares an integer variable `x` and assigns it a value.
 > 2. declares a pointer `p` that stores the address of `x`.
 > 3. prints the value of `x`, the address stored in `p`, and the value obtained by dereferencing `p`
 > 
-> *[🔍 check your answer](_Solutions-2B#Use of pointers)*
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/pointers/main.cpp)*
 
 <br>
 
@@ -476,8 +476,8 @@ The variable `values` represent our array, but is implemented as a *pointer* hol
 
 The following two lines will therefore print the same memory address:
 ```cpp
-std::cout << values << std::endl;
-std::cout << &values[0] << std::endl;
+std::cout << values << "\n";
+std::cout << &values[0] << "\n";
 ```
 
 Let's create the following 1D and 2D arrays:
@@ -489,7 +489,7 @@ int p2[2][3] = { {1000, 500, 750}, {100, 200, 300} };
 
 The array variable `p1` (which is in fact a *pointer* to an `int`) holds the memory address of the first element, the second and third elements are contained at memory locations immediately following this, as shown in (a) in the figure below. The same concept is applied for 2-D arrays pointers (see (b) in the figure below). This is the reason why the compiler needs to know the sizes of higher-dimensional arrays at compile-time: from looking at Figure 2b alone we wouldn’t know if `p2` was a 2×3 array or a 3×2 array (or indeed a 1-D array of 6 elements). Therefore, this information needs to be specified in the array declaration, and will be remembered by the compiler so that it can access the array elements correctly.
 
-![Pointer diagram](assets/array&pointers.png)
+![Pointer diagram](assets/array_pointers.png)
 
 ### Pointer arithmetic
 
@@ -558,7 +558,7 @@ void printArray (int arr[], int size)
     for (int i = 0; i < size; ++i) {
         std::cout << arr[i] << " ";
     }
-    std::cout << std::endl;
+    std::cout << "\n";
 }
 
 int main() 
@@ -596,9 +596,11 @@ int main() {
 
 <br>
 
-> ▶️ Write a C++ function that computes the average of a 5x4 matrix of type `double`.
+> ▶️ Write a C++ function that computes the average of a 5x4 matrix of type `double`. 
 >
-> *[🔍 check your answer](_Solutions-2B#Use of matrix)*
+> Write a `main()` function declaring a 5x4 C-style array, initialise each element so that its value is the product of its (i,j) indices (i.e. M(i,j) = i×j), and use your function to compute and print out the average of the matrix.
+>
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/passing_array_to_function/main.cpp)*
 
 <br>
 
@@ -673,7 +675,7 @@ These data structures are part of the Standard Template Library (STL).
 
 So far, we have worked mainly with basic data types (int, float, char, etc.) and C-style arrays. While these are fundamental, modern C++ provides a rich set of higher-level data structures designed to make programs safer, clearer, and easier to maintain.
 
-These data structures are available through the Standard Template Library (STL), which includes a set of containers that are extremely useful and very widely used. These include:
+These data structures are available through the [Standard Template Library](https://www.geeksforgeeks.org/cpp/the-c-standard-template-library-stl/) (STL), which includes a set of containers that are extremely useful and very widely used. These include:
 
 - `std::vector<...>`: a *template class* used to hold a dymically-sized container of any other type.
 - `std::array<...>`: a *template class* used to hold a fixed-sized container of any other type.
@@ -731,7 +733,7 @@ int n = vec.size();
 > 
 > In the previous example, you will have noticed the use of syntax of this form:
 > ```cpp
-> mesg.size();
+> vec.size();
 > ```
 > 
 > We are using the [*dot operator*](https://www.geeksforgeeks.org/dot-operator-in-cpp/), which provides direct access to members of an *object*. It takes this general form:
@@ -817,9 +819,9 @@ vec.resize (6, 4);
 
 <br>
 
-> ▶️ Write a main that declare a vector of `int`, promt the user to enter a series of 3 integers on the terminal. Read in these values using `std::cin`, and *append* them to your vector using the `push_back()` method. Your program should then report the number of elements in the vector, their sum, and their product. 
-
-*[🔍 check your answer](_Solutions-2B#Vector example)*
+> ▶️ Write a `main()` function that declares a `std::vector` of `int`, prompts the user to enter a series of integers on the terminal (with the value zero to stop), reads in these values using `std::cin`, and *appends* them to your vector using the `push_back()` method until the value 0 is encountered. Your program should then report the number of elements in the vector, their sum, and their product. 
+> 
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/vector/main.cpp)*
 
 <br>
 
@@ -835,9 +837,9 @@ A `std::vector` is a C++ object. When passing it to a function, it can be passed
 
 <br>
 
-> ▶️ Write a function that returns the mean value of a std::vector<int>, and a main() function that declares a vector of four integers initialised to {1, 2, 3, 4}, computes the mean, and prints the result.
+> ▶️ Write a function that returns the mean value of a `std::vector<int>`, and a `main()` function that declares a vector of four integers initialised to {1, 2, 3, 4}, computes the mean, and prints the result.
 > 
-> *[🔍 check your answer](_Solutions-2B#Vector as paramter)*
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/passing_vector_to_function/main.cpp)*
 
 <br>
 
@@ -880,12 +882,12 @@ Like `std::vector`, `std::array` is a C++ object and can be passed to a function
 
 <br>
 
-> ▶️ Write a function that computes and returns the max value of a
-std::array<int, 5>. In main(), declare a std::array<int, 5> initialised to {1, 2, 3, 4, 5}, call the function, and print the result.
+> ▶️ Write a function that computes and returns the [root mean square value](https://en.wikipedia.org/wiki/Root_mean_square) of a `std::array<int,5>`. In `main()`, declare a `std::array<int,5>` initialised to {1, 2, 3, 4, 5}, call the function, and print the result.
 > 
-> *[🔍 check your answer](_Solutions-2B#Vector as paramter)*
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/array/main.cpp)*
 
 <br>
+
 
 ## The range-based `for` loop
 
@@ -937,9 +939,10 @@ This form of looping is not only cleaner, it is also more *expressive* (it's mor
 >
 > **Use the appropriate form of the `for` loop depending on the task.**
 >
-> *[🔍 check your answer](_Solutions-2B#Loop for Vector)*
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/looping_over_vector/main.cpp)*
 
 <br>
+
 
 ## The `std::string` class
 
@@ -969,7 +972,7 @@ In the above, note that `"some text"` is provided as a C-style [string literal](
 
 > ▶️ Write a program that declare a string called `name`. Initialise it to your own name, then use it to print out the greeting `Hello NAME!` (substituting NAME with your own name). 
 >
-> [🔍 check your answer](_Solutions-2B#String initialization)
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/string_init/main.cpp)*
 
 <br>
 
@@ -990,7 +993,9 @@ if (mesg.empty()) ...
 > ```
 > where `INPUT` was the string entered by the user.
 >
-> [🔍 check your answer](_Solutions-2B#String length)
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/string_length/main.cpp)*
+
+<br>
 
 > [!TIP]
 > You may be wondering how to print out inverted commas `"`, given that this is the symbol used to delimit the string. This is another case where the escape `\` symbol comes in handy: you can use the *escape sequence* `\"` to print out inverted commas *without* terminating the string. 
@@ -1058,7 +1063,7 @@ std::cout << "substring of size 3 starting from 7th character is: \"" << filenam
 
 > ▶️ Write a program to prompt the user for a filename, then read the filename from standard input into a `std::string`. Check whether the file ends with a `.txt` extension, and print out the filename with the `.txt` suffix removed (i.e. without the last 4 characters). 
 >
-> [🔍 check your answer](_Solutions-2B#String example)
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/string_length/main.cpp)*
 
 <br>
 
@@ -1138,41 +1143,41 @@ There are many more options to control formatting using `std::format`. Please re
 > ```
 > Do this using:
 > - `std::cout` directly
-> - by forming a `std::string`, using the concatenation operator
+> - by forming a `std::string`, using the concatenation operator and `std::to_string()`
 > - by forming a `std::string`, using the `std::format()` function
 >
-> [🔍 check your answer](_Solutions-2B#format-example)
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/string_formatting/main.cpp)*
 
 <br>
 
 
 
-# Introducing Basic STL Algorithms
+# Introducing STL algorithms
 
-## The Philosophy of the STL
+## The philosophy of the STL
 
-A central design principle of the C++ Standard Template Library (STL) is **separation of concerns**.
-Rather than combining data storage and operations into a single component, the STL clearly separates responsibilities into three distinct parts:
-- Containers -> to store the data
-- Algorithms -> to operate on the data
-- Iterators -> to connect Containers and Algorothms 
+A central design principle of the C++ Standard Template Library (STL) is **separation of concerns**. Rather than combining data storage and operations into a single component, the STL clearly separates responsibilities into three distinct parts:
+- Containers → to store the data
+- Algorithms → to operate on the data
+- Iterators → to connect containers and algorithms 
 
-### Containers: Store Data
-Containers are responsible only for storing and managing data.
-They decide:
+### Containers: store Data
+
+Containers are responsible only for storing and managing data. They decide:
 - how elements are stored in memory,
 - how memory is allocated and deallocated,
 - how elements are accessed.
 
-Examples include: `std::vector`, `std::array`, `std::list`, `std::string`
+Examples include: [`std::vector`](https://en.cppreference.com/w/cpp/container/vector.html), [`std::array`](https://en.cppreference.com/w/cpp/container/array.html), [`std::list`](https://en.cppreference.com/w/cpp/container/list.html), [`std::string`](https://www.geeksforgeeks.org/cpp/stdstring-class-in-c/).
 
-Containers do not implement operations such as sorting, searching, or counting. Their responsiility is purely data storage and access.
+Containers do not implement operations such as sorting, searching, or counting. Their responsibility is purely data storage and access.
+
 
 ### Algorithms: Operate on Data
 Algorithms perform operations on sequences of elements, such as:
-- searching (std::find)
-- counting (std::count)
-- sorting (std::sort)
+- searching (e.g. [`std::find()`](https://www.geeksforgeeks.org/cpp/std-find-in-cpp/))
+- counting (e.g. [`std::count()`](https://www.geeksforgeeks.org/cpp/std-count-cpp-stl/))
+- sorting (e.g. [`std::sort()`](https://www.geeksforgeeks.org/cpp/sort-c-stl/))
 
 Crucially, algorithms:
 - do not know which container they are operating on,
@@ -1181,60 +1186,128 @@ Crucially, algorithms:
 
 This makes algorithms reusable and independent of the underlying data structure.
 
-### Iterators: Connect Containers and Algorithms
+### Iterators: connect containers and algorithms
 
 Iterators act as the bridge between containers and algorithms. They:
 - provide a uniform way to access elements,
-- are smart pointers that allow algorithms to traverse container elements,
+- are 'smart pointers' that allow algorithms to traverse container elements,
 - hide the container’s internal memory layout.
 
-As an example the following instruction sorts the elements of the container *v* from beginning to end, provided the container supports random-access iterators.
-
+As an example, the following instruction sorts the elements of the container `v` from beginning to end, provided the container supports random-access iterators.
 ```cpp
-std::sort(v.begin(), v.end());
+std::sort (v.begin(), v.end());
 ```
 
-Common random-access iterators: 
-- `begin()` and `end()` return pointers to the first and past the last elements of *v*.
-- `cbegin()` and `cend()`: they behave like begin() and end(), but do not allow modification of the elements.
+STL containers all provide methods to obtain iterators to the beggining and end of their range: `begin()` and `end()`, which can be used to specify the *range* over which the algorithm is to be applied. These methods return a suitable iterator for that container, pointing to the first element (`begin()`) and *one position beyond the last element* (`end()`). STL containers also provide non-modifying versions, `cbegin()` and `cend()`, which can be used when the container is `const` or not to be modified for any reason.
 
-<br>
+Iterators are designed to be used like *pointers*. To illustrate, we can create a `std::vector` of `float` and obtain an *iterator* to its first element:
+```cpp
+std::vector<float> v = { 0.1, 0.2, 0.3, 0.4 };
+auto it = v.begin();  // <- 'it' is an iterator currently pointing to the first element in `v`
+```
+We can [dereference](https://www.geeksforgeeks.org/cpp/cpp-dereferencing/) to iterator to obtain the value of the corresponding element:
+```cpp
+// We can use the dereference operator to get the value pointed to by the iterator 'it':
+std::cout << "Value of first element is: " << *it << "\n";  // <- prints 0.1
+``` 
 
->[NOTE!]The STL favours *generic programming*, enabling a small set of algorithms to work across many data structures. STL algorithms are implemented using templates, which means 
->- algorithms are not tied to a specific container type
->- the same algorithm can operate on different containers
->- only a required interface must be provided
+We can increment the iterator to move it along to the next element:
+```cpp
+it++;    // <- increment iterator: now points to next element in container
+std::cout << "Value of the next element is: " << *it << "\n";  // <- now prints 0.2
+```
 
- **Not all algorithms work with all containers, each algorithm specifies the type of iterators it requires (e.g. random-access, bidirectional).**
+We can also add an integer to the iterator to move along by that many elements:
+```
+it += 2;    // <- iterator now points two elements further along
+std::cout << "Value of the that element is: " << *it << "\n";  // <- now prints 0.4
+```
+> [!IMPORTANT]
+> Note that the iterator to the end of the range `end()` will not point to a valid element: it points one element *beyond* the last one. Any attempt to dereference it will lead to [undefined behaviour](https://www.geeksforgeeks.org/cpp/undefined-behavior-c-cpp/)!
+>
+> This also means that when specifying a range over which an STL algorithm is to operate, the elements that will be considered range from the start (typically `v.begin()`) up to *but not including* the end (typically `v.end()`). This mirrors the ranges used for standard containers: an array of size 10 contains valid elements from index 0 up to index 9 &ndash; *not* 10.
 
-- Efficiency and Reliability: Discuss that STL algorithms are highly optimized
-  and battle-tested, making them safer and more efficient than writing custom
-  loops for common tasks.
+
+> [!NOTE]
+> What is the *type* of an iterator? This depends on the container and the data type it contains, and whether we are using e.g. `begin()` or `cbegin()`. For example:
+> ```cpp
+> std::vector<int> v (10, 0);
+> auto it = v.begin();      // <- actual type is 'std::vector<int>::iterator'
+> auto c_it = v.cbegin();   // <- actual type is 'std::vector<int>::const_iterator'
+> ```
+> As you can appreciate, iterators have somewhat obscure types, which is why they are invariably used in conjunction with the `auto` keyword, which makes the code much more readable and less error-prone.
+
+
+
 
 ## Efficiency and Reliability of STL Algorithms
+
 STL algorithms are designed to be:
-- Highly optimized: Implemented by experts and tuned for performance.
-- Battle-tested: Used and tested across millions of lines of production code.
-- Reliable: Carefully specified by the C++ standard and extensively validated.
-- Clear and expressive; Code states what is being done, not how.
+- Highly optimized: implemented by experts and tuned for performance.
+- Battle-tested: used and tested across millions of lines of production code.
+- Reliable: carefully specified by the C++ standard and extensively validated.
+- Clear and expressive: code states what is being done, not how.
 
-Use STL algorithms whenever a suitable one exists.
-They are safer, clearer, and typically more efficient than custom loops.
+The STL favours *generic programming*, enabling a small set of algorithms to work across many data structures. STL algorithms are implemented using templates, which means:
+- algorithms are not tied to a specific container type
+- the same algorithm can operate on different containers
+- the container only needs to provide the required interface
 
-## Basic Non-Modifying Algorithms
-Non-modifying algorithms are STL algorithms that do not change the contents of a container or size.
-They examine elements, compute values, or search for information, but leave the original data unchanged.
+> [!IMPORTANT]
+> **Not all algorithms work with all containers!**
+>
+> Each algorithm specifies the type of iterators it requires (e.g. random-access, bidirectional). Consult the online documentation for the specific algorithm and container you wish to use for details.
+
+Use STL algorithms whenever a suitable one exists. They are safer, clearer, and typically more efficient than writing your own custom implementation.
+
+> [!IMPORTANT]
+> To use most STL algorithms, we need to *include* the `<algorithm>` header file.
+
+
+## Basic non-modifying STL algorithms
+
+Non-modifying algorithms are STL algorithms that do not change the contents of a container or size. They examine elements, compute values, or search for information, but leave the original data unchanged.
 
 These algorithms are typically used to:
-	•	search for elements
-	•	count occurrences
-	•	test conditions
-	•	compute simple properties of a container
+- search for elements
+- count occurrences
+- test conditions
+- compute simple properties of a container
 
 Examples (given a container *v*):
-- `std::count(v.begin(), v.end(), value)` : Counting occurrences of a specific value.
-- `std::find(v.begin(), v.end(), value)`: Locating the first occurrence of a value, returning an iterator to that element orcthe end iterator of the range (e.g. `v.end()`).
-` if not found.
+
+### Counting occurrences of a specific value
+
+This counts how many times the value `value` occurs in the range specified (between `v.begin()` and `v.end()`):
+```cpp
+int num = std::count (v.begin(), v.end(), value);
+```
+
+### Locating the first occurrence of a value
+
+This returns an iterator to the first element in the range specified (`v.begin()` to `v.end()`) that matches the values `value` provided:
+```cpp
+auto match = std::find (v.begin(), v.end(), value);
+```
+If no element matching `value` is found, the algorithm will return `v.end()`.
+
+
+### Find the maximum element
+
+This returns an iterator to the maximum value in the range specified (`v.begin()` to `v.end()`):
+```cpp
+auto it = std::max_element (v.begin(), v.end());
+```
+
+We can then obtain the *index* of the element within the container, and get its *value* by dereferencing:
+```cpp
+int index = it - v.begin();   // <- using iterator (pointer) arithmetic
+int index = std::distance (v.begin(), it);    // alternative using std::distance() STL function
+
+auto value = *it;   // <- obtain value by dereferencing. 
+```
+
+### Example of STL algorithms in action
 
 ```cpp
 #include <algorithm>
@@ -1245,57 +1318,94 @@ int main()
 {
     std::vector<int> v = {1, 2, 3, 2, 4, 2};
 
-    int n = std::count(v.begin(), v.end(), 2); //count the number of 2 in v
-    std::cout << "Number of 2s: " << n << std::endl;
+    int n = std::count (v.begin(), v.end(), 2); //count the number of 2 in v
+    std::cout << "Number of 2s: " << n << "\n";
 
-    auto it = std::find(v.begin(), v.end(), 8); //Searches for the first occurrence of 8.  
+    auto it = std::find (v.begin(), v.end(), 8); //Searches for the first occurrence of 8.  
     if (it != v.end()) {
-        std::cout << "Value found: " << *it << std::endl;
+        std::cout << "Value found: " << *it << "\n";
     } else {
-        std::cout << "Value not found" << std::endl;
+        std::cout << "Value not found" << "\n";
     }
 }
 ```
 <br>
 
->▶️ Write a C++ program that declares an empty std::vector<int> and repeatedly prompts the user to enter integer values from the terminal. Input should continue until the user enters the character q, at which point input terminates.
+> ▶️ Write a C++ program that declares an empty `std::vector<int>` and repeatedly prompts the user to enter integer values from the terminal. Input should continue until the user enters the character `q`, at which point input terminates.
 >
->Once the input phase is complete, the program should count how many times the value 4 appears in the vector and print the result. Use an appropriate STL algorithm to perform this operation.
+> Once the input phase is complete, the program should count how many times the value 4 appears in the vector and print the result. Use an appropriate STL algorithm to perform this operation.
 >
->Next, the program should search for the first occurrence of the value 7 in the vector. If the value is found, print both the value and its index within the vector; if it is not found, print an appropriate message indicating that the value does not occur in the vector.
+> Next, the program should search for the first occurrence of the value 7 in the vector. If the value is found, print both the value and its index within the vector; if it is not found, print an appropriate message indicating that the value does not occur in the vector.
 >
->You should organise your program using functions where appropriate, pass vectors safely to functions, and use iterators to traverse the container.
+> You should organise your program using functions where appropriate, pass vectors safely to functions, and use iterators to traverse the container.
+> 
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/non-modifying_algorithms/main.cpp)*
 
-[🔍 check your answer](_Solutions-2B#Non Modifying Algorithms)
+<br>
 
 ## Basic Modifying Algorithms
 
-Modifying algorithms are STL algorithms that change the contents or the order of elements in a container. Unlike non-modifying algorithms, these operations alter the data stored in the container.
-
-They
-- are commonly used to reorder elements (e.g. sorting, reversing), transform values, replace specific values. 
+Modifying algorithms are STL algorithms that change the contents or the order of elements in a container. Unlike non-modifying algorithms, these operations alter the data stored in the container. They:
+- are commonly used to reorder elements (e.g. sorting, reversing), transform values, replace specific values, 
 - operate on a range of elements defined by iterators,
-- usually return void or an iterator,
+- usually return `void` or an iterator,
 - require non-const iterators, since elements are changed.
 
-### std::sort`
-The foundational sorting algorithm for efficient ordering of
-elements, sorts the elements in a range into ascending order. 
+### Removing elements from a container
+
+For some containers, we can remove the last element using `pop_back()`. But what if we need to remove elements from the beginning or middle of the container? In this case, we can use the [`erase()`](https://en.cppreference.com/w/cpp/container/vector/erase.html) method:
 ```cpp
-std::sort(v.begin(), v.end());
+std::vector<int> v = { 1, 2, 3, 4, 5 };
+v.erase (v.begin()+2);   // <- 'v' now contains { 1, 2, 4, 5 }
+v.erase (v.begin(), v.begin()+2);   // <- 'v' now contains { 4, 5 }
 ```
 
-
-- `std::erase`: necessary to remove elements from a vector.
-- `std::sort`: The foundational sorting algorithm for efficient ordering of
-  elements.
-
-- `std::reverse`: Reversing the order of elements in a range.
-- `std::transform`: Applying a function to every element and storing the result
-  elsewhere (often in a different vector).
-- `std::replace`: Replacing all occurrences of one value with another.
+If we wish to remove all occurences of a specific value from the container, we can use the `std::erase(https://en.cppreference.com/w/cpp/container/vector/erase2)` STL function instead (this was introduced with C++20):
+```cpp
+std::vector<int> v = { 1, 2, 3, 4, 5, 3, 4, 2, 3, 6 };
+int num_erased = std::erase (v, 3);   // <- 'v' now contains { 1, 2, 4, 5, 4, 2, 6 }
+std::cout << "Erased " << num_erased << " elements\n";
+```
+This function returns the number of matching elements that were erased.
 
 
+### Sorting
+
+To sort the elements of a container, we can use the `std::sort()` STL algorithm, which the values in the range provided (`v.begin()` to `v.end()`) in ascending order:
+```cpp
+std::sort (v.begin(), v.end());
+```
+
+We may sometimes need to sort in a different order, or according to different rules. There are various ways of handling this (though we will not cover them here):
+- provide a [predicate function](https://www.geeksforgeeks.org/dsa/binary-search-intuition-and-predicate-functions/) to `std::sort()`, either as a regular function, or as a [lambda expression](https://www.geeksforgeeks.org/cpp/lambda-expression-in-c/);
+- [operator overloading]((5A)-operator-overloading) (to define what the operator `<` means).
+
+### Reversing the order of elements 
+
+We can use [`std::reverse`](https://www.geeksforgeeks.org/cpp/stdreverse-in-c/) to reverse the order of elements in a range:
+```cpp
+std::vector<int> v = {1, 2, 3, 4, 5};
+std::reverse (v.begin(), v.end());   // <- 'v' now contains { 5, 4, 3, 2, 1 }
+```
+
+### Replacing a value with another
+
+We can use [`std::replace`](https://www.geeksforgeeks.org/cpp/stdreplace-stdreplace_if-c/) to replace all occurrences of one value with another:
+```cpp
+std::vector<int> v = { 2, 7, 8, 5, 2, 7, 3, 1 }; 
+std::replace (v.begin(), v.end(), 2, 1);   // <- 'v' now contains { 1, 7, 8, 5, 1, 7, 3, 1 }
+```
+
+> [!NOTE]
+> There are many other algorithms available in the STL, and sometimes they can be combined to produce very effective code with minimal effort. To know more, you are encouraged to practice and experiment as much as you can, taking inspiration from online resources such as [Fluent C++](https://www.fluentcpp.com/stl/).
 
 
-**TODO: make sure to have a small section about `auto`, picking up the thread from previous mentions of the keyword in prior sessions.** 
+<br>
+
+**TODO**
+
+> ▶️ Exercise for STL algorithms
+>
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/modifying_algorithms/main.cpp)*
+
+<br>
