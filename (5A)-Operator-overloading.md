@@ -76,7 +76,7 @@ In fact, we could define such an operator as a standalone, non-member function, 
 bool is_false (const MyClass& obj);
 ```
 *or* as a class member function or *method*:
-```
+```cpp
 class Myclass {
   public: 
     ...
@@ -90,7 +90,7 @@ Operator overloading can work with both variants (though the function *name* wil
 ### Binary operators
 
 *Binary* operators are so-called because they operate on two operands: left-hand side (RHS) and right-hand side (RHS). The operator sits *between* the operands. Examples of binary operators include:
-```
+```cpp
 int x, y;
 
 x+y;     // <- addition operator
@@ -104,7 +104,7 @@ std::string txt ("hello");
 txt += " world";  // <- string concatenation assignment operator
 ```
 Note that the two operands won't necessarily be of the same *type*:
-```
+```cpp
 Image im;
 double value;
 
@@ -167,7 +167,7 @@ M += A*B;
 
 #### Access to certain standard operations
 
-There are some operations that require classes to have the relevant operations defined. Of note, IO stream operations rely on the `<<` & `>>` operators, and we will only be able to use them directly if these are defined for our class.
+There are some operations that require classes to have the relevant operations defined. Of note, IO stream operations (i.e. using our class with `std::cout` or `std::cin`) rely on the `<<` & `>>` operators, and we will only be able to use them directly if these are defined for our class.
 
 Another example is the ability to use our class as an element in a `std::vector`: certain operations will only be possible if our class has a usable [copy assignment operator]((4B)-Basics-of-Object-Oriented-Programming:-classes#the-copy-assignment-operator) (again, this is rarely a concern as long as you rely on well-defined standard types).
 
@@ -189,6 +189,7 @@ class MyClass {
     bool ready() const { return m_initialised; }
   private:
     bool m_initialised;
+    ...
 };
 ```
 
@@ -226,7 +227,7 @@ which looks very similar to the way we [check whether our file has been opened](
 
 ### Defining an operator as a method
 
-We can also define the same operator as a class member function or method. In fact, this is generally the recommended approach:
+We can also define the same operator as a class member function, otherwise known as a *method*. In fact, this is generally the recommended approach:
 ```cpp
 class MyClass {
   public:
@@ -234,64 +235,233 @@ class MyClass {
     bool operator! () const { return !m_initialised; }
   private:
     int m_initialised;
+    ...
 };
 ```
 Note that in this case, we do not need to provide an argument to the method: it is already a member of the class, and therefore already has access to the relevant instance's members. 
 
 Note also that in contrast to the standalone case, the method is a class member and has access to private attributes. This means declaring operators as methods will typically be more flexible, allowing us to perform operations that might not be possible using our class's public interface. In the example above, the `operator!` method has access to the *private* attribute `m_initialised`, and so does not require a separate public `is_ready()` method.
 
+
+<br>
+
+> ▶️ Go back to our `compute_mean` project, and overload the *logical negation* operator for the `Patient` class to check the validity of its content. It should return `true` if either of the patient ID string or the data vector are empty. 
+> 
+> Use this operator to validate the data for each patient before adding it to the `PatientDataList` in the `load_data*()` function. Compile and run your code to validate its operation. 
+> 
+> **[Click here to access the initial project files](../tree/main/examples/5A/process_patient_data/)**
+>
+> *[🔍 check your answer](../tree/5A_negation_operator/examples/5A/process_patient_data/) (or check the [diff](../commit/5A_negation_operator))*
+
+<br>
+
+
+
 # Overloading the subscript operator
 
-TODO
+Another commonly-overloaded operator is the [subscript (square brackets) operator (`[]`)](https://www.geeksforgeeks.org/cpp/overloading-subscript-or-array-index-operator-in-c/). This time however, the operator is a *binary* operator: there are two operands: the container, and the index to the desired element. Moreover, the subscript operator cannot be implemented as a standalone non-member function: it must be implemented as a member function. Since the container object is the instance that the operator method is being invoked on, we don't need to provide it as an explicit argument &ndash; we only need to provide the index of the element to return. In this case, the operator should return a variable of the same type as the elements our class contains.
+
+To illustrate, consider a class that contains a `std::vector` attribute (amongst other attributes), for example:
+```cpp
+class MyContainer {
+  public:
+    ...
+  private:
+    std::vector<double> m_data;
+    ...
+};
+```
+
+## Simple subscript operator: return by value
+
+While we could add getter & setter methods to access the vector and/or its elements (and in many cases, that would be a perfectly sensible approach), we can instead decide to overload the subscript operator:
+```cpp
+class MyContainer {
+  public:
+    ...
+    double operator[] (int i) const { return m_data[i]; }     // <- subscript operator
+
+  private:
+    std::vector<double> m_data;
+    ...
+};
+```
+This then allows us to use our class as if it was an array, for example:
+```cpp
+MyContainer V;
+...
+std::cout << "first element: " << V[0] << "\n";
+```
+
+Some notes about the above:
+- It only makes sense to overload the subscript operator if our class somehow represent a *container*, whose elements can be indexed in a meaningful way.
+- The subscript operator must be declared as a class member (method). It takes this specific form:
+  ```cpp
+  ElementType operator[] (int index);
+  ```
+  or:
+  ```cpp
+  ElementType operator[] (int index) const ;
+  ```
+  where `ElementType` is the type of the data stored in our class.
 
 
-## General rules for operator overloading
+## More flexible subscript operator: return by reference
 
-As we saw above, there are two ways we can declare operators: as standalone non-member functions, or as member functions (aka *methods*). But which approach should be used in any given context? This will depend on the specific operator and the type of its operands. 
+As written above, the subscript operator acts as a *getter*: it returns the value (by copy) of the specified element. This is why the operator is marked `const` in the example above: since we are returning a *copy*, there is no scope for the contents of our vector to be modified. 
 
-Some operators can *only* be declared as class members:
-- assignment `=`
-- subscript `[]`
-- function call `()`
-- pointer member access `->`
+However, our operator can also return a *reference*, which brings the following advantages:
+- efficiency: if the elements stored are large, returning a reference is much cheaper than returning a full copy.
+- ability to modify the element: returning a reference to the specific element in our vector means that its value can be modified by the invoking code (this mirrors [pass-by-reference for function arguments]((2A)-Functions#pass-by-reference): here, we are *returning* a reference).
 
-Other operators can be declared as either standalone functions or class members, while others can only be declared as standalone functions. It can be difficult to figure out which is best, but in general:
-- *unary* operators will be declared as class members
-- *binary* operators:
-  - will often be declared as standalone functions if they do not modify either operand and/or there is some symmetry to the operation. For example, `a*b` should not modify either `a` or `b`, and the operation is symmetric between `a` & `b` &ndash; it is therefore best declared *outside* the class (if possible).
-  - will often be declared as methods (class members) if they modify the LHS operand. For example, `a+=b` will modify the LHS operand (`a`), and is therefore best declared as a class member.
-  - can only be declared as standalone functions if the LHS operand is of a different type. The main example here is the stream insertion and extraction operators (e.g. `std::cout << x`), since the LHS is of class `std::ostream` (or `std::istream` for the stream extraction operator).
+This is what this would look like:
+```cpp
+class MyContainer {
+  public:
+    ...
+    double& operator[] (int i) { return m_data[i]; }     // <- return a reference
 
-In some cases, operators will require access to private class members, and the public methods that would be required to allow it to work cannot or should not be added to the class interface. There are two ways to deal with this: declare the operator as a class member (if possible), or declare the operator as a [`friend` function](#friend-function).
+  private:
+    std::vector<double> m_data;
+    ...
+};
+```
+By returning a reference, the invoking code can now modify the value in place: any operations on the return value are no longer being applied to a *copy*, but to the *original variable*, which sits in our vector! This allows us to use our class like this:
+```cpp
+MyContainer V;
+...
+V[0] = 1.234;   // <- assign to a reference to the element in our vector
+```
 
-As a general rule, operators should retain their original meaning to avoid confusion for other developers. If your class overloads the addition operator, its action should make sense as an addition!
+## Maintaining const-ness
 
-> [!TIP]
-> Operator overloading should be used sparingly, and only where it makes sense and helps other parts of the code to be cleaner and more expressive.
+Returning by reference is useful, but it introduces a problem if we are interacting with our class within a `const` context. For example (assume we have defined a `num_elements()` method for `MyContainer`):
+```cpp
+double get_average (const MyContainer& V) 
+{
+  double sum = 0.0;
+  for (int n = 0; n < V.num_elements(); n++)
+   sum += V[n];       // <- ERROR: operator[] is not const!
+  return sum / V.num_elements();
+}
+```
+The above code will not compile, since our container `V` is passed via a `const` reference, and the compiler must guarantee that `V` will therefore not be modified within `get_average()`. This means the compiler will not allows us to use any non-`const` methods of `MyContainer` within `get_average()`. But we have declared the `operator[]` method as non-`const`: we cannot use it here. Even though we can plainly see that the actual code to be executed will indeed not modify our container (we are not assigning to the elements of `V`), the compiler will not in general be able to inspect the implementation of our `operator[]` to verify this (remember, the method *definition* could be in a separate `cpp` file). 
 
-# Overloading the stream operators
+For this to work, we need to declare our operator as a `const` method:
+```cpp
+class MyContainer {
+  public:
+    ...
+    const double& operator[] (int i) const { return m_data[i]; }     // <- return a const reference
 
-## The stream insertion operator (`<<`)
+  private:
+    std::vector<double> m_data;
+    ...
+};
+```
+Note that we now need to also return a `const` reference &ndash; the compiler will not allow us to return a non-`const` reference to one of our attributes if the method is marked `const`. 
 
-The stream insertion operator (`<<`) is often overloaded as it can be used to output a formatted version of our class. This can be useful for debugging and other purposes.
+When written like this, our class can now be used in our `get_average()` function. But we are now no longer able to assign to our elements:
+```cpp
+MyContainer V;
+...
+V[0] = 1.234;   // <- ERROR: V[0] returns a const reference: we can't assign to it!
+```
+How can we get around this? By defining *both* versions.
 
-It is a *binary operator*, as there are two operands: the stream and the object being inserted. The object to be fed into the stream is on the *right-hand side* of the operator. This means this operator cannot be a member function of our class &ndash; but we also can't simply add it as a member of the stream class!
+## const *and* non-const subscript operators
 
-This operator is therefore best written as a *standalone function*, which overloads the stream insertion operator. For a class called `MyClass`, this is what it will typically looks like:
+To allow operators such as the subscript operator (and other methods) to operate in both `const` and non-`const` environments, the C++ standard allows us to declare both versions:
+```cpp
+class MyContainer {
+  public:
+    ...
+    const double& operator[] (int i) const { return m_data[i]; }  // <- used when object is const 
+    double& operator[] (int i) { return m_data[i]; }              // <- used when object is non-const
+
+  private:
+    std::vector<double> m_data;
+    ...
+};
+```
+What this does is provide one version that will be used when the object that the method is invoked on is `const`, and another version that will be used when the object is not `const`. This is a common thing to do, and can also be applied to other methods if required. Very often, both methods are implemented identically &ndash; which may seem odd, but it does allow the two methods to work differently if appropriate.
+
+> [!NOTE]
+> The example above does not require the use of operator overloading: we can provide very similar functionality in other ways, for example:
+> ```cpp
+> class MyContainer {
+>   public:
+>     ...
+>     double get_data (int i) const { return m_data[i]; }         // <- 'standard' getter method
+>     void set_data (int i, double value) { m_data[i] = value; }  // <- 'standard' setter method
+>
+>     double& at (int i) { return m_data[i]; }  // <- return a reference to the specific element of the data vector
+>     const double& at (int i) const { return m_data[i]; } // <- along with an equivalent const version
+>
+>     std::vector<double>& data () { return m_data; }  // <- return a reference to the data vector
+>     const std::vector<double>& data () const { return m_data; } // <- along with an equivalent const version
+>     ...
+>   private:
+>     std::vector<double> m_data;
+>     ...
+> };
+> ```
+> To illustrate what difference this makes, consider the following example, written using our overloaded subscript operator, and what this would look like using each of our alternative approaches:
+> ```cpp
+> MyContainer V;
+> ...
+> V[0] += 1.3;                          // <- using subscript operator
+> V.set_data (0, v.get_data(0)+1.3);    // <- using getter / setter
+> V.at(0) += 1.3;      // <- using at() methods (most similar to subscript operator approach)
+> V.data()[0] += 1.3;  // <- using data() methods 
+> ```
+> Clearly, the subscript operator approach is the most concise, and assuming it makes sense for `MyContainer` to have a subscript operator, also the most expressive. 
+
+<br>
+
+> [!WARNING]
+> It may be tempting to use operator overloading everywhere, but it is best used sparingly, and only in situations where it makes sense. 
+>
+> For example, look back at [our `Student` class]((4A)-User-defined-data-types:-struct,-enum,-type-aliases#defining-methods-outside-the-class-declaration): we had added an attribute to hold the list of module marks, weights and module names (a `std::vector<ModuleMark>`). We could easily overload the subscript operator to return an element of this vector, but this is probably not a good idea: given an object of type `Student`, other developers not familiar with our code will likely struggle to understand what we mean by e.g.:
+> ```cpp
+> current_student[0].mark
+> ```
+> In such a situation, it is likely better to use a named method to access the module marks. For example, a method named `module(int index)` could be used instead, allowing us to write the equivalent statement to the example above as:
+> ```cpp
+> current_student.module(0).mark
+> ```
+> Which version do you think is the most easily understood and expressive? 
+
+
+<br>
+
+> ▶️ Carrying on with our `compute_mean` project, replace the `PatientDataList` type alias with a class of the same name, with a `std::vector<PatientData>` as a private attribute. Add public methods to query the number of patients in the list, overload the *logical negation* operator to return `true` if the list is empty, and overload the *subscript* operator to access the data for a given patient. The class should not allow its data to be modified once initialised. 
+> 
+> Use this class as the return value of the `load_data()` function. Compile and run your code to validate its operation. 
+> 
+> *[🔍 check your answer](../tree/5A_negation_operator/examples/5A/process_patient_data/) (or check the [diff](../commit/5A_subscript_operator))*
+
+<br>
+
+# Overloading the stream insertion operator
+
+The stream insertion operator (`<<`) is also commonly overloaded as it can be used to output a formatted version of our class. This can be useful for debugging and other purposes.
+
+Again, it is a *binary operator*, as there are two operands: the stream and the object being inserted. The object to be fed into the stream is on the *right-hand side* of the operator. This means this operator cannot be a member function of our class &ndash; but we also can't simply add it as a member of the stream class!
+
+This operator is therefore best written as a standalone, non-member function, which overloads the stream insertion operator. For a class called `MyClass`, this is what it will typically looks like:
 ```cpp
 std::ostream& operator<< (std::ostream& stream, const MyClass& obj);
 ```
 As before, this looks like a regular function, but with the special name `operator<<`. It takes two arguments:
 
 - the stream object (as a non-`const` reference)
-  - we use the `std::ostream` class, which is the *base class* for all *output* streams (this will make more sense when we cover inheritance).
-  - we take a non-`const` reference since pushing data into the stream is clearly a *modifying* operation.
+  - we use the `std::ostream` class, which is the *base class* for all *output* streams (this will make more sense when we cover inheritance). This means our method will work with `std::cout` and file output streams (which are of type `std::ofstream`, and *derive* from the `std::ostream` base class). 
+  - we take a non-`const` reference since pushing data into the stream will clearly *modify* the stream.
 - the object to be inserted (typically as a `const` reference)
   - here, we use our `MyClass` class to illustrate
 
-It returns a *reference* to the stream that was originally provided as the first argument
-
-This allows insertion statements to be daisy-chained, by evaluating left-to-right:
+It returns a *reference* to the stream that was originally provided as the first argument. This allows insertion statements to be daisy-chained one after the other, by evaluating left-to-right. To illustrate, the statement below involves 3 nested evaluations of the stream insertion operator:
 ```cpp
  stream << "Image is " << image  << "\n";
 ╰─────────────────────╯
@@ -301,455 +471,142 @@ This allows insertion statements to be daisy-chained, by evaluating left-to-righ
                    ⇓
                 stream        << "\n";
 ```
+The first stage to be evaluated is `stream << "Image is "`, which returns a reference to `stream`. This means we can immediately use it as the LHS operand for the next stage, and so on until the end of the statement.
 
-## Overloading the insertion operator
+## What does this look like?
 
-What about the implementation of our insertion operator?
-
-Here is what we might do for the `Image` class:
+To illustrate how to overload the stream insertion operator, consider the following simple class to represent a 2D vector:
 ```cpp
-std::ostream& operator<< (std::ostream& stream, const Image& image)
+class Vector2D {
+  public:
+    double operator[](int i) const { return m_vec[i]; }
+    double& operator[](int i) { return m_vec[i]; }
+
+  private:
+    std::array<double,2> m_vec;
+};
+```
+We want to be able to feed an object of type `Vector2D` in statements such as, for example:
+```cpp
+Vector2D v;
+...
+std::cout << "vector is set to " << v << " - starting processing...\n";
+```
+which should produce output in the form:
+```
+vector is set to (1.2,2) - starting processing...
+```
+
+We can do this by writing this code:
+```cpp
+std::ostream& operator<< (std::ostream& stream, const Vector2D& vec)
 {
-  stream << "Image of size " << image.width() << "x" << image.height();
+  stream << "(" << vec[0] << "," << vec[1] << ")";
+  return stream;
+}
+```
+Note that this needs to occur *after* the `Vector2D` class has been declared.
+
+<br>
+
+> ▶️ Modify the code for [our `Student` class]((4A)-User-defined-data-types:-struct,-enum,-type-aliases#defining-methods-outside-the-class-declaration) to overload the stream insertion operator for the `Student` class, so that it can be used to print out the information about the student to the terminal, in the same format as with the current code.
+> 
+> Use this operator in the `main()` function. Compile and run your code to validate its operation. 
+>
+> **[Click here to access the initial project files](../tree/main/examples/5A/student_class/)**
+>
+> *[🔍 check your answer](../tree/5A_student_insertion_operator/examples/5A/student_class/) (or check the [diff](../commit/5A_student_insertion_operator))*
+
+<br>
+
+
+
+## Friend functions
+
+In the previous example, it was possible to define an independent function for stream the insertion operator because we could rely on the existing public `const` methods of the class to perform what was required. But what if our operator requires access to *private* members? Many operators can be declared as member functions, but not all &ndash; including the stream operators. 
+
+To handle such cases, the `friend` keyword can be used to declare that an otherwise non-member function (or class) can access private members of our class. The example below should illustrate how this is done:
+```cpp
+class Vector2D {
+  public:
+    ...
+    friend std::ostream& operator<< (std::ostream& stream, const Vector2D& v);
+};
+```
+Note that:
+- We need to place the declaration of our function *within the scope of the class*.
+- The `friend` keyword is placed at the front of the declaration.
+- The full definition can be provided at the point of declaration (in which case it is implicitly declared `inline`), or elsewhere as any other regular function.
+- Private members of the class can now be accessed within the `friend` function.
+
+We can define the function immediately at the point of declaration:
+```cpp
+class Vector2D {
+  public:
+    ...
+    friend std::ostream& operator<< (std::ostream& stream, const Vector2D& v) 
+    {
+      // note: we can access private members directly:
+      stream << "(" << v.m_vec[0] << "," << v.m_vec[1] << ")";
+      return stream;
+    }
+};
+```
+
+Alternatively, we can place the definition elsewhere in the code, for example in a separate `cpp` file:
+
+**in `vector2d.h`:**
+```cpp
+class Vector2D {
+  public:
+    ...
+    friend std::ostream& operator<< (std::ostream& stream, const Vector2D& v);
+};
+```
+
+**`vector2d.cpp`:**
+```cpp
+#include "vector2d.h"
+
+std::ostream& operator<< (std::ostream& stream, const Vector2D& v) {
+  stream << "(" << v.m_vec[0] << "," << v.m_vec[1] << ")"; 
   return stream;
 }
 ```
 
-Which we can then use in our own code:
-```
-  ...
-  std::cout << image << "\n";
-  ...
-```
 
-# Friend functions
 
-In the previous example, it was possible to define an independent function for the
-insertion operator because we only needed to access public `const` methods of
-the class
-
-... but what if we needed access to *private* members?
-
-If necessary, a function (or class) can be declared as a `friend`:
+It is not unusual to declare the insertion and extraction operators as `friend` function as they sometimes need access to private members, and cannot be explicit members of the class. In our case, there is no need to declare the insertion operator as `friend`, as the class already provides public methods that allows us to do what is needed:
 ```cpp
-class Image {
-  public:
-    ...
-    friend std::ostream& operator<< (std::ostream& stream, const Image& image);
-};
+// this version uses the public operator[] method, and does not need to be declared as a friend:
+std::ostream& operator<< (std::ostream& stream, const Vector2D& v) {
+  stream << "(" << v[0] << "," << v[1] << ")";
+  return stream;
+}
 ```
-This is done by:
-- placing the declaration within the scope of the class
-- using the `friend` keyword at the front of the declaration
-- the full definition still remains outside of the class
 
-&rArr; This function will now be able to access private members of our `Image` class
-
-It is fairly common to declare the insertion and extraction operators as
-`friend` because:
-- they cannot be explicit members of the class
-- they often need access to private members
-
-In our case, there is no need to declare the insertion operator as `friend`
-- we can do everything we need using public methods
-- ... but if we needed to, this is the recommended way to do it
-
-When should you declare a function or class as a `friend`?
-- there is no simple rule...
-- the [C++ FAQ
-  states](https://isocpp.org/wiki/faq/friends#member-vs-friend-fns): *"Use a
-member when you can, and a `friend` when you have to"*
+Note that any function or class can be declared as a `friend`. However, the general recommendation is to only use the `friend` keyword as a last resort, when there is no other alternative. For example, the [C++ FAQ states](https://isocpp.org/wiki/faq/friends#member-vs-friend-fns): *"Use a member when you can, and a `friend` when you have to"*.
 
 
-- The Insertion Operator (`<<`):
-  - Overloading `operator<<` for output (e.g., printing an object to `std::cout`).
-  - Necessity of implementing it as a non-member friend function (since the left operand is `std::ostream&`).
-  - Returning a reference to `std::ostream` to allow for chaining (e.g., `cout << obj1 << obj2;`).
-
-- The Extraction Operator (`>>`):
-  - Overloading `operator>>` for input (e.g., reading data from `std::cin` into an object).
-  - Implementing it as a non-member `friend` function.
-  - Returning a reference to `std::istream` for chaining.
-
-# Implementing Binary Operators
-
-- Member Function Overloading: Defining binary operators (like `+`, `-`, `*`) as member functions of the class.
-  - The left-hand operand is the object itself (`*this`).
-  - The right-hand operand is passed as an argument.
-  - Returning a new object of the class type to support chaining.
-
-- Non-Member Function Overloading (Friend Functions): 
-  - Understanding when an operator must be implemented as a non-member function
-    (often when the left-hand operand is not an object of the class, like with
-    `cout << object`).
-  - Introduction to `friend` functions to grant non-member functions access to the private and protected members of the class.
-
-
-# Overloading Unary and Assignment Operators
-
-- Unary Operators: Overloading operators like prefix/postfix increment (`++`) and decrement (`--`).
-- Distinguishing the syntax for prefix (`operator++()`) and postfix (`operator++(int)`).
-
-- Assignment Operator (`=`):
-  - Understanding the compiler-generated assignment operator.
-  - The need for deep copying when class members involve dynamically allocated memory (connecting back to destructors and the Rule of Three/Five).
-  - Implementing a robust assignment operator to handle self-assignment (e.g., `obj1 = obj1;`).
-
-# Overloading Comparison Operators
-
-- Overloading relational operators (e.g., `==`, `!=`, `<`, `>`).
-- Implementing `==` and deriving other operators (like `!=`) from it to minimize duplicate code.
-
-# Overloading the subscript and parenthesis operators
-
-- Useful to access elements of a container
-  - demonstrate using an Image class
-- subscript operator can only use a single argument (index) (though this has
-  been relaxed in C++23)
-- parenthesis operator can be used to implement function objects
-  - useful for use with STL algorithms, for example
-
-
-
-This can be used to good effect to write *predicate functions* to use with STL algorithms. For example, imagine we need to sort a list of numbers according to their absolute distance to some value `target`, which we can only know at runtime. We would need to provide a  
-
----
-
----
-
-# Operator overloading
-
-C++ allows us to specify the action of the different operators for our classes
-
-Most standard C++ operators can be overloaded:
-- `!`, `+`, `-`, `*`, `/`, `%`, `++`, `--`, `=`, `==`, `<`, `>`, `<<`, `>>`, `()`, `[]`, ...
-Different operators need to be defined differently depending on whether they are [*unary* or *binary* operators](https://www.geeksforgeeks.org/difference-between-unary-and-binary-operators/)
-- i.e. whether act on one or two operands
-
-
-
-# Overloading the insertion operator
-
-
-
-# Overloading the subscript operator
-
-Another commonly-overloaded operator is the [subscript (square brackets) operator (`[]`)](https://www.learncpp.com/cpp-tutorial/overloading-the-subscript-operator/). This time however, the operator can only take a single argument
-- Note: [C++23 relaxes this restriction to allow multidimensional subscripting](https://www.sandordargo.com/blog/2023/08/09/cpp23-multidimensional-subscription-operator).
-
-The syntax is otherwise identical to the bracket operator
-- Let's illustrate by overloading the subscript operator for our `Dataset` class
-
-We declare it in the same way as the bracket operator
-- but with the special name `operator[]` and a single argument
-
-```cpp
-class Dataset {
-  public:
-    ...
-    Image&       operator[] (int n)       { return m_slices[n]; }
-    const Image& operator[] (int n) const { return m_slices[n]; }
-    ...
-};
-```
 <br>
 
-> ▶️ add a subscript operator to the `Dataset` class, and use it in your own code. Remove the now-redundant `.get()` method
+> ▶️ Modify the stream insertion operator code you wrote in the previous [`Student` class]((4A)-User-defined-data-types:-struct,-enum,-type-aliases#defining-methods-outside-the-class-declaration) example, extending its functionality to also print out the list of modules taken, including their description, score, and weighting &ndash; without adding any public methods to the `Student` class.
+> 
+> Compile and run your code to validate its operation. 
+>
+> *[🔍 check your answer](../tree/5A_student_friend_insertion_operator/examples/5A/student_class/) (or check the [diff](../commit/5A_student_friend_insertion_operator))*
 
 <br>
 
 
-# Overloading the bracket operator
-
-[Overloading the bracket operator](https://www.learncpp.com/cpp-tutorial/overloading-the-parenthesis-operator/) allows us to use our class almost like a function:
-```cpp
-Image image;
-
-// use the bracket operator as a getter method:
-std::cout << "value at (12,21) = " << image(12,21) << "\n";
-
-// ... or use it as a setter method:
-image(12,21) = 1023;
-```
-By overloading the bracket operator, we can replace our `.get()` & `.set()` method with a simpler and more intuitive syntax
-
-The bracket operator is allowed to take any number of arguments
-- you can even have multiple overloads, each with different numbers of arguments in the same class!
-- in our case, we just need it to take 2 arguments: the coordinates of the desired pixel 
-
-To overload this operator, we declare it like any other method
-- but with the special name `operator()`
-- to be able to modify the intensities values, we need to return a *reference* to the pixel intensity
-- to use our class in a `const` context, we need to provide both a `const` *and* a non-`const` version 
-
-```cpp
-class Image {
-  public:
-    ...
-    int&       operator() (int x, int y)       { return m_data[x + m_dim[0]*y]; }
-    const int& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-};
-```
-The method name is specified as `operator()`
-
-Both methods return a *reference* to the pixel intensity
-- technically, the `const` version could just return the value itself, since an `int` is a small object
-
-Returning a *reference* to the pixel intensity allows the invoking code to modify that value:
-```cpp
-  Image image;
-  ...
-  image(12,21) = 1021;
-```
-The `const` version returns a `const` reference
-- otherwise this method could not be considered `const`
-
-Both methods otherwise do exactly the same thing!
-- the only difference is whether the reference returned is `const`
-
-However, there will be cases where the two versions work slightly differently
-
-Why do we need two almost identical `const` and non-`const` versions?
-- When we pass our class to a function as a `const` value or reference, that function can *only* use `const` methods of our class
-  - otherwise the compiler can't guarantee that the class won't be modified!
-- In a context where our class is not `const`, the compiler will use the non-`const` version
-
-# Why `const` and non-`const`?
-
-Consider this simple function to find the maximum intensity in the image:
-
-```cpp
-int max (const Image& image) 
-{
-  int maxval = `image(0,0)`;
-  for (int y = 0; y < image.height(); y++)
-    for (int x = 0; x < image.width(); x++)
-      maxval = std::max (maxval, `image(x,y)`);
-  return maxval;
-}
-```
-
-This can only work if a `const` version of `Image::operator()` is available
-- this is because the `image` argument should not be modified, and is provided as a `const` reference
-- the `image` object is `const` within the context of this function &ndash; it cannot be modified
-
-&rArr; only `const` methods of `image` can be used in this function
-
-Consider this simple function to add a constant intensity to the image:
-
-```cpp
-void add (Image& image, int val) 
-{
-  for (int y = 0; y < image.height(); y++)
-    for (int x = 0; x < image.width(); x++)
-      `image(x,y)` += val; 
-}
-```
-
-This can only work if a non-`const` version of `Image::operator()` is available
-- the `image` object needs to be modified &ndash; we are adding to the intensities. 
-- it therefore cannot be passed as a `const` argument
-- note that it does need to be provided as a (modifiable) reference since we want to change the intensity values in the original image
-
-&rArr; In this case, the non-`const` version will be used
-
-<br>
-
-> ▶️ exercise
-
-<br>
-
-
-# Exercise
-
-```
-class Image {
-  public:
-    ...
-    int&       operator() (int x, int y)       { return m_data[x + m_dim[0]*y]; }
-    const int& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-};
-```
-
-.explain-bottom[
-Exercise: add overloaded bracket operators to your own `Image` class, and
-modify your code to display the first image slice.
-
-<br>You can then remove your `.get()` & `.set()` methods
-
----
-
-**In `image.h`:**
-```
-class Image {
-  public:
-    ...
-*   int&       operator() (int x, int y)       { return m_data[x + m_dim[0]*y]; }
-*   const int& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-    ...
-};
-```
-
-**In `fmri.cpp`:**
-```
-void run (std::vector<std::string>& args)
-{
-  ...
-  Dataset data ({ args.begin()+2, args.end() });
-  ...
-* TG::imshow (data.get(0), 0, 4000);
-  ...
-}
-```
-
----
-
-**In `dataset.cpp`:**
-```
-std::vector<int> Dataset::get_timecourse (int x, int y) const
-{
-  std::vector<int> vals (size());
-  for (unsigned int n = 0; n < size(); ++n)
-*   vals[n] = m_slices[n](x,y);
-  return vals;
-}
-```
-
----
-
-# Expected output
-
-![:scale 100%](images/fmri3.png)
-
---
-
-That image is a bit too small...
-- thankfully, the `terminal_graphics` library provides a convenience function
-  to upscale an image: 
-  `TG::magnify (image, scale_factor)`
-
----
-
-**In `fmri.cpp`:**
-```
-void run (std::vector<std::string>& args)
-{
-  ...
-  Dataset data ({ args.begin()+2, args.end() });
-  ...
-  TG::imshow (`TG::magnify (data.get(0), 4)`, 0, 4000);
-
-  ...
-}
-```
-
----
-
-# Expected output
-
-.center[
-![:scale 90%](images/fmri4.png)
-]
-
-
-
----
-name: overload_subscript
-
----
-class: section
-
-# Exercises
-
----
-
-# Exercise
-
-- add an insertion operator for the `Image` class
-
-- add an insertion operator for the `Dataset` class
-  - this should provide information about each image in the dataset
-  - ... using the `Image` class insertion operator!
-
-- use your `Dataset` insertion operator in the `run()` function 
-  - only use it when in verbose mode &ndash; this might be useful for debugging!
-
-
----
-
-**In `image.h`:**
-```
-...
-*#include <iostream>
-
-...
-
-*inline std::ostream& operator<< (std::ostream& out, const Image& image)
-*{
-* out << "Image of size " << image.width() << "x" << image.height();
-* return out;
-*}
-```
-
-**In `dataset.h`:**
-```
-*inline std::ostream& operator<< (std::ostream& out, const Dataset& data)
-*{
-* out << "Data set with " << data.size() << " images:\n";
-* for (unsigned int n = 0; n < data.size(); ++n)
-*   out << "  image " << n << ": " << data[n] << "\n";
-* return out;
-*}
-```
-
----
-
-**In `fmri.cpp`:**
-```
-  ...
-  Dataset data ({ args.begin()+2, args.end() });
-* std::cerr << data << "\n";
-  ...
-```
-
----
-class: section
-
-# Completing the fMRI project
-
----
-
-# Final touches
-
-We now have all the machinery in place to finish the project
-- an `Image` class to represent a single slice of data
-- the ability to display an image on the terminal
-- a `Dataset` class to represent a set of images as a time series
-- the ability to extract the time course for the image intensity for a given
-  pixel
-- the ability to load the task time course
-
-All that remains to be done is to compute the correlation coefficient and
-display!
-
----
-
-# Exercises
-
-- Add a function to compute the correlation coefficient between the signal 
-  and the task time courses
-  - report the value of the correlation coefficient for the pixel of interest
-    on the terminal
-
-- Add a different function to compute the image of correlation coefficients for
-  every pixel in the image, and diplay this image on the terminal
-  - use your previous function to compute a single correlation coefficient
-  - hint: you will need to rescale your correlation coefficient values (which
-    range from -1 &rarr; 1) to allow them to be stored as integers with minimal
-   loss of precision (for example, multiply them by 1000 and round to nearest)
-
-- Modify your program so that:
-  - by default, it computes the image of correlation coefficients and displays
-    it on the terminal
-  - when provided with the `-p x y` option, it display only the signal time
-    course and corresponding correlation coefficient for that pixel
+# Summary
+
+- Operator overloading allows us to define what standard operators do when applied to our class. This can be used to:
+  - improve readability
+  - allow use of certain operations (e.g. writing out through `std::cout`)
+  - make our class compatible with STL algorithms
+- Operators can be declared as *member* or *non-member* functions, depending on the operator and the type of its operands
+- `const` and non-`const` versions of the same operator can be provided, which will be used when the object they are invoked on is itself `const` or not `const` respectively. 
+- The subscript operator (`[]`) can be used to make our class behave like an *array*, and must be declared as a *member function*.
+- The stream insertion operator (`<<`) allows us to use our class with `std::cout` and output file stream. It can only be declared as a standalone non-member function.
+- If a non-member operator (or other function) cannot operate using the class public interface, and requires access to private members, this can be achieved by declaring the function as a `friend` of the class.

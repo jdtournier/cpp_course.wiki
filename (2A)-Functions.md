@@ -436,23 +436,40 @@ In general, it is good practice to declare variables within the smallest enclosi
 
 When looking up which variable value corresponds to which variable name, the compiler will always look at the narrowest scope first. This means that a variable declared at block scope will take precedence over a variable of the same name declared at function scope, and a variable at function scope will take precedence over a variable of the same name declared at global scope.  This is best illustrated with an example:
 ```cpp
-...
+#include <iostream>
+
 int count = 0;   // <- global scope
-...
+
 void compute ()
 {
   int count = 10;   // <- function scope
-  ...
-  for (int count = 0; count < 20; ++count) {    // <- block scope
-    std::cout << count << "\n";
-    ...
+  for (int count = 0; count < 5; ++count) {    // <- block scope
+    std::cout << "Inside the block, count = " << count << "\n";
   }
-  std::cout << count << "\n";
+  std::cout << "\nInside the function, count = "<< count << "\n\n"; // <- function scope
+}
+
+int main()
+{
+  compute();
+  std::cout << "Inside main(), count = " << count << "\n\n"; // <- global scope
+  return 0;
 }
 ```
-As you can see, we have three declarations of the variable `count`. In theory, the code within the `for` loop should be able to use any of the global, function, or block scope variables &ndash; but our `count` variables all have the same name! Perhaps surprisingly, this is perfectly legal C++. 
+As you can see, we have three declarations of the variable `count`. In theory, the code within the `for` loop should be able to use any of the global, function, or block scope variables &ndash; but our `count` variables all have the same name! Perhaps surprisingly, this is perfectly legal C++, and produces the following results on the terminal:
+```
+Inside the block, count = 0
+Inside the block, count = 1
+Inside the block, count = 2
+Inside the block, count = 3
+Inside the block, count = 4
 
-What actually happens is that these three `count` variables do not actually refer to the same value or memory location: they are technically *different variables*, despite having the same name. When looking up which variable the current line of code is trying to access, the compiler assumes it's referring to the variable of that name within the closest enclosing scope. Within the `for` loop, the `count` variable refers to the block scope variable declared within the loop. There is no way for the code within the `for` loop to access the value of either `count` variables declared earlier at function and global scope. Within the function (but outside the `for` loop), the `count` variable used will be assumed to be the one declared at function scope &ndash; this is also the version that will be used for the final `std::cout` call. 
+Inside the function, count = 10
+
+Inside main(), count = 0
+```
+
+What actually happens is that these three `count` variables do not actually refer to the same value or memory location: they are technically *different variables*, despite having the same name. When looking up which variable the current line of code is trying to access, the compiler assumes it's referring to the variable of that name within the closest enclosing scope. Within the `for` loop, the `count` variable refers to the block scope variable declared within the loop. There is no way for the code within the `for` loop to access the value of either `count` variables declared earlier at function and global scope. Within the function (but outside the `for` loop), the `count` variable used will be assumed to be the one declared at function scope &ndash; this is also the version that will be used for the final `std::cout` call. Finally, the `count` variable used in `main()` will the one declared at global scope, which hasn't been modified at all in the `compute()` function.
 
 As you can see, declaring a function scope variable *hides* any variable of the same name that may have been declared at global scope. Likewise, declaring a block scope variable *hides* any variable of the same name that may have been declared at either function or global scope. This is called *variable shadowing*, and can lead to unexpected and subtle bugs.
 
