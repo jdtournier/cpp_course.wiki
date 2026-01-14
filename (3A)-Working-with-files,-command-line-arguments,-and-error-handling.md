@@ -63,7 +63,7 @@ if (infile) {
 ```
 
 > [!TIP]
-> For the *very* motivated reader: this is achieved through overloading the [NOT `!` logical operator](https://www.geeksforgeeks.org/cpp/cpp-logical-operator-overloading/) and the [`bool` conversion operator](https://www.learncpp.com/cpp-tutorial/overloading-typecasts/) &ndash; both of which are beyond the scope of this course!
+> For the *very* motivated reader: this is achieved through overloading the [NOT `!` logical operator](https://www.geeksforgeeks.org/cpp/cpp-logical-operator-overloading/) and the [`bool` conversion operator](https://www.learncpp.com/cpp-tutorial/overloading-typecasts/) &ndash; the first of which we will cover in a later session.
 
 If an error did occur, there is no point in proceeding with the subsequent steps! The error needs to be handled gracefully. At the very least, the program needs to report the failure to the user, providing as much information as is reasonable to allow the user to understand the mistake and rectify it. After that, in most cases, the only sensible course of action is to abort the program, and let the user try again with (for example) a different filename.
 
@@ -179,10 +179,11 @@ while (infile >> n)
 
 ### Closing the stream
 
-Once we are done reading from the file, we can use the stream object's `close()` method to explicitly close the file: ```cpp
+Once we are done reading from the file, we can use the stream object's `close()` method to explicitly close the file: 
+```cpp
 infile.close();
 ```
-It is good practice to close any open files as soon as we are done reading from them, since our program can only hold a limited number of files open at the same time. Holding too many files open means we may encounter an error such as "Too many open files".
+It is good practice to close any open files as soon as we are done reading from them, since our program can only hold a limited number of files open at the same time. Holding too many files open means we may encounter an error such as ["Too many open files"](https://www.geeksforgeeks.org/linux-unix/how-to-fix-the-too-many-open-files-error-in-linux/).
 
 However, note that any stream left open will automatically be closed when the stream object is destroyed: this happens when it goes out of scope, and its lifetime is over (this happens in the [class destructor]((4B)-Basics-of-Object-Oriented-Programming:-classes.md), which we'll cover in more detail later in the course). This is an example of the [Resource Acquisition Is Initialization (RAII)](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization) programming idiom to ensure resources are freed when no longer required (again, we will cover this in more detail later in the course).
 
@@ -208,7 +209,7 @@ int main()
   while (infile >> n)
     std::cout << n << "\n";
 
-  infile.close(); // <- unnecessary: infile is about to be destroyed when main returns
+  infile.close(); // <- unnecessary: infile is about to be destroyed when main() returns
 
   return 0;
 }
@@ -236,7 +237,7 @@ So far, we have seen how to read the data one (or a few) variable(s) at a time, 
 
 <br>
 
-Since loading data of this nature is something we are likely to use repeatedly, it's a good idea to write a function for it. This allows us to use that function at other points in the code (maximising code re-use) and ensure that if there is a bug in our code, we only need to fix it in one place (maximising code maintainability). It also allows the code calling our function to state its intent more clearly (maximising code readability).
+Since loading data of this nature is something we are likely to use repeatedly, it's a good idea to write a function for it. This allows us to use that function at other points in the code (improving code re-use) and ensure that if there is a bug in our code, we only need to fix it in one place (improving code maintainability). It also allows the code calling our function to state its intent more clearly (improving code readability).
 
 <br>
 
@@ -394,7 +395,7 @@ while (std::getline (infile, line)) {
 <br>
 
 > [!TIP]
-> In the exercise above, you may find it useful to use the `auto` keyword when declaring the `data` vector in your `main()` function &ndash; assuming you are assigning the return value of your `load_patient_data()` function to that variables when declaring it. This works because the compiler already knows what type the `load_patient_data()` function should return, based on its earlier declaration. This is when the `auto` keyword starts to become more useful: it is considerably easier and less error-prone to write `auto` rather than the full type declaration, without losing much of the code's expressiveness.   
+> In the exercise above, you may find it useful to use the `auto` keyword when declaring the `data` vector in your `main()` function &ndash; assuming you are assigning the return value of your `load_patient_data()` function to that variable when declaring it. This works because the compiler already knows what type the `load_patient_data()` function should return, based on its earlier declaration. This is when the `auto` keyword starts to become more useful: it is considerably easier and less error-prone to write `auto` rather than the full type declaration, without losing much of the code's expressiveness.   
 
 Hopefully, by now you can see how we can use the combination of `std::getline()` and C++ string streams to handle data stored in different ways. 
 
@@ -518,11 +519,11 @@ int main (int argc, char* argv[])
 <br>
 
 
-# Dealing with error: exception handling
+# Dealing with errors: exception handling
 
-We have already mentioned the need for programs to gracefully handle errors: it is important to provide detailed feedback to the user regarding the nature of the error, and to deal with the problem if possible (often simply by stop the program at this point). 
+We have already mentioned the need for programs to gracefully handle errors: it is important to provide detailed feedback to the user regarding the nature of the error, and to deal with the problem if possible (often simply by stopping the program at this point). 
 
-When an error occurs within `main()`, we saw that it is possible simply to `return` with a non-zero exit code, and that provide a clean way to exit the program. However, this is not possible when the error occurs within a different function (which may be much higher up the call stack!). 
+When an error occurs within `main()`, we saw that it is possible simply to `return` with a non-zero exit code, and that provides a clean way to exit the program. However, this is not possible when the error occurs within a different function (which may be much higher up the call stack!). 
 
 The traditional C approach to this is to have all functions return an `int`. A return value of zero indicates success, and any non-zero exit code indicate a failure of some kind, with different values potentially indicating different types of failure. This leads to code that looks like this:
 ```cpp

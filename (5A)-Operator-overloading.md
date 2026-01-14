@@ -135,7 +135,7 @@ M(2,1) = -0.234;
 result = M(1,1) + 10.0;
 ...
 ```
-Again, when the compiler encounters the use of this operator, it will replace it with the equivalent member function / method, for example `M.get(0,0);` (note that the function call operator *must* declared as a member function).
+Again, when the compiler encounters the use of this operator, it will replace it with the equivalent member function / method, for example `M.get(0,0);` (note that the function call operator *must* be declared as a member function).
 
 > [!NOTE]
 > Technically, the ternary operator `?:` ([introduced in an earlier session]((1B)-Variables,-data-types,-and-control-flow#the-ternary-operator)) is also an N-ary operator &ndash; but since it can't be overloaded, it won't be discussed any further here.
@@ -227,7 +227,7 @@ which looks very similar to the way we [check whether our file has been opened](
 
 ### Defining an operator as a method
 
-We can also define the same operator as a class member function, otherwise known as a *method*. In fact, this is generally the recommended approach:
+We can also define the same operator as a class member function, otherwise known as a *method*. In fact, this is generally the recommended approach for unary operators:
 ```cpp
 class MyClass {
   public:
@@ -247,7 +247,7 @@ Note also that in contrast to the standalone case, the method is a class member 
 
 > ▶️ Go back to our `compute_mean` project, and overload the *logical negation* operator for the `Patient` class to check the validity of its content. It should return `true` if either of the patient ID string or the data vector are empty. 
 > 
-> Use this operator to validate the data for each patient before adding it to the `PatientDataList` in the `load_data*()` function. Compile and run your code to validate its operation. 
+> Use this operator to validate the data for each patient before adding it to the `PatientDataList` in the `load_data()` function. Compile and run your code to validate its operation. 
 > 
 > **[Click here to access the initial project files](../tree/main/examples/5A/process_patient_data/)**
 >
@@ -259,7 +259,7 @@ Note also that in contrast to the standalone case, the method is a class member 
 
 # Overloading the subscript operator
 
-Another commonly-overloaded operator is the [subscript (square brackets) operator (`[]`)](https://www.geeksforgeeks.org/cpp/overloading-subscript-or-array-index-operator-in-c/). This time however, the operator is a *binary* operator: there are two operands: the container, and the index to the desired element. Moreover, the subscript operator cannot be implemented as a standalone non-member function: it must be implemented as a member function. Since the container object is the instance that the operator method is being invoked on, we don't need to provide it as an explicit argument &ndash; we only need to provide the index of the element to return. In this case, the operator should return a variable of the same type as the elements our class contains.
+Another commonly-overloaded operator is the [subscript (square brackets) operator (`[]`)](https://www.geeksforgeeks.org/cpp/overloading-subscript-or-array-index-operator-in-c/). This time however, the operator is a *binary* operator: there are two operands: the container, and the index to the desired element. Moreover, the subscript operator cannot be implemented as a standalone non-member function: it must be implemented as a member function. Since the container object is the instance that the operator method is being invoked on, we don't need to provide it as an explicit argument &ndash; we only need to provide the index of the desired element. In this case, the operator should return a variable of the same type as the elements our class contains.
 
 To illustrate, consider a class that contains a `std::vector` attribute (amongst other attributes), for example:
 ```cpp
@@ -473,7 +473,7 @@ It returns a *reference* to the stream that was originally provided as the first
 ```
 The first stage to be evaluated is `stream << "Image is "`, which returns a reference to `stream`. This means we can immediately use it as the LHS operand for the next stage, and so on until the end of the statement.
 
-## What does this look like?
+## How is this implemented?
 
 To illustrate how to overload the stream insertion operator, consider the following simple class to represent a 2D vector:
 ```cpp
@@ -576,7 +576,7 @@ std::ostream& operator<< (std::ostream& stream, const Vector2D& v) {
 
 
 
-It is not unusual to declare the insertion and extraction operators as `friend` function as they sometimes need access to private members, and cannot be explicit members of the class. In our case, there is no need to declare the insertion operator as `friend`, as the class already provides public methods that allows us to do what is needed:
+It is not unusual to declare the insertion and extraction operators as `friend` functions as they sometimes need access to private members, and cannot be explicit members of the class. In the example above, there is in fact no need to declare the insertion operator as a `friend`, as the class already provides public methods that allows us to do what is needed:
 ```cpp
 // this version uses the public operator[] method, and does not need to be declared as a friend:
 std::ostream& operator<< (std::ostream& stream, const Vector2D& v) {
@@ -585,7 +585,7 @@ std::ostream& operator<< (std::ostream& stream, const Vector2D& v) {
 }
 ```
 
-Note that any function or class can be declared as a `friend`. However, the general recommendation is to only use the `friend` keyword as a last resort, when there is no other alternative. For example, the [C++ FAQ states](https://isocpp.org/wiki/faq/friends#member-vs-friend-fns): *"Use a member when you can, and a `friend` when you have to"*.
+Note that any function or class can be declared as a `friend`. However, the general recommendation is to only use the `friend` keyword when there is no other alternative. For example, the [C++ FAQ states](https://isocpp.org/wiki/faq/friends#member-vs-friend-fns): *"Use a member when you can, and a `friend` when you have to"*.
 
 
 <br>
@@ -599,14 +599,128 @@ Note that any function or class can be declared as a `friend`. However, the gene
 <br>
 
 
+# Overloading the function call operator 
+
+Another commonly overloaded operator is the [function call operator](https://www.geeksforgeeks.org/cpp/overloading-of-function-call-operator-in-cpp/), which allows us to define what happens when we *call* our object as if it was a function. For example, we could have a class that represents a complex algorithm, with multiple tunable parameters, which we can then invoke on some input data to be processed. We might want the code to look like this at the point of use:
+```cpp
+ComplexAlgorithm process (...);                            // <- construct an instance of our algorithm
+process.initialise (max_iterations, step_size, tolerance); // <- perform additional setting up as required
+
+// now process every item of data in our dataset:
+for (const auto& item : dataset) 
+  process (item);     // <- we can invoke our algorithm using the object's function call operator
+```
+The code above is an example of a [function object](https://en.wikipedia.org/wiki/Function_object), which is a widely used way of declaring a function-like object that also carries additional attributes (e.g. tuning parameters, etc.). We will see an example of this shortly.
+
+Again, what actually happens is that the compiler substitutes the operator invocation with an appropriately named *method* call: `process(item)` might be converted to `process.compute (item)`. In fact, the example above could easily have been written *without* overloading in the function call operator, but using a regular method instead &ndash; and this will often be just as (if not more) expressive. For example, we could have written the code sample above as:
+```cpp
+ComplexAlgorithm algorithm (...);
+algorithm.initialise (max_iterations, step_size, tolerance);
+
+for (const auto& item : dataset) 
+  algorithm.run (item);     // <- here, we decided to use a named method called 'run()'
+```
+
+Overloading the function call operator is sometimes (but by no means always) more elegant, more expressive, and/or more intuitive than a named method. In other cases, we might need to define this operator because we want to pass our object to other parts of the code (template functions for example) that expect this operator to be defined (we will see examples of this in the context of STL algorithms shortly).
+
+
+## How is this implemented?
+
+The function call operator is a N-ary operator, and can have as many arguments of whichever type we need, and return an variable of any type. It must however be declared as a member function. We can also have different overloaded versions of the operator, subject to the usual rules regarding function overloading: the different variants must be unambiguously distinct in terms of the number and/or types of their arguments. 
+
+This is how this method is declared:
+```cpp
+class Image {
+  public:
+    ...
+    int operator() (int x, int y) const;
+    ...
+};
+```
+As you can see, overloading this operator is just like declaring any regular member function (*method*), but just making sure it the special name `operator()` &ndash; that's it!
+
+When using the class, we can use the operator like this:
+```cpp
+Image input = load_image (...);
+
+auto value = input (x,y);
+```
+The above example demonstrates another potential use for the function call operator: as an alternative to the subscript operator for multidimensional containers (such as images or matrices). 
+
+
+## `const` and non-`const` variants
+
+As was the case for the subscript operator, it is possible to declare both `const` and non-`const` variants of this operator, which will (as before) be used when the object the operator is used with is `const` and not `const` respectively. When used as a multi-dimensional subscript operator, this allows us to return by reference, and thereby use this operator to modify the values in the object:
+```cpp
+class Image {
+  public:
+    ...
+    int operator() (int x, int y) const;   // <- we could also return `const int&` with the same effect
+    int& operator() (int x, int y);        // <- non-const version return a modifiable reference
+    ...
+};
+```
+This means we could use our `Image` class like this:
+```cpp
+Image input = load_image (...);
+
+// we can now assign values via the function call operator:
+input(0,0) = 0;
+input(0,1) = 0;
+input(0,2) = 0;
+...
+```
+
+<br>
+
+> ▶️ Create a new program to perform simple 3×3 matrix operations. In this program, declare a class called `Matrix` to store a fixed-sized 2D array of values of type `float`. Provide methods to query the number of rows and columns (which should both return the value 3). Overload the function call operator (both `const` and non-`const` versions) to accept two integer arguments corresponding to the `(i,j)` indices of the desired element in the matrix, returning (a reference to) the correponding element of the matrix. 
+>
+> Overload the stream insertion operator for the `Matrix` class to display the contents of the matrix.
+>
+> Write a separate function to compute the [determinant of a 3×3 matrix](https://www.mathsisfun.com/algebra/matrix-determinant.html), which takes an object of type `Matrix` by `const`-reference, and returns the determinant as a variable of type `float`.
+> 
+> In `main()`, use this functionality to initialise a Matrix containing the following content:
+> ```
+> 1.0 2.3 1.5
+> 2.3 1.0 0.5
+> 1.5 0.5 1.0
+> ```
+> then print the matrix to terminal to verify its contents. Finally, use your function to compute its determinant, and print it to terminal (answer should be 0.62).
+>
+> *[🔍 check your answer](../tree/5A_matrix_class/examples/5A/matrix/) (or check the [diff](../commit/5A_matrix_class))*
+
+<br>
+
+> ▶️ Create a new program to declare a vector of integer values, initialised to values computed as $n^2 \bmod 97$ (where $\bmod 97$ means remainder after division by 97) for $n = { 1,2, \cdots, 30 }$. 
+>
+> Overload the stream insertion operator for objects of type `std::vector<int>` so that it prints out the values in the vector as a space-separated list, all on the same line. Use this operator to print out the values in your vector to the terminal. At this point, your output should look like this:
+> ```
+> initial list: 1 4 9 16 25 36 49 64 81 3 24 47 72 2 31 62 95 33 70 12 53 96 44 91 43 94 50 8 65 27
+> ```
+> Use the STL `std::sort()` method to sort the vector in ascending order, and print the resulting values to terminal.
+> 
+> Write a function called `comp()` that takes two integer arguments, and return a `bool` set to true is the first argument is greater than the second, `false` otherwise (this type of function is sometimes called a *predicate*). Use this function to sort your list in reverse order by passing your `comp()` function as the third argument to `std::sort()`, and print the resulting values to terminal.
+>
+> Sort the list in order of absolute distance to the number 67 (we'll call this number the *anchor*). To do this, declare a class to represent a *function object*, with a single integer attribute to hold the anchor, whose value can be set in the class constructor. Overload the *function call* operator for your function object, which should accept two integer arguments and return `true` if the first argument is closest to the anchor value, and `false` otherwise. Use your function object, initialised to the value 67, by passing it as the third argument to the `std::sort()` function to sort the list as desired, and print the resulting values to the terminal.
+>
+> *[🔍 check your answer](../tree/5A_sort_function_object/examples/5A/sort_function_object/) (or check the [diff](../commit/5A_sort_function_object))*
+
+<br>
+
+
+
 # Summary
 
 - Operator overloading allows us to define what standard operators do when applied to our class. This can be used to:
   - improve readability
   - allow use of certain operations (e.g. writing out through `std::cout`)
   - make our class compatible with STL algorithms
+- Operator overloading should only be used where it makes sense and make the code more intuitive. Do not define operators in ways that are not aligned with their standard meaning.
 - Operators can be declared as *member* or *non-member* functions, depending on the operator and the type of its operands
 - `const` and non-`const` versions of the same operator can be provided, which will be used when the object they are invoked on is itself `const` or not `const` respectively. 
 - The subscript operator (`[]`) can be used to make our class behave like an *array*, and must be declared as a *member function*.
 - The stream insertion operator (`<<`) allows us to use our class with `std::cout` and output file stream. It can only be declared as a standalone non-member function.
-- If a non-member operator (or other function) cannot operate using the class public interface, and requires access to private members, this can be achieved by declaring the function as a `friend` of the class.
+- If a non-member operator (or other function) cannot operate using the class' public interface, and requires access to private members, this can be achieved by declaring the function as a `friend` of the class.
+- The function call operator (`()`) can be used to make the object behave like a function. This can be used to:
+  - allow multidimensional indexing, since the subscript operator only allows a single index (until C++20).
+  - create *function objects* that can be passed as an argument to STL algorithms or other template functions.
