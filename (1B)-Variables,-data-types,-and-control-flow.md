@@ -492,14 +492,20 @@ x = 10
 f = 3.14159
 ```
 
-We've also already seen that the stream insertion operator can be used multiple
-times on the same line, one after the other, to allow more complex
-output to be produced.
+We've also already seen that the stream insertion operator can be used multiple times on the same line, one after the other, to allow more complex output to be produced.
 
-Finally, we will typically want to add a newline character (`\n`) at the end of
-each line to ensure any subsequent output (or the terminal prompt) does not
-keep flowing along the same line.
+Finally, we will typically want to add a newline character (`\n`) at the end of each line to ensure any subsequent output (or the terminal prompt) does not keep flowing along the same line.
 
+> [!NOTE]
+> The C++ standard provides a specific object intended to be used as the newline symbol: `std::endl`. You will very likely come across it on many tutorials and other projects. It can be used instead of `\n`, but it must be fed into `std::cout` on its own. For example, the previous code could just as easily be written as:
+> ```cpp
+> ...
+> std::cout << "x = " << x << std::endl;
+> std::cout << "f = " << f << std::endl;
+> ```
+> Indeed, this is probably what most online C++ tutorials would recommend, and you are welcome to use it in your own code. 
+> 
+> There is however one non-trivial difference between `"\n"` and `std::endl`: the second one *also* causes the stream (`std::cout`) to be *flushed*. What this means from a technical standpoint is beyond the scope of this course, but it can have performance implications (for those who are interested, see [here for details](https://medium.com/@themritunjai/n-vs-endl-in-c-which-should-you-use-and-why-it-matters-15be209d5b7a)). For this reason, even [the C++ core guidelines recommend avoiding `std::endl`](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#slio50-avoid-endl)...
 
 ## Standard input: `std::cin`
 
