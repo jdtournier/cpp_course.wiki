@@ -54,7 +54,9 @@ We've already seen examples of overloading:
 
 In this session, we'll cover the comparison and arithmetic operators.
 
-# Overloading the equality operator
+# Overloading the comparison operators
+
+## The equality operator
 
 The equality operator (`==`) is a binary operator that does not modify its operands, and returns `true` is the two operands are equivalent. As with constructors and destructors, it is possible to explicitly request a default equality operator using the `= default;` syntax. In contrast to the constructor and destructor however, this operator is not *implicitly* declared (in most circumstances); if you wish to use the default implementation, you need to explicitly request it (using `= default`). 
 
@@ -62,21 +64,25 @@ The default version of the equality operator essentially goes through each class
 
 This is how the default equality operator can be explicitly declared, when implemented as a member function:
 ```cpp
-class MyClass {
+class MyClass 
   public:
     ...
     bool operator== (const MyClass& rhs) const = default;
     ...
 };
 ```
-and when implemented as standalone non-member function (this is the recommended approach):
+and when implemented as standalone non-member function:
 ```cpp
-friend bool operator== (const MyClass& lhs, const MyClass& rhs) = default;
+class MyClass 
+  public:
+    ...
+    friend bool operator== (const MyClass& lhs, const MyClass& rhs) = default;
+    ...
+};
 ```
-It will typically take two operands as `const` references (testing for equality should not modify either operand!), and return a `bool` with value `true` if the two operands are equal.
 
 > [!NOTE]
-> If the class contains private attributes, the explicitly-declared equality operator must be declared as a friend if the default implementation is explicitly requested (otherwise it has no access to these members!).
+> If the class contains private attributes, the explicitly-defaulted equality operator must be declared as a friend if declared as a non-member function (otherwise it has no access to these members!).
 >
 > Note also that it is not possible to request the default equality operator if any of the attributes are references. In such cases, you will need to write the implementation yourself.
 
@@ -84,374 +90,161 @@ But we can also define it differently if necessary. For example, we may have som
 
 <br>
 
-> ▶️ Modify your Vector3D class
+> ▶️ Modify your Vector3D class to ensure it has a valid equality operator. Add code to check that it works as expected in your `main()` function. Compile and run your program.
 > 
-> Use this operator to validate the data for each patient before adding it to the `PatientDataList` in the `load_data()` function. Compile and run your code to validate its operation. 
-> 
-> **[Click here to access the initial project files](../tree/main/examples/5A/process_patient_data/)**
->
-> *[🔍 check your answer](../tree/5A_negation_operator/examples/5A/process_patient_data/) (or check the [diff](../commit/5A_negation_operator))*
+> *[🔍 check your answer](../tree/5B_vector3D_equality_operator/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_equality_operator))*
 
 <br>
 
 
-## Using different types of operands
+### Using different types of operands
 
+The equality operator can be defined to check for equality between different *types* of operands. For example, we might have another vector class that stores its data as `float` or `int`: testing for equality would be equally valid in this case. 
 
-# Implementing Binary Operators
+To do this, we simply need to provide the desired types for the LHS and RHS operands. However, when declaring the operator as a member function, the LHS will always be of our class type. There is no such restriction when declaring it as non-member function.
 
-- Member Function Overloading: Defining binary operators (like `+`, `-`, `*`) as member functions of the class.
-  - The left-hand operand is the object itself (`*this`).
-  - The right-hand operand is passed as an argument.
-  - Returning a new object of the class type to support chaining.
+<br>
 
-- Non-Member Function Overloading (Friend Functions): 
-  - Understanding when an operator must be implemented as a non-member function
-    (often when the left-hand operand is not an object of the class, like with
-    `cout << object`).
-  - Introduction to `friend` functions to grant non-member functions access to the private and protected members of the class.
+> ▶️ Add two more equality operators for your Vector3D class, where the LHS or RHS respectively have type `double`, to allow users to check whether all elements have been set to the same single value. It should return `true` if all elements of `Vector3D` are equal to the value specified. Add code to check that it works as expected in your `main()` function. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_vector3D_other_equality_operator/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_other_equality_operator))*
 
+<br>
 
-# Overloading Unary and Assignment Operators
+> [!TIP]
+> You can often write operators in terms of other operators. For example, remember that `v==d` should return the same as `d==v`.
+
+## The inequality operator
+
+The inequality operator can be overloaded in exactly the same way as the equality operator &ndash; you just need to use the name `operator!=`. 
+
+However, since C++20, you typically don't need to do this as the compiler will implicitly rewrite statements such as `x!=y` as `!(x==y)` *if the equality operator has already been overloaded* (note that it does this by rewriting the code at the point of use, rather than actually declaring the inequality operator).
+
+<br>
+
+> ▶️ You should have 3 equality operators for your class, so the compiler should already be able to handle `!=` operations (remember we are using the C++20 version of the standard). Add code in your `main()` function to verify that that the matching inequality operations do indeed work as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_vector3D_inequality_operator/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_inequality_operator))*
+
+<br>
+
+## The relational operators
+
+The remaining relational operators (`<`, `<=`, `>`, `>=`) can be overloaded in exactly the same way as the equality & inequality operators. However, in this case there is no implicit or explicit default declaration: you will need to implement them yourself. 
+
+<br>
+
+> ▶️ Add all the relational operators (`<`, `<=`, `>`, `>=`) to your `Vector3D` class, to handle comparisons between:
+> - `Vector3D` &lrarr; `Vector3D`
+> - `Vector3D` &lrarr; `double`
+> - `double` &lrarr; `Vector3D`
+>
+> In all cases, your operator should only return `true` if the comparison is true for each element. In other words, `V1 < V2` is `true` only if `V1[0]<V2[0] && V1[1]<V2[1] && V1[2]<V2[2]`.
+>
+> Add code in your `main()` function to verify that that these operators work as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_vector3D_relational_operators/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_relational_operators))*
+
+<br>
+
+> [!NOTE]
+> The way the comparisons above are implemented is for *illustrative purposes only*. There is no unambiguous way to compare vectors like this. We might consider a vector to be greater than another if its length is greater, or we could use [lexicographic ordering](https://www.pythonmorsels.com/lexicographical-ordering/). There is no single, universally agreed definition of what less-than means when comparing two vectors, or comparing a vector to a number. 
+>
+> This is an example of how operators can be abused to perform operations that are not aligned with other peoples understanding of the meaning of that operator. In practice, an implementation of a 3D vector class would most likely *not* provide operator overloads for these comparisons.
+
+<br>
+
+> [!TIP]
+> If you've done the exercise above correctly, you will have written 12 operator overloads (!). This is quite a lot of code for what are relatively obvious operations. 
+>
+> To help mitigate this, the C++20 standard introduced the [3-way comparison operator](https://www.geeksforgeeks.org/cpp/3-way-comparison-operator-space-ship-operator-in-c-20/) (`<=>`). This allows us to write a single operator to indicate whether the values are equal, less-than, greater-than or unordered (to handle special values such as Not-a-Number), from which all other operations can be either implicitly declared or generated.
+>
+> This is a new feature and beyond the scope of this course, but you are free to use it in your own code if you feel confident in its use.
+
+# Overloading the arithmetic operators
+
+We can also overload the arithmetic operators to allow operations such as addition, subtraction, multiplication, division, and modulo. These come in two variants: basic arithmetic operators (`+`, `-`, `*`, `/`, ...) and compound arithmetic operators (`+=`, `-=`, `*=`, `/=`, ...). 
+
+# Basic arithmetic operators
+
+These are binary operators best defined as non-member functions (though they can and often will be `friend` functions). They will normally return a new instance of the class. They can be overloaded like this:
+```cpp
+class MyClass {
+  ...
+  friend MyClass operator+ (const MyClass& a, const MyClass& b);
+  friend MyClass operator- (const MyClass& a, const MyClass& b);
+  friend MyClass operator* (const MyClass& a, const MyClass& b);
+  friend MyClass operator/ (const MyClass& a, const MyClass& b);
+};
+```
+or if they do not need to be declared as `friend`:
+```cpp
+class MyClass {
+  ...
+};
+
+MyClass operator+ (const MyClass& a, const MyClass& b);
+MyClass operator- (const MyClass& a, const MyClass& b);
+MyClass operator* (const MyClass& a, const MyClass& b);
+MyClass operator/ (const MyClass& a, const MyClass& b);
+```
+
+For example, we could define a class to hold complex numbers, and define the multiplication operator like this:
+```cpp
+class Complex {
+  public:
+    Complex () = default;
+    Complex (double real, double imag): m_real (real), m_imag (imag) { }
+    ...
+
+    friend Complex operator* (const Complex& a, const Complex& b) {
+      // return using list initialisation (invokes the Complex(double,double) constructor):
+      return {
+          a.m_real*b.m_real - a.m_imag*b.m_imag,
+          a.m_real*b.m_imag + a.m_imag*b.m_real
+        };
+    }
+
+    ...
+
+  private:
+    double m_real, m_imag;
+};
+```
+This allows us to use our `Complex` class like this:
+```cpp
+// declare two complex numbers, a=1+i, b=2-3i:
+Complex a (1.0, 1.0), b (2.0, -3.0); 
+
+auto c = a*b;  // <- returns c=5-i
+```
+
+<br>
+
+> ▶️ Add all the addition and subtraction operators (`+`, `-`) to your `Vector3D` class, to handle addition and subtraction between objects of type `Vector3D`.
+>
+> Add code in your `main()` function to verify that that these operators work as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_vector3D_addition/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_addition))*
+
+<br>
+
+### Using different types of operands
+
+As was the case with the equality operator, we can also overload the arithmetic operators to handle operations where the LHS & RHS have different types. As before, all we need to do is to provide the appropriate types as LHS & RHS. In this case, it really makes sense to write these operators as non-member functions, as this allows us to use different types as the LHS.
+
+<br>
+
+> ▶️ Add all the addition, subtraction, multiplication and division operators (`+`, `-`, `*`, `/`) to your `Vector3D` class, to handle operations between objects of type `Vector3D` and `double`, for both cases where the `double` is on the LHS or RHS.
+>
+> Add code in your `main()` function to verify that that these operators work as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_vector3D_arithmetic_double/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_arithmetic_double))*
+
+<br>
+
 
 - Unary Operators: Overloading operators like prefix/postfix increment (`++`) and decrement (`--`).
 - Distinguishing the syntax for prefix (`operator++()`) and postfix (`operator++(int)`).
 
-- Assignment Operator (`=`):
-  - Understanding the compiler-generated assignment operator.
-  - The need for deep copying when class members involve dynamically allocated memory (connecting back to destructors and the Rule of Three/Five).
-  - Implementing a robust assignment operator to handle self-assignment (e.g., `obj1 = obj1;`).
 
-# Overloading Comparison Operators
-
-- Overloading relational operators (e.g., `==`, `!=`, `<`, `>`).
-- Implementing `==` and deriving other operators (like `!=`) from it to minimize duplicate code.
-
-# Overloading the subscript and parenthesis operators
-
-- Useful to access elements of a container
-  - demonstrate using an Image class
-- subscript operator can only use a single argument (index) (though this has
-  been relaxed in C++23)
-- parenthesis operator can be used to implement function objects
-  - useful for use with STL algorithms, for example
-
-
-
-This can be used to good effect to write *predicate functions* to use with STL algorithms. For example, imagine we need to sort a list of numbers according to their absolute distance to some value `target`, which we can only know at runtime. We would need to provide a  
-
----
-
----
-
-# Operator overloading
-
-C++ allows us to specify the action of the different operators for our classes
-
-Most standard C++ operators can be overloaded:
-- `!`, `+`, `-`, `*`, `/`, `%`, `++`, `--`, `=`, `==`, `<`, `>`, `<<`, `>>`, `()`, `[]`, ...
-Different operators need to be defined differently depending on whether they are [*unary* or *binary* operators](https://www.geeksforgeeks.org/difference-between-unary-and-binary-operators/)
-- i.e. whether act on one or two operands
-
-
-
-# Overloading the insertion operator
-
-
-
-# Overloading the subscript operator
-
-# Overloading the bracket operator
-
-[Overloading the bracket operator](https://www.learncpp.com/cpp-tutorial/overloading-the-parenthesis-operator/) allows us to use our class almost like a function:
-```cpp
-Image image;
-
-// use the bracket operator as a getter method:
-std::cout << "value at (12,21) = " << image(12,21) << "\n";
-
-// ... or use it as a setter method:
-image(12,21) = 1023;
-```
-By overloading the bracket operator, we can replace our `.get()` & `.set()` method with a simpler and more intuitive syntax
-
-The bracket operator is allowed to take any number of arguments
-- you can even have multiple overloads, each with different numbers of arguments in the same class!
-- in our case, we just need it to take 2 arguments: the coordinates of the desired pixel 
-
-To overload this operator, we declare it like any other method
-- but with the special name `operator()`
-- to be able to modify the intensities values, we need to return a *reference* to the pixel intensity
-- to use our class in a `const` context, we need to provide both a `const` *and* a non-`const` version 
-
-```cpp
-class Image {
-  public:
-    ...
-    int&       operator() (int x, int y)       { return m_data[x + m_dim[0]*y]; }
-    const int& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-};
-```
-The method name is specified as `operator()`
-
-Both methods return a *reference* to the pixel intensity
-- technically, the `const` version could just return the value itself, since an `int` is a small object
-
-Returning a *reference* to the pixel intensity allows the invoking code to modify that value:
-```cpp
-  Image image;
-  ...
-  image(12,21) = 1021;
-```
-The `const` version returns a `const` reference
-- otherwise this method could not be considered `const`
-
-Both methods otherwise do exactly the same thing!
-- the only difference is whether the reference returned is `const`
-
-However, there will be cases where the two versions work slightly differently
-
-Why do we need two almost identical `const` and non-`const` versions?
-- When we pass our class to a function as a `const` value or reference, that function can *only* use `const` methods of our class
-  - otherwise the compiler can't guarantee that the class won't be modified!
-- In a context where our class is not `const`, the compiler will use the non-`const` version
-
-# Why `const` and non-`const`?
-
-Consider this simple function to find the maximum intensity in the image:
-
-```cpp
-int max (const Image& image) 
-{
-  int maxval = `image(0,0)`;
-  for (int y = 0; y < image.height(); y++)
-    for (int x = 0; x < image.width(); x++)
-      maxval = std::max (maxval, `image(x,y)`);
-  return maxval;
-}
-```
-
-This can only work if a `const` version of `Image::operator()` is available
-- this is because the `image` argument should not be modified, and is provided as a `const` reference
-- the `image` object is `const` within the context of this function &ndash; it cannot be modified
-
-&rArr; only `const` methods of `image` can be used in this function
-
-Consider this simple function to add a constant intensity to the image:
-
-```cpp
-void add (Image& image, int val) 
-{
-  for (int y = 0; y < image.height(); y++)
-    for (int x = 0; x < image.width(); x++)
-      `image(x,y)` += val; 
-}
-```
-
-This can only work if a non-`const` version of `Image::operator()` is available
-- the `image` object needs to be modified &ndash; we are adding to the intensities. 
-- it therefore cannot be passed as a `const` argument
-- note that it does need to be provided as a (modifiable) reference since we want to change the intensity values in the original image
-
-&rArr; In this case, the non-`const` version will be used
-
-<br>
-
-> ▶️ exercise
-
-<br>
-
-
-# Exercise
-
-```
-class Image {
-  public:
-    ...
-    int&       operator() (int x, int y)       { return m_data[x + m_dim[0]*y]; }
-    const int& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-};
-```
-
-.explain-bottom[
-Exercise: add overloaded bracket operators to your own `Image` class, and
-modify your code to display the first image slice.
-
-<br>You can then remove your `.get()` & `.set()` methods
-
----
-
-**In `image.h`:**
-```
-class Image {
-  public:
-    ...
-*   int&       operator() (int x, int y)       { return m_data[x + m_dim[0]*y]; }
-*   const int& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-    ...
-};
-```
-
-**In `fmri.cpp`:**
-```
-void run (std::vector<std::string>& args)
-{
-  ...
-  Dataset data ({ args.begin()+2, args.end() });
-  ...
-* TG::imshow (data.get(0), 0, 4000);
-  ...
-}
-```
-
----
-
-**In `dataset.cpp`:**
-```
-std::vector<int> Dataset::get_timecourse (int x, int y) const
-{
-  std::vector<int> vals (size());
-  for (unsigned int n = 0; n < size(); ++n)
-*   vals[n] = m_slices[n](x,y);
-  return vals;
-}
-```
-
----
-
-# Expected output
-
-![:scale 100%](images/fmri3.png)
-
---
-
-That image is a bit too small...
-- thankfully, the `terminal_graphics` library provides a convenience function
-  to upscale an image: 
-  `TG::magnify (image, scale_factor)`
-
----
-
-**In `fmri.cpp`:**
-```
-void run (std::vector<std::string>& args)
-{
-  ...
-  Dataset data ({ args.begin()+2, args.end() });
-  ...
-  TG::imshow (`TG::magnify (data.get(0), 4)`, 0, 4000);
-
-  ...
-}
-```
-
----
-
-# Expected output
-
-.center[
-![:scale 90%](images/fmri4.png)
-]
-
-
-
----
-name: overload_subscript
-
----
-class: section
-
-# Exercises
-
----
-
-# Exercise
-
-- add an insertion operator for the `Image` class
-
-- add an insertion operator for the `Dataset` class
-  - this should provide information about each image in the dataset
-  - ... using the `Image` class insertion operator!
-
-- use your `Dataset` insertion operator in the `run()` function 
-  - only use it when in verbose mode &ndash; this might be useful for debugging!
-
-
----
-
-**In `image.h`:**
-```
-...
-*#include <iostream>
-
-...
-
-*inline std::ostream& operator<< (std::ostream& out, const Image& image)
-*{
-* out << "Image of size " << image.width() << "x" << image.height();
-* return out;
-*}
-```
-
-**In `dataset.h`:**
-```
-*inline std::ostream& operator<< (std::ostream& out, const Dataset& data)
-*{
-* out << "Data set with " << data.size() << " images:\n";
-* for (unsigned int n = 0; n < data.size(); ++n)
-*   out << "  image " << n << ": " << data[n] << "\n";
-* return out;
-*}
-```
-
----
-
-**In `fmri.cpp`:**
-```
-  ...
-  Dataset data ({ args.begin()+2, args.end() });
-* std::cerr << data << "\n";
-  ...
-```
-
----
-class: section
-
-# Completing the fMRI project
-
----
-
-# Final touches
-
-We now have all the machinery in place to finish the project
-- an `Image` class to represent a single slice of data
-- the ability to display an image on the terminal
-- a `Dataset` class to represent a set of images as a time series
-- the ability to extract the time course for the image intensity for a given
-  pixel
-- the ability to load the task time course
-
-All that remains to be done is to compute the correlation coefficient and
-display!
-
----
-
-# Exercises
-
-- Add a function to compute the correlation coefficient between the signal 
-  and the task time courses
-  - report the value of the correlation coefficient for the pixel of interest
-    on the terminal
-
-- Add a different function to compute the image of correlation coefficients for
-  every pixel in the image, and diplay this image on the terminal
-  - use your previous function to compute a single correlation coefficient
-  - hint: you will need to rescale your correlation coefficient values (which
-    range from -1 &rarr; 1) to allow them to be stored as integers with minimal
-   loss of precision (for example, multiply them by 1000 and round to nearest)
-
-- Modify your program so that:
-  - by default, it computes the image of correlation coefficients and displays
-    it on the terminal
-  - when provided with the `-p x y` option, it display only the signal time
-    course and corresponding correlation coefficient for that pixel
