@@ -531,39 +531,25 @@ If we run this code, the program will wait for us to type a number (for example,
 
 <br>
 
-> ▶️ Modify your code to *prompt* the user to type in an integer, to avoid them
-> wondering why your program appears to have stalled. You can do this by
-> adding a statement like this one:
+> ▶️ Modify your code to *prompt* the user to type in an integer, to avoid them wondering why your program appears to have stalled. You can do this by adding a statement like this one:
 >
 > ```cpp
 > std::cout << "Please enter an integer value: ";
 > ```
-> before the call to `std::cin`. Compile and run your code. Does this help to
-> avoid unnecessary confusion?
+> before the call to `std::cin`. Compile and run your code. Does this help to avoid unnecessary confusion?
 >
-> Note that in the above, the prompt string does not end with a newline: this
-> is deliberate, and means the user's input will appear *after* the prompt, on
-> the same line. Try adding a newline at the end of the prompt. Whether you
-> prefer the user's typed input to appear at the end of the line or on its own
-> on the next line is a matter of personal preference!
+> Note that in the above, the prompt string does not end with a newline: this is deliberate, and means the user's input will appear *after* the prompt, on the same line. Try adding a newline at the end of the prompt. Whether you prefer the user's typed input to appear at the end of the line or on its own on the next line is a matter of personal preference!
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/reading_from_standard_input_with_prompt/main.cpp)*
 
 <br>
 
 
-As with `std::cout`, the stream extraction operator can be used multiple times
-on the same line, as required. This can be used to read values into multiple
-variables, which do not need to be of the same type.
+As with `std::cout`, the stream extraction operator can be used multiple times on the same line, as required. This can be used to read values into multiple variables, which do not need to be of the same type.
 
 <br>
 
-> ▶️ Modify your code to read two floating-point values, `x` & `y`, from the
-> terminal, then print out their values and the result of their multiplication.
-> Make sure to *prompt* the user so they know they're expected to enter 2
-> numbers. Use a single use of `std::cin` to read both values. When reporting
-> the values back to the user, make it clear which variable is which, and what
-> computation was performed to get the final result. 
+> ▶️ Modify your code to read two floating-point values, `x` & `y`, from the terminal, then print out their values and the result of their multiplication.  Make sure to *prompt* the user so they know they're expected to enter 2 numbers. Use a single use of `std::cin` to read both values. When reporting the values back to the user, make it clear which variable is which, and what computation was performed to get the final result. 
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/reading_two_values_from_standard_input/main.cpp)*
 
@@ -573,19 +559,13 @@ variables, which do not need to be of the same type.
 
 # Control flow
 
-[Control
-flow](https://www.geeksforgeeks.org/computer-science-fundamentals/control-flow-statements-in-programming/)
-refers to mechanisms provided by the language to alter the flow of operations,
-often based on some condition determined at run-time, while the program is running.
-There are three broad types: conditional statements, looping statements, and
-jump statements.
+[Control flow](https://www.geeksforgeeks.org/computer-science-fundamentals/control-flow-statements-in-programming/) refers to mechanisms provided by the language to alter the flow of operations, often based on some condition determined at run-time, while the program is running.  There are three broad types: conditional statements, looping statements, and jump statements.
 
 ## Conditional statements
 
 ### The `if-else` statement
 
-The `if` statement allows us to execute some code if a condition is `true`. 
-In its simplest form, it looks like this:
+The `if` statement allows us to execute some code if a condition is `true`.  In its simplest form, it looks like this:
 ```cpp
 if (condition)
   statement;
@@ -594,8 +574,7 @@ In the above:
 - `condition` is an expression that can evaluate to `true` or `false`
 - `statement` is the section of code to run if `condition` is `true`
 
-It's also possible to provide an `else` clause, to provide *different* code to
-be executed if `condition` evaluates to `false`. This looks like this:
+It's also possible to provide an `else` clause, to provide *different* code to be executed if `condition` evaluates to `false`. This looks like this:
 ```cpp
 if (condition)
   statement_if_true;
@@ -624,10 +603,7 @@ else
 
 ### Conditional operators
 
-Any expression that can be evaluated to `true` or `false` can be used as the
-`condition` in an `if` statement. This includes any number: zero will evaluate
-to `false`, anything else to `true`. Any of the following operators will return
-a `bool`: 
+Any expression that can be evaluated to `true` or `false` can be used as the `condition` in an `if` statement. This includes any number: zero will evaluate to `false`, anything else to `true`. Any of the following operators will return a `bool`: 
 ```cpp
 a == b        // true if a is equal to b
 a != b        // true if a is NOT equal to b
@@ -645,9 +621,7 @@ a >= b        // true if a is greater than or equal to b
 
 <br>
 
-> ▶️ Modify the program you wrote in the previous example to report an error to
-> the user if the value they entered is less than or equal to zero, and if not
-> perform the same check as above.
+> ▶️ Modify the program you wrote in the previous example to report an error to the user if the value they entered is less than or equal to zero, and if not perform the same check as above.
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/conditional_operator_2/main.cpp)*
 
@@ -662,13 +636,7 @@ cond1 || cond2        // true if either cond1 or cond2 are true
 
 <br>
 
-> ▶️ <a name=bmi-example>BMI calculator:</a> modify your code to prompt the user to enter two
-> floating-point values, corresponding to weight (in kg) and height (in m).
-> Read these values from `std::cin`. Check that they fall within a reasonable
-> range (20 → 300 for weight, 0.50 → 2.5 for height), and produce a warning if
-> the values fall outside that range. Compute the BMI as weight divided by
-> height squared, and report that value to the user.  Then report to the user
-> which category the computed BMI falls into:
+> ▶️ <a name=bmi-example>BMI calculator:</a> modify your code to prompt the user to enter two floating-point values, corresponding to weight (in kg) and height (in m).  Read these values from `std::cin`. Check that they fall within a reasonable range (20 → 300 for weight, 0.50 → 2.5 for height), and produce a warning if the values fall outside that range. Compute the BMI as weight divided by height squared, and report that value to the user.  Then report to the user which category the computed BMI falls into:
 > - BMI < 18.5: *underweight*
 > - 18.5 ≤ BMI < 25: *healthy*
 > - 25 ≤ BMI < 30: *overweight*
@@ -680,10 +648,7 @@ cond1 || cond2        // true if either cond1 or cond2 are true
 
 #### The ternary operator
 
-For *very* simple cases, we can use the [ternary or conditional
-operator](https://www.geeksforgeeks.org/cpp/cpp-ternary-or-conditional-operator/)
-instead a full-blown `if-else` statement. For example, we can use an `if-else`
-statement to take the absolute value of a variable:
+For *very* simple cases, we can use the [ternary or conditional operator](https://www.geeksforgeeks.org/cpp/cpp-ternary-or-conditional-operator/) instead a full-blown `if-else` statement. For example, we can use an `if-else` statement to take the absolute value of a variable:
 ```cpp
 float val = -2.34;
 
@@ -705,18 +670,11 @@ float val = -2.34;
 float abs_val = val >= 0 ? val : -val;
 ```
 
-The syntax for this operator is a little different from other operators in that
-it expects *three* operands (hence the name *ternary*), but it is otherwise
-relatively simple:
+The syntax for this operator is a little different from other operators in that it expects *three* operands (hence the name *ternary*), but it is otherwise relatively simple:
 ```cpp
 return_value = condition ? value_if_true : value_if_false;
 ```
-The ternary operator can sometimes be used to good effect to keep code clean
-and concise. However, it is also very easy to abuse its use in more complex
-situations, which typically ends up obscuring the *intent* of the code. When
-considering whether to use the ternary operator or an `if-else` statement,
-consider how easy it is for someone not familiar with your code to understand
-it &ndash; bearing in mind that often, that will include your future self!
+The ternary operator can sometimes be used to good effect to keep code clean and concise. However, it is also very easy to abuse its use in more complex situations, which typically ends up obscuring the *intent* of the code. When considering whether to use the ternary operator or an `if-else` statement, consider how easy it is for someone not familiar with your code to understand it &ndash; bearing in mind that often, that will include your future self!
 
 ### Compound statements
 
@@ -725,10 +683,7 @@ The form we gave for the `if` statement only allows for a single statement to be
 if (condition)
   statement;
 ```
-If we need to execute more than a single statement, we can use curly brackets
-(braces) to group multiple statements into a single [compound
-statement](https://www.geeksforgeeks.org/compound-statements-in-cpp/) (also
-known as a *block*): 
+If we need to execute more than a single statement, we can use curly brackets (braces) to group multiple statements into a single [compound statement](https://www.geeksforgeeks.org/compound-statements-in-cpp/) (also known as a *block*): 
 ```cpp
 if (condition) {
   statement 1;
@@ -740,12 +695,9 @@ if (condition) {
 
 <br>
 
-> ▶️ Modify the BMI computation code you produced above so that the initial
-> check for the values performs the following actions:
-> - notify the user that their values are out of the expected range (ideally
->   telling them exactly which one)
-> - return immediately from `main()` with a non-zero exit code (i.e. `return
->   1;`)
+> ▶️ Modify the BMI computation code you produced above so that the initial check for the values performs the following actions:
+> - notify the user that their values are out of the expected range (ideally telling them exactly which one)
+> - return immediately from `main()` with a non-zero exit code (i.e. `return 1;`)
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/bmi_calculator_with_check/main.cpp)*
 
@@ -754,11 +706,7 @@ if (condition) {
 
 ### The `switch` statement
 
-The `if` statement is by far the most common structure for conditional
-execution, but other forms exist. [The `switch`
-statement](https://www.geeksforgeeks.org/cpp/switch-statement-in-cpp/) allows
-you to execute different sections of code by matching the *value* of a
-variable or expression. It takes this general form:
+The `if` statement is by far the most common structure for conditional execution, but other forms exist. [The `switch` statement](https://www.geeksforgeeks.org/cpp/switch-statement-in-cpp/) allows you to execute different sections of code by matching the *value* of a variable or expression. It takes this general form:
 ```cpp
 switch (var) {
   case value1:
@@ -774,28 +722,15 @@ switch (var) {
     statement;
 }
 ```
-The `switch` keyword denotes the start of our conditional section of code, and 
-`var` is the variable whose value will determine the block of code to run.
-For each value of `var` that we want to handle (e.g `value1`), we use the
-`case` keyword to label the matching section of code,  followed by the value to
-match and a colon (`:`). Note that we can only match single values &ndash; not
-a *range* of values: the variable `var` is matched against each `case` by
-value, as it is.
+The `switch` keyword denotes the start of our conditional section of code, and `var` is the variable whose value will determine the block of code to run.  For each value of `var` that we want to handle (e.g `value1`), we use the `case` keyword to label the matching section of code,  followed by the value to match and a colon (`:`). Note that we can only match single values &ndash; not a *range* of values: the variable `var` is matched against each `case` by value, as it is.
 
-The code to be run in this case is then inserted immediately after that . This
-can consist of multiple lines &ndash; no need for braces here &ndash; but we do
-need to close off the last statement of the code for that case with the `break`
-keyword (more on the `break` statement shortly)! Without the `break`, execution
-will continue straight into the following `case` statement!
+The code to be run in this case is then inserted immediately after that . This can consist of multiple lines &ndash; no need for braces here &ndash; but we do need to close off the last statement of the code for that case with the `break` keyword (more on the `break` statement shortly)! Without the `break`, execution will continue straight into the following `case` statement!
 
-We can also have a catch-all `default` label at the end, which will be executed
-in case none of the other labels matched.
+We can also have a catch-all `default` label at the end, which will be executed in case none of the other labels matched.
 
 <br>
 
-> ▶️ Write a C++ program to prompt the user for an integer corresponding to the
-> day of the week, with 1 → Monday, 2 → Tuesday, etc, then print out the
-> *name* of the corresponding day of the week (i.e. 'monday', 'tuesday', etc.).
+> ▶️ Write a C++ program to prompt the user for an integer corresponding to the day of the week, with 1 → Monday, 2 → Tuesday, etc, then print out the *name* of the corresponding day of the week (i.e. 'monday', 'tuesday', etc.).
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/weekday/main.cpp)*
 
@@ -814,8 +749,7 @@ for (init-statement ; condition ; expression)
 - `condition`: a test to determine whether to perform the next iteration. If `false`, the loop will terminate.
 - `expression`: an action to perform after completion of each iteration
 
-To illustrate, a very common use case it to *iterate* over a section of code
-multiple times. For example:
+To illustrate, a very common use case it to *iterate* over a section of code multiple times. For example:
 
 ```cpp
 #include <iostream>
@@ -830,16 +764,10 @@ int main ()
 }
 ```
 
-- For the `init-statement`: declare a variable of type `int` (an integer) and
-  initialise it to zero; this will serve as our *counter* for the loop.
+- For the `init-statement`: declare a variable of type `int` (an integer) and initialise it to zero; this will serve as our *counter* for the loop.
 - For the `condition`: keep iterating while the counter is less than 10
-- For the `expression`: increment the counter by one. Note the use of the
-  *postfix increment operator*: this is equivalent to `n = n + 1`, or `n += 1`
-  (see above).
-- For the `statement`, we display the value of that element along with the
-  result of raising 2 to that power on the terminal (the [standard
-  output](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_%28stdout%29),
-  `std::cout`).
+- For the `expression`: increment the counter by one. Note the use of the *postfix increment operator*: this is equivalent to `n = n + 1`, or `n += 1` (see above).
+- For the `statement`, we display the value of that element along with the result of raising 2 to that power on the terminal (the [standard output](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_%28stdout%29), `std::cout`).
 
 This little program will produce the output:
 ```
@@ -859,17 +787,13 @@ This little program will produce the output:
 
 > ▶️ Write a C++ program to print out all factors of the number 462.
 >
-> Remember that a *factor* is a number (greater than 1) that divides the number
-> exactly, without leaving a remainder.
+> Remember that a *factor* is a number (greater than 1) that divides the number exactly, without leaving a remainder.
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/factors_of_462/main.cpp)*
 
 <br>
 
-It is also common to write *nested* `for` loops: for each interation of the
-*outer* loop, the program will run all iterations of the *inner* loop. For
-example, the following will print all numbers from 0 to 100 as a 10×10 grid, by
-looping over all rows, and for each row, printing all entries for each column:
+It is also common to write *nested* `for` loops: for each interation of the *outer* loop, the program will run all iterations of the *inner* loop. For example, the following will print all numbers from 0 to 100 as a 10×10 grid, by looping over all rows, and for each row, printing all entries for each column:
 ```cpp
 int n = 0;
 for (int row = 0; row < 10; row++) {
@@ -883,15 +807,13 @@ for (int row = 0; row < 10; row++) {
 
 > ▶️ Write a C++ program to print out all prime numbers up to 100
 >
-> Remember that a prime number is a number that cannot be factorised: it cannot
-> be divided by any other integer (greater than 1) without leaving a remainder.
+> Remember that a prime number is a number that cannot be factorised: it cannot be divided by any other integer (greater than 1) without leaving a remainder.
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/primes_to_100/main.cpp)*
 
 <br>
 
-The `for` loop is by far the most commonly-used looping structure, but others
-exist and are sometimes more appropriate. 
+The `for` loop is by far the most commonly-used looping structure, but others exist and are sometimes more appropriate. 
 
 
 ### The `while` loop
@@ -905,22 +827,18 @@ This will keep running `statement` as long as `condition` is true.
 
 <br> 
 
-> ▶️ Write a C++ program to approximate the value of π using the infinite
-> series:
+> ▶️ Write a C++ program to approximate the value of π using the infinite series:
 >
 > $$ \frac{\pi ^2}{6} = \sum_{n=1}^\infty \frac{1}{n^2} = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} - \ldots $$
 >
-> Use a `while` loop, until the size of the next term to be added falls below a
-> tolerance value of $10^{-15}$.
+> Use a `while` loop, until the size of the next term to be added falls below a tolerance value of $10^{-15}$.
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/approximate_pi/main.cpp)*
 
 <br>
 
 > [!TIP]
-> To compute the square root of a number, you can use [the `std::sqrt()`
-> function](https://en.cppreference.com/w/cpp/numeric/math/sqrt.html). To use
-> it, you will need to include the `<cmath>` header.
+> To compute the square root of a number, you can use [the `std::sqrt()` function](https://en.cppreference.com/w/cpp/numeric/math/sqrt.html). To use it, you will need to include the `<cmath>` header.
 
 <br> 
 
@@ -932,10 +850,7 @@ do
   statement;
 while (condition);
 ```
-This will also run `statement` as long as `condition` is true. The difference
-with the regular `while` loop is that `condition` is tested *after* running
-`statement`. This is useful in situations where the body of the loop needs to
-run at least once. 
+This will also run `statement` as long as `condition` is true. The difference with the regular `while` loop is that `condition` is tested *after* running `statement`. This is useful in situations where the body of the loop needs to run at least once. 
 
 <br> 
 
@@ -947,18 +862,14 @@ run at least once.
 >
 > $$ x_{n+1} = \sqrt{7x_n-1} $$
 >
-> Use a `do`-`while` loop, until $|x_{n+1}-x_n| < 10^{-12}$. 
-> Verify your answer does indeed (approximately) solve the problem by
-> substituting the value you obtained back into the original quadratic.
+> Use a `do`-`while` loop, until $|x_{n+1}-x_n| < 10^{-12}$. Verify your answer does indeed (approximately) solve the problem by substituting the value you obtained back into the original quadratic.
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/solve_quadratic_by_iteration/main.cpp)*
 
 <br>
 
 > [!TIP]
-> To compute the absolute value of a number, you can use [the `std::abs()`
-> function](https://en.cppreference.com/w/cpp/numeric/math/abs.html). To use
-> it, you will need to include the `<cmath>` header.
+> To compute the absolute value of a number, you can use [the `std::abs()` function](https://en.cppreference.com/w/cpp/numeric/math/abs.html). To use it, you will need to include the `<cmath>` header.
 
 <br> 
 
@@ -968,9 +879,7 @@ run at least once.
 
 ### the `break` statement
 
-The `break` statement can also be used within `switch` statements or loops to
-terminate the execution of the current iteration or `switch` block, and
-immediately return control to the code after the loop or `switch`.
+The `break` statement can also be used within `switch` statements or loops to terminate the execution of the current iteration or `switch` block, and immediately return control to the code after the loop or `switch`.
 
 For example:
 ```cpp
@@ -985,9 +894,7 @@ for (int n = 0; n < 100; ++n) {
 
 <br>
 
-> ▶️ Modify the code you wrote to print out all prime numbers up to 100, using
-> the `break` statement to avoid needlessly checking all remaining factors if
-> the number is already known not to be a prime.
+> ▶️ Modify the code you wrote to print out all prime numbers up to 100, using the `break` statement to avoid needlessly checking all remaining factors if the number is already known not to be a prime.
 >
 > *[🔍 check your answer](../blob/1B_answers/examples/1B/primes_to_100_with_break/main.cpp)*
 
@@ -995,8 +902,7 @@ for (int n = 0; n < 100; ++n) {
 
 ### The `continue` statement
 
-The `continue` statement can also be used with loops. It also stops the current
-iteration, but in this case it immediately moves onto the next one.
+The `continue` statement can also be used with loops. It also stops the current iteration, but in this case it immediately moves onto the next one.
 
 For example:
 ```cpp
@@ -1009,20 +915,12 @@ for (int n = 0; n < data.size(); ++n) {
 
 ### The `return` statement
 
-The `return` statement is used to exit the current function, potentially
-returning a value to the caller of the function. We'll see more about this when
-we cover *functions*.
+The `return` statement is used to exit the current function, potentially returning a value to the caller of the function. We'll see more about this when we cover *functions*.
 
 
 # Summary
 
-- C++ is a *statically-typed* language: the type of each variable must be
-  declared before use, and cannot be changed once declared.
-- There are a number of basic data types to represent integers, floating-point
-  values, and boolean (true/false) values.
-- There are lots of *operators* that can be used to perform essential
-  mathematical, logical and comparison operations.
-- The C++ standard provides more complex data types to store *strings* and
-  *vectors*.
-- The flow of execution through your code can be controlled by means of
-  *conditional, looping and jump statements*.
+- C++ is a *statically-typed* language: the type of each variable must be declared before use, and cannot be changed once declared.
+- There are a number of basic data types to represent integers, floating-point values, and boolean (true/false) values.
+- There are lots of *operators* that can be used to perform essential mathematical, logical and comparison operations.
+- The flow of execution through your code can be controlled by means of *conditional, looping and jump statements*.
