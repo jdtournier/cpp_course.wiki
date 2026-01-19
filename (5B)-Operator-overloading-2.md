@@ -1,9 +1,3 @@
-# ⚠️ UNDER CONSTRUCTION ⚠️
-
----
-
----
-
 # General rules for operator overloading
 
 As we saw in the previous session, there are two ways we can declare operators: as standalone non-member functions, or as member functions (aka *methods*). But which approach should be used in any given context? This will depend on the specific operator and the type of its operands. 
@@ -48,7 +42,7 @@ We've already seen examples of overloading:
 > 
 > Add statements to your `main()` function to test all aspects of your class's operation.
 >
-> *[🔍 check your answer](../tree/5A_vector3D/examples/5A/vector3d/) (or check the [diff](../commit/5A_vector3D))*
+> *[🔍 check your answer](../tree/5B_vector3D/examples/5B/vector3d/) (or check the [diff](../commit/5B_vector3D))*
 
 <br>
 
@@ -92,7 +86,7 @@ But we can also define it differently if necessary. For example, we may have som
 
 > ▶️ Modify your Vector3D class to ensure it has a valid equality operator. Add code to check that it works as expected in your `main()` function. Compile and run your program.
 > 
-> *[🔍 check your answer](../tree/5B_vector3D_equality_operator/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_equality_operator))*
+> *[🔍 check your answer](../tree/5B_vector3D_equality_operator/examples/5B/vector3d/) (or check the [diff](../commit/5B_vector3D_equality_operator))*
 
 <br>
 
@@ -107,7 +101,7 @@ To do this, we simply need to provide the desired types for the LHS and RHS oper
 
 > ▶️ Add two more equality operators for your Vector3D class, where the LHS or RHS respectively have type `double`, to allow users to check whether all elements have been set to the same single value. It should return `true` if all elements of `Vector3D` are equal to the value specified. Add code to check that it works as expected in your `main()` function. Compile and run your program.
 > 
-> *[🔍 check your answer](../tree/5B_vector3D_other_equality_operator/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_other_equality_operator))*
+> *[🔍 check your answer](../tree/5B_vector3D_other_equality_operator/examples/5B/vector3d/) (or check the [diff](../commit/5B_vector3D_other_equality_operator))*
 
 <br>
 
@@ -122,9 +116,9 @@ However, since C++20, you typically don't need to do this as the compiler will i
 
 <br>
 
-> ▶️ You should have 3 equality operators for your class, so the compiler should already be able to handle `!=` operations (remember we are using the C++20 version of the standard). Add code in your `main()` function to verify that that the matching inequality operations do indeed work as expected. Compile and run your program.
+> ▶️ You should have 3 equality operators for your class, so the compiler should already be able to handle `!=` operations (remember we are using the C++20 version of the standard). Add code in your `main()` function to verify that the matching inequality operations do indeed work as expected. Compile and run your program.
 > 
-> *[🔍 check your answer](../tree/5B_vector3D_inequality_operator/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_inequality_operator))*
+> *[🔍 check your answer](../tree/5B_vector3D_inequality_operator/examples/5B/vector3d/) (or check the [diff](../commit/5B_vector3D_inequality_operator))*
 
 <br>
 
@@ -141,9 +135,9 @@ The remaining relational operators (`<`, `<=`, `>`, `>=`) can be overloaded in e
 >
 > In all cases, your operator should only return `true` if the comparison is true for each element. In other words, `V1 < V2` is `true` only if `V1[0]<V2[0] && V1[1]<V2[1] && V1[2]<V2[2]`.
 >
-> Add code in your `main()` function to verify that that these operators work as expected. Compile and run your program.
+> Add code in your `main()` function to verify that these operators work as expected. Compile and run your program.
 > 
-> *[🔍 check your answer](../tree/5B_vector3D_relational_operators/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_relational_operators))*
+> *[🔍 check your answer](../tree/5B_vector3D_relational_operators/examples/5B/vector3d/) (or check the [diff](../commit/5B_vector3D_relational_operators))*
 
 <br>
 
@@ -223,9 +217,9 @@ auto c = a*b;  // <- returns c=5-i
 
 > ▶️ Add all the addition and subtraction operators (`+`, `-`) to your `Vector3D` class, to handle addition and subtraction between objects of type `Vector3D`.
 >
-> Add code in your `main()` function to verify that that these operators work as expected. Compile and run your program.
+> Add code in your `main()` function to verify that these operators work as expected. Compile and run your program.
 > 
-> *[🔍 check your answer](../tree/5B_vector3D_addition/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_addition))*
+> *[🔍 check your answer](../tree/5B_vector3D_addition/examples/5B/vector3d/) (or check the [diff](../commit/5B_vector3D_addition))*
 
 <br>
 
@@ -237,14 +231,317 @@ As was the case with the equality operator, we can also overload the arithmetic 
 
 > ▶️ Add all the addition, subtraction, multiplication and division operators (`+`, `-`, `*`, `/`) to your `Vector3D` class, to handle operations between objects of type `Vector3D` and `double`, for both cases where the `double` is on the LHS or RHS.
 >
-> Add code in your `main()` function to verify that that these operators work as expected. Compile and run your program.
+> Add code in your `main()` function to verify that these operators work as expected. Compile and run your program.
 > 
-> *[🔍 check your answer](../tree/5B_vector3D_arithmetic_double/examples/5A/vector3d/) (or check the [diff](../commit/5B_vector3D_arithmetic_double))*
+> *[🔍 check your answer](../tree/5B_vector3D_arithmetic_double/examples/5B/vector3d/) (or check the [diff](../commit/5B_vector3D_arithmetic_double))*
 
 <br>
 
 
-- Unary Operators: Overloading operators like prefix/postfix increment (`++`) and decrement (`--`).
-- Distinguishing the syntax for prefix (`operator++()`) and postfix (`operator++(int)`).
+# The increment / decrement operators
+
+It is also possible to overload [the increment (`++`) and decrement (`--`) operators](https://www.geeksforgeeks.org/cpp/increment-and-decrement-operator-overloading-in-c/). There are two variants for each of these: prefix and postfix, which differ in their return value: the prefix operator (`++x`) returns the value of `x` *after* `x` has been incremented, whereas the postfix operator (`x++`) returns the value that `x` held *before* it was incremented. To illustrate:
+```cpp
+int x = 5;
+std::cout << ++x << "\n";     // <- prints out the value 6
+std::cout << x++ << "\n";     // <- also prints out the value 6
+std::cout << x << "\n";       // <- even though x now has value 7
+```
+
+## The prefix increment / decrement operator
+
+This is a unary operator that is typically overloaded as a member function (though it is also possible to overload it as a non-member function). To illustrate:
+```cpp
+class MyInt {
+  public:
+    ...
+    MyInt& operator++ () { m_value += 1; return *this; }
+    ...
+  private:
+    int m_value;
+};
+```
+The example above is somewhat contrived (why define a class to hold an `int`, when you can simply use a standard `int`?), but it illustrates the main ideas. The operator returns a *reference* to the current instance of the object by [returning `*this`]((4B)-Basics-of-Object-Oriented-Programming:-classes#the-this-pointer-referring-to-the-current-instance). This means that `++x` returns a reference to `x` itself, which allows it to be used in more complex constructs. For example, if we had a function that expected an instance of our `MyInt` class as an argument, e.g.:
+```cpp
+void print (const MyInt& x); 
+```
+We could write constructs such as:
+```cpp
+MyInt val;
+...
+
+print (++val);
+```
+This wouldn't be possible if `operator++` didn't return a (reference to a) `MyInt` object.
+
+The decrement operator (`operator--()`) can be overloaded in exactly the same way:
+```cpp
+class MyInt {
+  public:
+    ...
+    MyInt& operator++ () { m_value += 1; return *this; }   // <- prefix increment
+    MyInt& operator-- () { m_value -= 1; return *this; }   // <- prefix decrement
+    ...
+  private:
+    int m_value;
+};
+```
+
+## The postfix increment / decrement operators
+
+This is also a unary operator, which is typically overloaded in the same way as the prefix version, but to allow the two cases to be distinguished, the postfix version is specified as accepting an additional argument of type `int` (whose name can be omitted). This is what this looks like for our previous example:
+```cpp
+class MyInt {
+  public:
+    ...
+
+    // prefix increment & decrement:
+    MyInt& operator++ () { m_value += 1; return *this; }
+    MyInt& operator-- () { m_value -= 1; return *this; }
+
+    // postfix increment & decrement:
+    MyInt operator++ (int) { MyInt tmp = *this; m_value += 1; return tmp; }
+    MyInt operator-- (int) { MyInt tmp = *this; m_value += 1; return tmp; }
+    ...
+  private:
+    int m_value;
+};
+```
+Note that in contrast to the prefix version, the postfix operator will typically return a *copy* of a *temporary instance* of our class, created *before* the current instance is incremented or decremented. It is this copy of the original that will then be passed on and used in more complex constructs, which is the intended behaviour of this operator.
+
+> [!TIP]
+> While there are many legitimate reasons to overload these operators (for example, this is used in the implementation of many STL iterators), it is not something that we will need to do on this course.
 
 
+# A common application: storing images
+
+Our programs will often need to operate on 2D arrays (or 3D, 4D, etc.), as we saw in the last session with [our simple 3×3 `Matrix` class]((5A)-Operator-overloading#const-and-non-const-variants). However, that simple `Matrix` class was restricted to a size of 3×3, which makes it unsuitable for general use: we need a dynamically-sized class capable of holding a multidimensional array of any size.
+
+In this section, we are going to set up a simple class to hold a dynamically-sized 2D array of intensities: an `Image`. But how do we store the image intensities? In our previous `Matrix` example, we used a `std::array<std::array,3>,3>`, which is well suited to this purpose *when the array size is fixed*. For a dynamically-sized array, we could instead use a vector of vectors: `std::vector<std::vector>`. Assuming we want to store the image intensities as `int`, this would look like this:
+```cpp
+class Image {
+  public:
+    ...
+  private:
+    std::vector<std::vector<int>> m_data;
+};
+```
+This is perfectly safe and legal C++, though there are some disadvantages to the approach:
+
+#### Allocation is complicated
+
+Consider the constructor for such an image, where we specify an initial size of `rows` × `cols`:
+```cpp
+class Image {
+  public:
+    Image (int rows, int cols) {
+      for (int n = 0; n < rows; n++) 
+        m_data.push_back (std::vector<int>(cols,0));
+    }
+    ...
+```
+As you can see, we need to populate a vector of row vectors, making sure each row vector is set to the correct size (number of columns).
+
+> [!NOTE]
+> The constructor above is written this way to help illustrate what is going on. In practice, it can be written in a much more elegant and efficient way like this:
+> ```cpp
+> class Image {
+>   public:
+>     Image (int rows, int cols) : m_data (rows, std::vector<int>(cols, 0)) { }
+> ```
+
+#### Resizing is complicated
+
+Likewise, resizing the image is complicated, since we may need to add / erase rows, and ensure that each row is resized (if preserved) or allocated to the right size (if newly added). This might look like this:
+```cpp
+class Image { 
+  public:
+    ...
+    void resize (unsigned int rows, unsigned int cols) 
+    {
+      // work out how many rows need to be resized: all of them, 
+      // or if the new size has fewer rows, the new number of rows:
+      const unsigned int nrows_to_resize = std::min (m_data.size(), rows);
+
+      // resize the existing rows that will remain:
+      for (int n = 0; n < nrows_to_resize; n++)
+        m_data[n].resize (cols,0);
+
+     // add any new rows that need to be added (if new size has more rows):
+     m_data.resize (rows, std::vector<int>(cols,0));
+   }
+```
+
+#### It is less efficient
+
+The reason why using a `std::vector<std::vector<int>>` is less efficient is harder to explain, but briefly: 
+- we need to allocate one row vector per row, plus the vector of rows: this requires many more memory allocations than are strictly needed, and each memory allocation is a relatively expensive operation.
+- access a given image intensity requires traversing through two layers of our data structure, which incurs a slight additional overhead (for the motivated reader: this is due to the additional pointer dereference operations within the `std::vector` class).
+- storing a `std::vector` requires storing additional information than just the data it holds (at least its size and a pointer to the memory region holding the data). Storing a vector of vectors therefore takes up more memory needlessly.
+
+## Storing multi-dimensional data
+
+In general, storing multi-dimensional data can be achieved more efficiently by allocating a single memory region to hold all of the data, and using knowledge of how the data is arranged within that region to access individual intensities. This is best illustrated graphically (the diagram below is taken from [an Illustrated Guide to Shape and Strides](https://ajcr.net/stride-guide-part-1/), which is actually about the [numpy module](https://numpy.org/) in Python):
+
+![illustration of shapes and strides](assets/2d_array.png)
+
+The idea is to store all the data in a single large 1D array, where each row is stored contiguously one after the other, in order. In the example above, the intensities for the first row are stored first, in order. This is then followed immediately after by the intensities for the second row, in order, and so on. 
+
+Given this arrangements, you should be able to convince yourself that:
+- the total size required for the large 1D array is $n_{rows} \times n_{cols}$.
+- the intensity for the entry at position $(i,j)$ can be found in the large 1D array at position $i+n_{cols}*j$.
+
+
+## Creating an `Image` class
+
+With this framework, we can start setting up our `Image` class.
+
+The purpose of the following exercises is two-fold:
+- to show you how to display images on the terminal using the [terminal_graphics library](https://github.com/jdtournier/terminal_graphics);
+- to demonstrate how to set up a class with a very complete set of operator overloads.
+
+<br>
+
+> ▶️ Create a new class called `Image`, which will store 3 attributes:
+> - a single `std::vector<int>` to store all the image intensities;
+> - two integers to hold the width and height of the image.
+>
+> Your class should also have:
+> - a default constructor;
+> - a copy constructor;
+> - a copy assignment operator;
+> - a constructor that accepts two arguments of type `int` to provide the initial size of the image;
+> - `width()` and `height()` methods to query the width and height of the image;
+> - overloaded function call operators (`operator()`) to access the image intensities at a given pixel location.
+>
+> Add code in your `main()` function to verify that your class works as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_image_class/examples/5B/image/) (or check the [diff](../commit/5B_image_class))*
+
+<br>
+
+> ▶️ Modify your `Image` class to overload the stream insertion operator, which should print out the size of the image in the format "10 x 20" for an image of width 10 and height 20.
+>
+> Add code in your `main()` function to verify that your class works as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_image_stream/examples/5B/image/) (or check the [diff](../commit/5B_image_stream))*
+
+<br>
+
+> ▶️ Modify your `Image` class to overload the equality and inequality operators, which should check that the image sizes match, and also that all pixel intensities match.
+>
+> Add code in your `main()` function to verify that your class works as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_image_equality/examples/5B/image/) (or check the [diff](../commit/5B_image_equality))*
+
+<br>
+
+> ▶️ Modify your `Image` class to add a `resize()` method, taking two integers for the new width & height of the resulting `Image`. For simplicity, don't worry about preserving the current contents of the image.
+>
+> Add code in your `main()` function to verify that your class works as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_image_resize/examples/5B/image/) (or check the [diff](../commit/5B_image_resize))*
+
+<br>
+
+> ▶️ Modify your `Image` class to overload the relational operators. These should only return `true` if the condition holds everywhere; in other words, `a<b` means that $a(i,j) \lt b(i,j)$ for all (i,j) in the image. If the sizes of the images don't match, we consider this an error, and throw an exception.
+>
+> Add code in your `main()` function to verify that your class works as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_image_relational/examples/5B/image/) (or check the [diff](../commit/5B_image_relational))*
+
+<br>
+
+> ▶️ Modify your `Image` class to overload the relational operators to allow comparisons with an integer value (whether as RHS or LHS). These should only return `true` if the condition holds everywhere; in other words, `a<b` means that $a(i,j) \lt b$ for all (i,j) in the image. 
+>
+> Add code in your `main()` function to verify that your class works as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_image_relational_int/examples/5B/image/) (or check the [diff](../commit/5B_image_relational_int))*
+
+<br>
+
+> ▶️ Modify your `Image` class to overload the basic arithmetic operators (`+`, `-`, `*`, `/`), which should return an `Image` where each pixel intensity is the result of the operation on the corresponding elements in the operands (i.e. the operations are performed element-wise).
+>
+> Add code in your `main()` function to verify that your class works as expected. Compile and run your program.
+> 
+> *[🔍 check your answer](../tree/5B_image_basic_arithmetic/examples/5B/image/) (or check the [diff](../commit/5B_image_basic_arithmetic))*
+
+<br>
+
+## Displaying images on the terminal
+
+At this point, it would be great to be able to display our images. For this, we can use the [terminal_graphics library](https://github.com/jdtournier/terminal_graphics), which provides the `termviz::imshow()` function for just this purpose. Furthermore, by some happy coincidence, our `Image` class provides just the right interface for this function. All we need to do is include the `"termviz.h"` header, and invoke the `termviz::imshow()` method with our `Image` as the first argument, and the minimum and maximum range as the second & third arguments:
+```cpp
+#include <termviz.h>
+
+...
+Image im (128, 128); 
+...
+termviz::imshow (im, 0, 10);
+```
+In the above example, pixels with intensity 0 (or lower) will show up as black, and pixels with intensity 10 (or higher) will show up as white.
+
+If our images are too small, we can also make them larger using the `termviz::magnify()` function, which takes our image and an integer scale factor, and returns a version of our image magnified by that factor. This can be used directly within the `termviz::imshow()` call. For example, this displays the image magnified by a factor of 4, scaled to the range [0, 10]:
+```cpp
+#include <termviz.h>
+
+...
+Image im (128, 128); 
+...
+termviz::imshow (termviz::magnify (im, 4), 0, 10);
+```
+
+<br>
+
+> ▶️ Modify your `main()` function to create two `Image` objects of size 128×128. Write code to set the values in the first image to $a(i,j) = i$, and the intensities in the second image to $b(i,j) = j$. Display these images to the terminal, and verify that the images have been correctly initialised.
+>
+> Now write additional code to display the results of the following operations, and verify its correct operation:
+> - `a+b`
+> - `a-b`
+> - `a*b`
+>
+> Note that the [min, max] range is not automatically determined: you will need to work out what the appropriate range of values is in each case, and supply this information to the `termviz::imshow()` function.
+>
+> *[🔍 check your answer](../tree/5B_image_termviz/examples/5B/image/) (or check the [diff](../commit/5B_image_termviz))*
+
+<br>
+
+> ▶️ Modify your `Image` class to overload the basic arithmetic operators to allow operations with an integer value (whether as RHS or LSH). 
+>
+> Add code in your `main()` function to verify that your class works as expected. Also verify that your program can compute more complex expressions such as: `a/(b+1)` or `a+256-2*b`.
+> 
+> *[🔍 check your answer](../tree/5B_image_basic_arithmetic_constant/examples/5B/image/) (or check the [diff](../commit/5B_image_basic_arithmetic_constant))*
+
+<br>
+
+> ▶️ Modify your `Image` class to overload the compound arithmetic operators (`+=`, `-=`, `*=`, `/=`) to allow in-place operations, for the case where RHS is an `Image` type and when it is an `int`. 
+>
+> Add code in your `main()` function to verify that your class works as expected. Also verify that your program can compute more complex expressions such as: `a /= (b+1)` or `a+=256-2*b`.
+> 
+> *[🔍 check your answer](../tree/5B_image_compound_arithmetic/examples/5B/image/) (or check the [diff](../commit/5B_image_compound_arithmetic))*
+
+<br>
+
+By now, you should have a class that you can use in your own code if you wish, that already provides a very complete set of operators. 
+
+> [!NOTE]
+> The main purpose of the exercises above is to give you the opportunity to get familiar with operator overloading. In practice, it is rare that we need to overload that many operators &ndash; indeed, most problems can be solved without *any* operator overloading! However, operator overloading is an integral part of C++, and something you need to understand in case you come across code that depends on it.
+
+<br>
+
+> [!CAUTION]
+> Once introduced to operator overloading, it can be tempting to use it everywhere &ndash; often in places where it doesn't really make much sense! Please restrict your use of operator overloading to cases where it is clearly the superior solution, or the problem requires it. In particular, if the purpose of any of your operators isn't immediately obvious to an outside observer, you should probably be using a regular named method instead!
+
+<br>
+
+# Summary
+
+- While most operators can be overloaded, it doesn't always make sense to do so!
+- Operators can be overloaded as member functions (*methods*), or as standalone non-member functions.
+  - there are some rules and guidelines as to when one approach should be used rather than the other.
+  - Unary operators and operators that modify the LHS tend to be implemented as member methods.
+  - binary operators that do not modify the operands tend to be implemented as non-member functions.
+  - the assignment (`=`), subscript (`[]`), and function call (`()`) operators are always implemented as methods.
+- A regular multi-dimensional array can be stored as a 1D array, and individual elements can be accessed by understanding the mapping between their coordinates and their position (offset) into the 1D storage array.
+  - in such cases, the function call operator is useful as a multi-dimensional indexing operator.
+- 2D arrays (images) can be displayed on the terminal using the [terminal_graphics library](https://github.com/jdtournier/terminal_graphics)'s `termviz::imshow()` function.

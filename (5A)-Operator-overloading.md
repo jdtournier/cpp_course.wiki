@@ -699,7 +699,7 @@ input(0,2) = 0;
 > ```
 > Use the STL `std::sort()` method to sort the vector in ascending order, and print the resulting values to terminal.
 > 
-> Write a function called `comp()` that takes two integer arguments, and return a `bool` set to true is the first argument is greater than the second, `false` otherwise (this type of function is sometimes called a *predicate*). Use this function to sort your list in reverse order by passing your `comp()` function as the third argument to `std::sort()`, and print the resulting values to terminal.
+> Write a function called `comp()` that takes two integer arguments, and return a `bool` set to true is the first argument is greater than the second, `false` otherwise (this type of function is called a [predicate](https://www.geeksforgeeks.org/engineering-mathematics/mathematic-logic-predicates-quantifiers/)). Use this function to sort your list in reverse order by passing your `comp()` function as the third argument to `std::sort()`, and print the resulting values to terminal.
 >
 > Sort the list in order of absolute distance to the number 67 (we'll call this number the *anchor*). To do this, declare a class to represent a *function object*, with a single integer attribute to hold the anchor, whose value can be set in the class constructor. Overload the *function call* operator for your function object, which should accept two integer arguments and return `true` if the first argument is closest to the anchor value, and `false` otherwise. Use your function object, initialised to the value 67, by passing it as the third argument to the `std::sort()` function to sort the list as desired, and print the resulting values to the terminal.
 >
