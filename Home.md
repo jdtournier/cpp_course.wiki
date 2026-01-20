@@ -1,3 +1,5 @@
+*[🚀 Click here to access the development environment](Accessing-the-development-environment)*
+
 # 👋 Welcome to the C++ / OOP module!
 
 # Course objectives

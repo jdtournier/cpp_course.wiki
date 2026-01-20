@@ -9,7 +9,7 @@ You will first need to [create a personal GitHub account](https://github.com) if
 
 ## Navigate to main CPP course repository
 
-You can use the 'code' button on the top-left of this page
+You can use the 'code' button on the top-left of this page, or [click here](../)
 
 ![code_tab](assets/go_to_code.png)
 
