@@ -57,7 +57,7 @@ The idea of redefining the meaning of operators might seem a bit confusing at fi
 int x;
 
 -x;    // <- when used as the negation operator
-!x;    // <- true is x is zero
+!x;    // <- true if x is zero
 ++x;
 x++;
 *x;    // <- when used as the pointer dereference operator
@@ -69,9 +69,9 @@ There are a few things to note:
   - Similarly, the `*` operator can be used as the *unary* dereference operator (`*x`), or as the *binary* multiplication operator (`x*y`).
 - There is a difference between an operator that expects its argument on the left-hand side (e.g. `x++`, the *postfix increment* operator) or on the right-hand side (e.g. `++x`, the *prefix increment* operator): these are actually considered different operations!
 
-When the compiler encounters such an operator in use, it will internally replace it with the equivalent function call. For example, `!x` might be replaced with `is_false(x)`, which has exactly the same effect. 
+When the compiler encounters such an operator in use, it will internally replace it with the equivalent function call. For example, `!x` might be replaced with `is_false(x)`, which has been defined to have exactly the same effect. 
 
-In fact, we could define such an operator as a standalone, non-member function, e.g.:
+In fact, we could just as easily define such an operator as a standalone, non-member function, e.g.:
 ```cpp
 bool is_false (const MyClass& obj);
 ```
@@ -89,7 +89,7 @@ Operator overloading can work with both variants (though the function *name* wil
 
 ### Binary operators
 
-*Binary* operators are so-called because they operate on two operands: left-hand side (RHS) and right-hand side (RHS). The operator sits *between* the operands. Examples of binary operators include:
+*Binary* operators are so-called because they operate on two operands: left-hand side (LHS) and right-hand side (RHS). The operator sits *between* the operands. Examples of binary operators include:
 ```cpp
 int x, y;
 
@@ -202,7 +202,7 @@ bool operator! (const MyClass& obj)
   return !obj.ready();
 }
 ```
-Here, the name of function call is `operator!`, which is a special form that the compiler will recognise as providing an implementation of the *logical negation* operator for objects of type `MyClass`. This also relies on [function overloading]((2A)-Functions#function-overloading), which allows us to write as many variants of the `operator!()` function as we need, *provided* they all have distinct argument types.
+Here, the name of the function call is `operator!`, which is a special form that the compiler will recognise as providing an implementation of the *logical negation* operator. This also relies on [function overloading]((2A)-Functions#function-overloading), which allows us to write as many variants of the `operator!()` function as we need, *provided* they all have distinct argument types.
 
 This allows use to write constructs such as:
 ```cpp
@@ -240,7 +240,7 @@ class MyClass {
 ```
 Note that in this case, we do not need to provide an argument to the method: it is already a member of the class, and therefore already has access to the relevant instance's members. 
 
-Note also that in contrast to the standalone case, the method is a class member and has access to private attributes. This means declaring operators as methods will typically be more flexible, allowing us to perform operations that might not be possible using our class's public interface. In the example above, the `operator!` method has access to the *private* attribute `m_initialised`, and so does not require a separate public `is_ready()` method.
+Note also that in contrast to the standalone case, the method is a class member and has access to private attributes. This means declaring operators as methods will typically be more flexible, allowing us to perform operations that might not be possible using our class's public interface. In the example above, the `operator!` method has access to the *private* attribute `m_initialised`, and so we do not require a separate public `is_ready()` method.
 
 
 <br>
@@ -345,7 +345,7 @@ double get_average (const MyContainer& V)
   return sum / V.num_elements();
 }
 ```
-The above code will not compile, since our container `V` is passed via a `const` reference, and the compiler must guarantee that `V` will therefore not be modified within `get_average()`. This means the compiler will not allows us to use any non-`const` methods of `MyContainer` within `get_average()`. But we have declared the `operator[]` method as non-`const`: we cannot use it here. Even though we can plainly see that the actual code to be executed will indeed not modify our container (we are not assigning to the elements of `V`), the compiler will not in general be able to inspect the implementation of our `operator[]` to verify this (remember, the method *definition* could be in a separate `cpp` file). 
+The above code will not compile, since our container `V` is passed via a `const` reference, and the compiler must guarantee that `V` will therefore not be modified within `get_average()`. This means the compiler will not allow us to use any non-`const` methods of `MyContainer` within `get_average()`. But we have declared the `operator[]` method as non-`const`: we cannot use it here. Even though we can plainly see that the actual code to be executed will indeed not modify our container (we are not assigning to the elements of `V`), the compiler will not in general be able to inspect the implementation of our `operator[]` to verify this (remember, the method *definition* could be in a separate `cpp` file). 
 
 For this to work, we need to declare our operator as a `const` method:
 ```cpp
@@ -426,7 +426,7 @@ What this does is provide one version that will be used when the object that the
 > ```cpp
 > current_student[0].mark
 > ```
-> In such a situation, it is likely better to use a named method to access the module marks. For example, a method named `module(int index)` could be used instead, allowing us to write the equivalent statement to the example above as:
+> In such a situation, it is likely better to use a named method to access the module marks. For example, a method named `module(int index)` could be used instead, allowing us to write the equivalent statement as:
 > ```cpp
 > current_student.module(0).mark
 > ```
@@ -523,7 +523,7 @@ Note that this needs to occur *after* the `Vector2D` class has been declared.
 
 ## Friend functions
 
-In the previous example, it was possible to define an independent function for stream the insertion operator because we could rely on the existing public `const` methods of the class to perform what was required. But what if our operator requires access to *private* members? Many operators can be declared as member functions, but not all &ndash; including the stream operators. 
+In the previous example, it was possible to define an independent function for the insertion operator because we could rely on the existing public `const` methods of the class to perform what was required. But what if our operator requires access to *private* members? Many operators can be declared as member functions, but not all &ndash; including the stream operators. 
 
 To handle such cases, the `friend` keyword can be used to declare that an otherwise non-member function (or class) can access private members of our class. The example below should illustrate how this is done:
 ```cpp
@@ -612,7 +612,7 @@ for (const auto& item : dataset)
 ```
 The code above is an example of a [function object](https://en.wikipedia.org/wiki/Function_object), which is a widely used way of declaring a function-like object that also carries additional attributes (e.g. tuning parameters, etc.). We will see an example of this shortly.
 
-Again, what actually happens is that the compiler substitutes the operator invocation with an appropriately named *method* call: `process(item)` might be converted to `process.compute (item)`. In fact, the example above could easily have been written *without* overloading in the function call operator, but using a regular method instead &ndash; and this will often be just as (if not more) expressive. For example, we could have written the code sample above as:
+Again, what actually happens is that the compiler substitutes the operator invocation with an appropriately named *method* call: `process(item)` might be converted to `process.compute (item)`. In fact, the example above could easily have been written *without* overloading the function call operator, but using a regular method instead &ndash; and this will often be just as (if not more) expressive. For example, we could have written the code sample above as:
 ```cpp
 ComplexAlgorithm algorithm (...);
 algorithm.initialise (max_iterations, step_size, tolerance);
@@ -637,7 +637,7 @@ class Image {
     ...
 };
 ```
-As you can see, overloading this operator is just like declaring any regular member function (*method*), but just making sure it the special name `operator()` &ndash; that's it!
+As you can see, overloading this operator is just like declaring any regular member function (*method*), but just making sure it has the special name `operator()` &ndash; that's it!
 
 When using the class, we can use the operator like this:
 ```cpp
@@ -687,7 +687,7 @@ input(0,2) = 0;
 > ```
 > then print the matrix to terminal to verify its contents. Finally, use your function to compute its determinant, and print it to terminal (answer should be 0.62).
 >
-> *[🔍 check your answer](../tree/5A_matrix_class/examples/5A/matrix/) (or check the [diff](../commit/5A_matrix_class))*
+> *[🔍 check your answer](../tree/5A_matrix_class/examples/5A/matrix/)*
 
 <br>
 
@@ -699,11 +699,11 @@ input(0,2) = 0;
 > ```
 > Use the STL `std::sort()` method to sort the vector in ascending order, and print the resulting values to terminal.
 > 
-> Write a function called `comp()` that takes two integer arguments, and return a `bool` set to true is the first argument is greater than the second, `false` otherwise (this type of function is called a [predicate](https://www.geeksforgeeks.org/engineering-mathematics/mathematic-logic-predicates-quantifiers/)). Use this function to sort your list in reverse order by passing your `comp()` function as the third argument to `std::sort()`, and print the resulting values to terminal.
+> Write a function called `comp()` that takes two integer arguments, and returns a `bool` set to `true` if the first argument is greater than the second, `false` otherwise (this type of function is called a [predicate](https://www.geeksforgeeks.org/engineering-mathematics/mathematic-logic-predicates-quantifiers/)). Use this function to sort your list in reverse order by passing your `comp()` function as the third argument to `std::sort()`, and print the resulting values to terminal.
 >
 > Sort the list in order of absolute distance to the number 67 (we'll call this number the *anchor*). To do this, declare a class to represent a *function object*, with a single integer attribute to hold the anchor, whose value can be set in the class constructor. Overload the *function call* operator for your function object, which should accept two integer arguments and return `true` if the first argument is closest to the anchor value, and `false` otherwise. Use your function object, initialised to the value 67, by passing it as the third argument to the `std::sort()` function to sort the list as desired, and print the resulting values to the terminal.
 >
-> *[🔍 check your answer](../tree/5A_sort_function_object/examples/5A/sort_function_object/) (or check the [diff](../commit/5A_sort_function_object))*
+> *[🔍 check your answer](../blob/5A_sort_function_object/examples/5A/sort_function_object/main.cpp)*
 
 <br>
 
@@ -712,14 +712,14 @@ input(0,2) = 0;
 # Summary
 
 - Operator overloading allows us to define what standard operators do when applied to our class. This can be used to:
-  - improve readability
-  - allow use of certain operations (e.g. writing out through `std::cout`)
-  - make our class compatible with STL algorithms
+  - improve readability.
+  - allow use of certain operations (e.g. writing out through `std::cout`).
+  - make our class compatible with STL algorithms.
 - Operator overloading should only be used where it makes sense and make the code more intuitive. Do not define operators in ways that are not aligned with their standard meaning.
 - Operators can be declared as *member* or *non-member* functions, depending on the operator and the type of its operands
 - `const` and non-`const` versions of the same operator can be provided, which will be used when the object they are invoked on is itself `const` or not `const` respectively. 
 - The subscript operator (`[]`) can be used to make our class behave like an *array*, and must be declared as a *member function*.
-- The stream insertion operator (`<<`) allows us to use our class with `std::cout` and output file stream. It can only be declared as a standalone non-member function.
+- The stream insertion operator (`<<`) allows us to use our class with `std::cout` and output file streams. It can only be declared as a standalone non-member function.
 - If a non-member operator (or other function) cannot operate using the class' public interface, and requires access to private members, this can be achieved by declaring the function as a `friend` of the class.
 - The function call operator (`()`) can be used to make the object behave like a function. This can be used to:
   - allow multidimensional indexing, since the subscript operator only allows a single index (until C++20).
