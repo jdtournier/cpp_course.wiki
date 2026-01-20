@@ -42,7 +42,7 @@ We've already seen examples of overloading:
 > 
 > Add statements to your `main()` function to test all aspects of your class's operation.
 >
-> *[🔍 check your answer](../tree/5B_vector3D/examples/5B/vector3d/) (or check the [diff](../commit/5B_vector3D))*
+> *[🔍 check your answer](../tree/5B_vector3D/examples/5B/vector3d/)*
 
 <br>
 
@@ -52,9 +52,9 @@ In this session, we'll cover the comparison and arithmetic operators.
 
 ## The equality operator
 
-The equality operator (`==`) is a binary operator that does not modify its operands, and returns `true` is the two operands are equivalent. As with constructors and destructors, it is possible to explicitly request a default equality operator using the `= default;` syntax. In contrast to the constructor and destructor however, this operator is not *implicitly* declared (in most circumstances); if you wish to use the default implementation, you need to explicitly request it (using `= default`). 
+The equality operator (`==`) is a binary operator that does not modify its operands, and returns `true` if the two operands are equivalent. As with constructors and destructors, it is possible to explicitly request a default equality operator using the `= default;` syntax. In contrast to the constructor and destructor however, this operator is not *implicitly* declared (in most circumstances); if you wish to use the default implementation, you need to explicitly request it (using `= default`). 
 
-The default version of the equality operator essentially goes through each class member and uses its equality operator: if *all* members evaluate as equal, the class as a whole evaluates as equal. Most of the time, this is exactly what we want, in which case we can eclare it as `= default;`.
+The default version of the equality operator essentially goes through each class member and uses its equality operator: if *all* members evaluate as equal, the class as a whole evaluates as equal. Most of the time, this is exactly what we want, in which case we can declare it as `= default;`.
 
 This is how the default equality operator can be explicitly declared, when implemented as a member function:
 ```cpp
@@ -80,7 +80,7 @@ class MyClass
 >
 > Note also that it is not possible to request the default equality operator if any of the attributes are references. In such cases, you will need to write the implementation yourself.
 
-But we can also define it differently if necessary. For example, we may have some 'dummy' variables in the class that shouldn't be taken into account when checking for equality. Or we may have a class that represents an angle, and we want to allow for example 350° to evaluate as equal to -10°.
+But we can also define it differently if necessary. For example, we may have some 'dummy' variables in the class that shouldn't be taken into account when checking for equality. Or we may have a class that represents an angle, and we want to allow (for example) 350° to evaluate as equal to -10°.
 
 <br>
 
@@ -95,7 +95,7 @@ But we can also define it differently if necessary. For example, we may have som
 
 The equality operator can be defined to check for equality between different *types* of operands. For example, we might have another vector class that stores its data as `float` or `int`: testing for equality would be equally valid in this case. 
 
-To do this, we simply need to provide the desired types for the LHS and RHS operands. However, when declaring the operator as a member function, the LHS will always be of our class type. There is no such restriction when declaring it as non-member function.
+To do this, we simply need to provide the desired types for the LHS and RHS operands. However, when declaring the operator as a member function, the LHS must always be of our class type. There is no such restriction when declaring it as non-member function.
 
 <br>
 
@@ -317,7 +317,7 @@ Note that in contrast to the prefix version, the postfix operator will typically
 
 Our programs will often need to operate on 2D arrays (or 3D, 4D, etc.), as we saw in the last session with [our simple 3×3 `Matrix` class]((5A)-Operator-overloading#const-and-non-const-variants). However, that simple `Matrix` class was restricted to a size of 3×3, which makes it unsuitable for general use: we need a dynamically-sized class capable of holding a multidimensional array of any size.
 
-In this section, we are going to set up a simple class to hold a dynamically-sized 2D array of intensities: an `Image`. But how do we store the image intensities? In our previous `Matrix` example, we used a `std::array<std::array,3>,3>`, which is well suited to this purpose *when the array size is fixed*. For a dynamically-sized array, we could instead use a vector of vectors: `std::vector<std::vector>`. Assuming we want to store the image intensities as `int`, this would look like this:
+In this section, we are going to set up a simple class to hold a dynamically-sized 2D array of intensities: an `Image`. But how do we store the image intensities? In our previous `Matrix` example, we used a `std::array<std::array<double>,3>,3>`, which is well suited to this purpose *when the array size is fixed*. For a dynamically-sized array, we could instead use a vector of vectors, e.g. `std::vector<std::vector<int>>`. Assuming we want to store the image intensities as `int`, this would look like this:
 ```cpp
 class Image {
   public:
@@ -376,8 +376,8 @@ class Image {
 
 The reason why using a `std::vector<std::vector<int>>` is less efficient is harder to explain, but briefly: 
 - we need to allocate one row vector per row, plus the vector of rows: this requires many more memory allocations than are strictly needed, and each memory allocation is a relatively expensive operation.
-- access a given image intensity requires traversing through two layers of our data structure, which incurs a slight additional overhead (for the motivated reader: this is due to the additional pointer dereference operations within the `std::vector` class).
-- storing a `std::vector` requires storing additional information than just the data it holds (at least its size and a pointer to the memory region holding the data). Storing a vector of vectors therefore takes up more memory needlessly.
+- access to a given image intensity requires traversing through two layers of our data structure, which incurs a slight additional overhead (for the motivated reader: this is due to the additional pointer dereference operations within the `std::vector` class).
+- storing a `std::vector` requires storing additional information than just the data it holds (at least its size and a pointer to the memory region holding the data). Storing a vector of vectors therefore takes up more memory unnecessarily.
 
 ## Storing multi-dimensional data
 
@@ -387,7 +387,7 @@ In general, storing multi-dimensional data can be achieved more efficiently by a
 
 The idea is to store all the data in a single large 1D array, where each row is stored contiguously one after the other, in order. In the example above, the intensities for the first row are stored first, in order. This is then followed immediately after by the intensities for the second row, in order, and so on. 
 
-Given this arrangements, you should be able to convince yourself that:
+Given this arrangement, you should be able to convince yourself that:
 - the total size required for the large 1D array is $n_{rows} \times n_{cols}$.
 - the intensity for the entry at position $(i,j)$ can be found in the large 1D array at position $i+n_{cols}*j$.
 
@@ -479,7 +479,7 @@ Image im (128, 128);
 ...
 termviz::imshow (im, 0, 10);
 ```
-In the above example, pixels with intensity 0 (or lower) will show up as black, and pixels with intensity 10 (or higher) will show up as white.
+In the above example, pixels with intensity 0 (or lower) will show up as black, and pixels with intensity 10 (or higher) will show up as white, and anything in between will be displayed as the appropriate shade of grey.
 
 If our images are too small, we can also make them larger using the `termviz::magnify()` function, which takes our image and an integer scale factor, and returns a version of our image magnified by that factor. This can be used directly within the `termviz::imshow()` call. For example, this displays the image magnified by a factor of 4, scaled to the range [0, 10]:
 ```cpp
@@ -493,9 +493,9 @@ termviz::imshow (termviz::magnify (im, 4), 0, 10);
 
 <br>
 
-> ▶️ Modify your `main()` function to create two `Image` objects of size 128×128. Write code to set the values in the first image to $a(i,j) = i$, and the intensities in the second image to $b(i,j) = j$. Display these images to the terminal, and verify that the images have been correctly initialised.
+> ▶️ Modify your `main()` function to create two `Image` objects of size 128×128. Write code to set the values in the first image to $a(i,j) = i$, and the intensities in the second image to $b(i,j) = j$. Display these images on the terminal, and verify that the images have been correctly initialised.
 >
-> Now write additional code to display the results of the following operations, and verify its correct operation:
+> Now write additional code to display the results of the following operations, and verify their correct operation:
 > - `a+b`
 > - `a-b`
 > - `a*b`
@@ -506,7 +506,7 @@ termviz::imshow (termviz::magnify (im, 4), 0, 10);
 
 <br>
 
-> ▶️ Modify your `Image` class to overload the basic arithmetic operators to allow operations with an integer value (whether as RHS or LSH). 
+> ▶️ Modify your `Image` class to overload the basic arithmetic operators to allow operations with an integer value (whether as RHS or LHS). 
 >
 > Add code in your `main()` function to verify that your class works as expected. Also verify that your program can compute more complex expressions such as: `a/(b+1)` or `a+256-2*b`.
 > 
