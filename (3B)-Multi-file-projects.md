@@ -962,7 +962,7 @@ In this case, the library consists of a set of header files, and a *static archi
 
 #### [Shared (dynamic) libraries](https://en.wikipedia.org/wiki/Shared_library)
 
-In this case, the library consists of a set of header files, and a *shared library* file. This shared library file is also formed by merging multiple object files into a single file, but in this case the object files need to be produced using additional compiler options to allow them to be linked into our program at runtime. These library typically have with the suffix `.dll` (Windows), `.dylib` (macOS), or `.so` (Unix/Linux). To use them, we now need to:
+In this case, the library consists of a set of header files, and a *shared library* file. This shared library file is also formed by merging multiple object files into a single file, but in this case the object files need to be produced using additional compiler options to allow them to be linked into our program at runtime. These libraries typically have with the suffix `.dll` (Windows), `.dylib` (macOS), or `.so` (Unix/Linux). To use them, we now need to:
   - `#include` the appropriate header in our own code and compile.
   - inform the linker to include the dynamic library file when linking, along with our project's object files.
   - ensure the dynamic library is available in the expected location at
