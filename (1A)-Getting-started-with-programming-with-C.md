@@ -30,7 +30,19 @@ There are many IDEs available, with some being more suited to different language
 
 Setting up your development environment can be tricky, and is often the biggest hurdle facing begginers. To avoid any issues around installation, we will use [GitHub](https://github.com/)'s online [CodeSpaces service](https://github.com/features/codespaces), which provides a running instance of VSCode hosted on the cloud, and accessible through any web browser.  This means you will be able to log onto your own codespace from anywhere, and pick up where you left off, without having to set anything up on your own computer.
 
+<br>
+
+> ▶️ Use the instructions in the link below to start your development environment. 
+
+<br>
+
 **[CLICK HERE for instructions on how to access the development environment](Accessing-the-development-environment)**
+
+When first starting VSCode, you should be presented with a view similar to that shown below, comprising of the sidebar on the left, the main editor in the middle, and a panel at the bottom that contains a number of tabs. 
+
+![Screenshot of default VScode window](assets/codespace_when_ready.png)
+
+
 
 ## The terminal
 
@@ -55,10 +67,7 @@ On this course, we will rely on the [terminal provided by VSCode](https://code.v
 
 ## Accessing the terminal
 
-When first starting VSCode, you should be presented with a view similar to that shown below, comprising of the sidebar on the left, the main editor in the middle, and a panel at the bottom that contains a number of tabs. One of these tabs is the `TERMINAL`: this is what we will focus on for now. 
-
-![Screenshot of default VScode window](assets/codespace_when_ready.png)
-
+When starting VSCode, you will find a panel at the bottom that contains a number of tabs. One of these tabs is the `TERMINAL`: this is what we will focus on for now. 
 
 ### The command prompt
 
