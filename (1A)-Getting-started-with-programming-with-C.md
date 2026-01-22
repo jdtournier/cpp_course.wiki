@@ -502,7 +502,7 @@ We've already seen how to use the `cd` command to change our current working dir
 
 ## The `cp` command
 
-We can copy files using the [cp](https://www.geeksforgeeks.org/linux-unix/cp-command-linux-examples/) command, by providing the *path* to the file to be copied as the first argument (the *source*), and the *path* to the destination file or folder. If the destination is a file, this will be the filename of the copy. If the destination is an existing folder, the filename of the copy will be the same as the source, but placed within the destination folder. 
+We can copy files using the [cp](https://www.geeksforgeeks.org/linux-unix/cp-command-linux-examples/) command, by providing the *path* to the file to be copied as the first argument (the *source*), and the *path* to the destination file or folder as the second argument. If the destination is a file, this will be the filename of the copy. If the destination is an existing folder, the filename of the copy will be the same as the source, but placed within the destination folder. 
 
 
 <br>
