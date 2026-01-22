@@ -374,7 +374,7 @@ greatest range and/or precision.
 > ```cpp
 > int x = 12;
 > float y = 1.34;
-> std::cout << x+y << endl;
+> std::cout << x+y << "\n";
 > ```
 >
 > Try other operators, and different types for `x` & `y`.
