@@ -876,7 +876,7 @@ of our `main()` function.  In C++, braces are used to group statements
 together &ndash; we will see more about this later.
 
 
-Each line within the definition of `main()` is an indiviual *statements*. In
+Each line within the definition of `main()` is an individual *statement*. In
 C++, the semicolon marks the end of a statement. Keep a close eye on this:
 forgetting the semicolon is a very common mistake! Technically, these
 statements could all be on the same line &ndash; only the semicolon matters. We
