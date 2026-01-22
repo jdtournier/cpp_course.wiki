@@ -436,6 +436,15 @@ The [tree](https://www.geeksforgeeks.org/linux-unix/tree-command-unixlinux/) com
 
 <br>
 
+> The above example will have produced a lot of output. Let's use it to produce a more targeted listing, by providing the folder we wish to examine as an *argument*:
+> ```bash
+> @jdtournier ➜ /workspaces/cpp_course (main) $ tree my_project/
+> ```
+> What do you see?
+
+
+<br>
+
 > ▶️ Let's create a more complex file structure. Type the following commands (you can simply copy/paste them as one):
 > ```
 > touch my_project/my_functions.h
@@ -450,7 +459,7 @@ The [tree](https://www.geeksforgeeks.org/linux-unix/tree-command-unixlinux/) com
 > touch another_project/utils.cpp
 > ```
 > 
-> Now try the `tree` command again. What do you see? How does that compare to what you see in the `EXPLORER` sidebar?
+> Now try the `tree my_project` command again. What do you see? How does that compare to what you see in the `EXPLORER` sidebar?
 
 <br>
 
@@ -459,6 +468,8 @@ The [tree](https://www.geeksforgeeks.org/linux-unix/tree-command-unixlinux/) com
 <br>
 
 > ▶️ Change directory to the `another_project` folder. Can you use a *relative path* to list the contents of the `data` folder within the `my_project` folder?
+
+<br>
 
 > [!TIP]
 > Remember that the `my_project` folder resides within the *parent folder* of the `another_project` folder &ndash; and that we can refer to a parent folder using the `..` special identifier. 
