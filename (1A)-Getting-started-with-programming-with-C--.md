@@ -30,6 +30,8 @@ There are many IDEs available, with some being more suited to different language
 
 Setting up your development environment can be tricky, and is often the biggest hurdle facing begginers. To avoid any issues around installation, we will use [GitHub](https://github.com/)'s online [CodeSpaces service](https://github.com/features/codespaces), which provides a running instance of VSCode hosted on the cloud, and accessible through any web browser.  This means you will be able to log onto your own codespace from anywhere, and pick up where you left off, without having to set anything up on your own computer.
 
+**[CLICK HERE for instructions on how to access the development environment](Accessing-the-development-environment)**
+
 ## The terminal
 
 On this course, we will use the *terminal* to compile and run the code. While it is possible to write C++ code without using the terminal, this severely limits how you can use your programs. In practice, the terminal provides a much more flexible and powerful way to run your programs and interact with them &ndash; especially as a beginner. More generally, using a terminal is a very useful skill and will prove useful in many other contexts, for example when undertaking your final-year projects &ndash; it really is worth spending some time getting familiar with it! 
