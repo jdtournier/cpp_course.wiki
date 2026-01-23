@@ -53,7 +53,7 @@ sure everyone is familiar with the procedure and requirements. You are all
 # Schedule and worksheets
 
 - Week 1
-  -  [📝 Getting started with programming with C++]((1A)-Getting-started-with-programming-with-C++)
+  -  [📝 Getting started with programming with C++]((1A)-Getting-started-with-programming-with-C)
   -  [📝 Variables, data types, and control flow]((1B)-Variables,-data-types,-and-control-flow)
 - Week 2
   -  [📝 Functions]((2A)-Functions)
