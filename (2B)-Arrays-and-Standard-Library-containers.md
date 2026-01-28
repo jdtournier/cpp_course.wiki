@@ -1350,7 +1350,7 @@ int main()
 >
 > Next, the program should search for the first occurrence of the value 7 in the vector. If the value is found, print both the value and its index within the vector; if it is not found, print an appropriate message indicating that the value does not occur in the vector.
 >
-> You should organise your program using functions where appropriate, pass vectors safely to functions, and use iterators to traverse the container.
+> You should organise your program using functions where appropriate, pass vectors safely to functions, and use STL algorithms as appropriate.
 > 
 > *[🔍 check your answer](../blob/2B_answers/examples/2B/non-modifying_algorithms/main.cpp)*
 
@@ -1415,10 +1415,18 @@ std::replace (v.begin(), v.end(), 2, 1);   // <- 'v' now contains { 1, 7, 8, 5, 
 
 <br>
 
-**TODO**
-
-> ▶️ Exercise for STL algorithms
+> ▶️ Write a C++ program to perform the following actions:
+> - prompt the user to enter integer values, and read the values into a vector. Your program should stop reading values when the user enters a negative value. 
+> - display the contents of the vector on the terminal.
+> - sort the vector in ascending order, and display the contents of the vector on the terminal.
+> - sort the vector in reverse order, and display the contents of the vector on the terminal.
+> - compute the mean of the values in the vector.
+> - remove all elements in the vector that are less than the average value, and display the contents of the vector on the terminal.
 >
-> *[🔍 check your answer](../blob/2B_answers/examples/2B/modifying_algorithms/main.cpp)*
+> *Hint: it can be dangerous to iterate over a vector as you remove elements from it (can you see why?). To avoid issues, you may find it safer to remove elements by iterating backwards, starting from the end of the vector rather than the beginning.*
+>
+> You should organise your program using functions where appropriate, pass vectors safely to functions, and use STL algorithms as appropriate.
+>
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/using_the_stl/main.cpp)*
 
 <br>
