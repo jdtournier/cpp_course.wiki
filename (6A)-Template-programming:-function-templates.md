@@ -82,6 +82,16 @@ double compute_mean (const std::vector<int>& data);
 ```
 And similarly for the other types. 
 
+<br>
+
+> ▶️ Create a new project, and write a template function called `pow3()` that takes a single argument of some generic (template) type, and return its argument raised to the power 3 (computed using standard multiplications, not `std::pow()`), as a variable of the same type. 
+>
+> Write a short `main()` function to verify that your code works and can handle any numeric type.
+>
+> *[🔍 check your answer](../blob/6A_template_power3/examples/6A/power3/main.cpp)*
+
+<br>
+
 
 ## Where should the template function definition be placed?
 
@@ -140,489 +150,161 @@ When we invoke our `build` command (or any other C++ build system) to build our 
 
 <br>
 
-# Multiple arguments for template functions
+## Multiple arguments can be of the same template type
 
-There can be more than a single template argument
-
---
-
-For example, this function allows one vector to be added to another, with the
-results stored in-place in the first vector &ndash; even if
-the types differ:
-```
-template <`typename A, typename B`>
-void add_in_place (std::vector<`A`>& vecA, const std::vector<`B`>&  vecB)
+There can be more than a single argument of a template type. For example, this function allows a value to be added to each element of a vector, with the results stored in-place in the vector:
+```cpp
+template <typename T> void add_in_place (std::vector<T>& a, T b)
 {
-  if (vecA.size() != vecB.size())
+  for (auto& item : a)
+    item += b;
+}
+```
+As you can see, the generic type `T` features in both arguments: `std::vector<T>` and `T`.
+
+As another example, we could overload this function to allow in-place addition of one vector to another. Here, each element in the vector `a` will have the corresponding element of the vector `b` added to it:
+```cpp
+template <typename T> void add_in_place (std::vector<T>& a, const std::vector<T>& b)
+{
+  if (a.size() != b.size())
+   throw std::runtime_error ("vector sizes must be the same");
+
+  for (unsigned int n = 0; n < a.size(); ++n)
+    a[n] += b[n];
+}
+```
+As you can see, the generic type `T` features in both arguments, but this time in different forms. You'll also note that the first argument `a` is passed by non-`const` reference (since we will need to modify its contents), while the second argument `b`  is passed by `const` reference (since we do not want it to be modified). Also, in this case we need to use a standard `for` loop as we need access to the index, to ensure we add the matching elements of `b` to each element of `a`.
+
+## Multiple arguments can be of different template types
+
+The function to add two vectors shown above is fine as long as both vectors are of the same type &ndash; but what if I need to add a vector of `int` to an existing vector of `double`? The function above will only accept two arguments *of the same type*. But we can declare the two arguments to be of different template types:
+```cpp
+template <typename T1, typename T2>
+void add_in_place (std::vector<T1>& a, const std::vector<T2>&  b)
+{
+  if (a.size() != a.size())
    throw std::runtime_error ("vector size must be the same");
 
-  for (unsigned int n = 0; n < vecA.size(); ++n)
-    vecA[n] += vecB[n];
+  for (unsigned int n = 0; n < a.size(); ++n)
+    a[n] += b[n];
 }
 ```
 
----
-
-# Template argument deduction
-
-Note that issues can occur due to template argument deduction, when the types
-provided don't match where they should. 
-
-For example, there can be issue with our `rescale()` function when the type deduced
-by the compiler for the `min` & `max` limits doesn't match the type for the
-elements of the vector.
-
-Consider this example:
-```
-std::vector<short unsigned int> task; 
+This means we can now use this template function in situations like this:
+```cpp
+std::vector<double> data (...);
 ...
-auto task_rescaled = rescale (task, 0, 1000);
-```
-This will produced an error because the arguments `0` & `1000` are deduced as being
-of type `int`, but the type of the vector elements is declared as `short
-unsigned int`
-- according to our declaration, these should all be the same type (`T`)
-- the compiler can't work out which type to use for `T`!
-
-The full compiler error is shown on the next slide
-
----
-
-# Compiler error due to template argument 
-
-```
-fmri.cpp: In function ‘void run(std::vector<std::__cxx11::basic_string<char> >&)’:
-fmri.cpp:67:23: error: no matching function for call to ‘rescale(std::vector<short unsigned int>&, int, int)’
-   67 |   auto task_rescaled = rescale (task, 0, 1000);
-      |               ~~~~~~~~^~~~~~~~~~~~~~
-In file included from fmri.cpp:13:
-task.h:9:20: note: candidate: ‘template<class ValueType> std::vector<float> rescale(const std::vector<ValueType>&, ValueType, ValueType)’
-    9 | std::vector<float> rescale (const std::vector<ValueType>& task, ValueType min, ValueType max)
-      |                    ^~~~~~~
-task.h:9:20: note:   template argument deduction/substitution failed:
-fmri.cpp:67:23: note:   deduced conflicting types for parameter ‘ValueType’ (‘short unsigned int’ and ‘int’)
-   67 |   auto task_rescaled = rescale (task, 0, 1000);
-      |                            ~~~~~~~~^~~~~~~~~~~~~~
+std::vector<unsigned short int> increment (...);
+...
+add_in_place (data, increment);
 ```
 
----
+## Template argument deduction
 
-# Exercise
+Note that issues can occur due to template argument deduction, when the types provided don't match where they should. Go through the following example to illustrate:
 
-A simple solution to this problem is to allow the types for the `min` & `max`
-arguments to differ from the type of the vector elements. 
-- modify the `rescale()` function by adding at least one more template
-  parameter to its declaration, to avoid the issue mentioned in the previous
-  slides.
+<br>
 
+> ▶️ Create a new project, and a write a template function called `get_max(()`, which expects two arguments of a generic type `T`, and returns a variable of the same type, with value set to the maximum of the two arguments.
+>
+> Write a `main()` to test your function, and make sure it works as expected when provided with two `int` variables. Also check that it works as expected when provided with two variables of type `double`. What happens when you try your function with one argument of type `int`, and the other of type `double`?
+>
+> *[🔍 check your answer](../blob/6A_template_get_max/examples/6A/power3/main.cpp)*
 
----
+<br>
 
-# Solution
+As you can see, if our template function expects two arguments on the same generic type, and we provide it with two arguments of different types, the compiler is unable to work out which of the two options provided should be used as the generic type. The example above, should `T` be set to `int` or `double` when `get_max()` is presented with two arguments of these types? There is no right answer here, and this leads to a *template argument deduction/substitution failure*, due to *conflicting types for parameter `T` (`int` and `double`).*
 
-```
-template <typename T`, typename C`>
-std::vector<float> rescale (const std::vector<T>& task, `C` min, `C` max)
-{
-  std::vector<float> out (task.size());
-  for (unsigned int n = 0; n < task.size(); ++n)
-    out[n] = min + task[n] * (max-min);
-  return out;
+This problem can often manifest in situations like the following:
+```cpp
+std::vector<int> v (...);
+
+// loop over first 10 elements of v, or the end of the vector if smaller:
+for (int n = 0; n < std::min (v.size(), 10); n++) {
+  ...
 }
 ```
-
----
-name: template_class
-class: section
-
-# Class templates in C++
-
----
-
-# Limitations of our Image class
-
-Over the last few sessions, we have come up with a useful `Image` class
-- but it has its limitations
-
---
-
-As written, our `Image` class is hard-coded to use `int` to store the intensity
-of each pixel
-- what if we wanted to use a smaller type (e.g. a 16-bit `short unsigned int`) to
-  limit memory usage?
-- what if we needed to store floating-point values?
-
---
-
-We could:
-- copy/paste our whole `Image` class
-- call it `ImageFloat` instead
-- change `int` to `float` where relevant
-
---
-
-... but that is a *lot* of code duplication!
-
-&rArr; let's use C++ templates instead
-
-
----
-
-**In `image.h`:**
-```
-
-class Image {
-  public:
-    Image (int xdim, int ydim) :
-      m_dim { xdim, ydim }, m_data (xdim*ydim, 0) { }
-
-    Image (int xdim, int ydim, const std::vector<int>& data) :
-      m_dim { xdim, ydim }, m_data (data) {
-        if (static_cast<int> (m_data.size()) != m_dim[0] * m_dim[1])
-          throw std::runtime_error ("dimensions don't match");
-      }
-
-    int width () const { return m_dim[0]; }
-    int height () const { return m_dim[1]; }
-
-    const int& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-    int& operator() (int x, int y) { return m_data[x + m_dim[0]*y]; }
-
-  private:
-    std::array<int,2> m_dim;
-    std::vector<int> m_data;
-};
-```
----
-
-**In `image.h`:**
-```
-
-class Image {
-  public:
-    Image (int xdim, int ydim) :
-      m_dim { xdim, ydim }, m_data (xdim*ydim, 0) { }
-
-    Image (int xdim, int ydim, const std::vector<`int`>& data) :
-      m_dim { xdim, ydim }, m_data (data) {
-        if (static_cast<int> (m_data.size()) != m_dim[0] * m_dim[1])
-          throw std::runtime_error ("dimensions don't match");
-      }
-
-    int width () const { return m_dim[0]; }
-    int height () const { return m_dim[1]; }
-
-    const `int`& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-    `int`& operator() (int x, int y) { return m_data[x + m_dim[0]*y]; }
-
-  private:
-    std::array<int,2> m_dim;
-    std::vector<`int`> m_data;
-};
-```
-
-.explain-topright[
-Currently, our `Image` class is hard-coded to store `int` values
-]
-
----
-
-**In `image.h`:**
-```
-
-class Image {
-  public:
-    Image (int xdim, int ydim) :
-      m_dim { xdim, ydim }, m_data (xdim*ydim, 0) { }
-
-    Image (int xdim, int ydim, const std::vector<`float`>& data) :
-      m_dim { xdim, ydim }, m_data (data) {
-        if (static_cast<int> (m_data.size()) != m_dim[0] * m_dim[1])
-          throw std::runtime_error ("dimensions don't match");
-      }
-
-    int width () const { return m_dim[0]; }
-    int height () const { return m_dim[1]; }
-
-    const `float`& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-    `float`& operator() (int x, int y) { return m_data[x + m_dim[0]*y]; }
-
-  private:
-    std::array<int,2> m_dim;
-    std::vector<`float`> m_data;
-};
-```
-
-.explain-topright[
-... but if we changed the *type* from `int` to `float` at the locations
-highlighted, this class would work just as well for `float`!
-]
-
----
-
-**In `image.h`:**
-```
-`template <typename T>`
-class Image {
-  public:
-    Image (int xdim, int ydim) :
-      m_dim { xdim, ydim }, m_data (xdim*ydim, 0) { }
-
-    Image (int xdim, int ydim, const std::vector<T>& data) :
-      m_dim { xdim, ydim }, m_data (data) {
-        if (static_cast<int> (m_data.size()) != m_dim[0] * m_dim[1])
-          throw std::runtime_error ("dimensions don't match");
-      }
-
-    int width () const { return m_dim[0]; }
-    int height () const { return m_dim[1]; }
-
-    const T& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-    T& operator() (int x, int y) { return m_data[x + m_dim[0]*y]; }
-
-  private:
-    std::array<int,2> m_dim;
-    std::vector<T> m_data;
-};
-```
-
-.explain-topright[
-Our `Image` class can readily be converted into a `template` class
-
-<br>As with template functions, we need to use the `template` keyword to denote
-the class as a *template*, and list the *arguments* this template will take
-- our template accepts a single *type* argument, which will be referred to as
-  `T` in our definition
-]
-
-
----
-
-**In `image.h`:**
-```
-template <typename T>
-class Image {
-  public:
-    Image (int xdim, int ydim) :
-      m_dim { xdim, ydim }, m_data (xdim*ydim, 0) { }
-
-    Image (int xdim, int ydim, const std::vector<`T`>& data) :
-      m_dim { xdim, ydim }, m_data (data) {
-        if (static_cast<int> (m_data.size()) != m_dim[0] * m_dim[1])
-          throw std::runtime_error ("dimensions don't match");
-      }
-
-    int width () const { return m_dim[0]; }
-    int height () const { return m_dim[1]; }
-
-    const `T`& operator() (int x, int y) const { return m_data[x + m_dim[0]*y]; }
-    `T`& operator() (int x, int y) { return m_data[x + m_dim[0]*y]; }
-
-  private:
-    std::array<int,2> m_dim;
-    std::vector<`T`> m_data;
-};
-```
-
-.explain-topright[
-We can now use the (as  yet unknown) type `T` where required instead of `int`
-]
-
-
----
-
-**In `image.h`:**
-```
-template <typename T>
-class Image {
-  public:
-    Image (`int` xdim, `int` ydim) :
-      m_dim { xdim, ydim }, m_data (xdim*ydim, 0) { }
-
-    Image (`int` xdim, `int` ydim, const std::vector<T>& data) :
-      m_dim { xdim, ydim }, m_data (data) {
-        if (static_cast<int> (m_data.size()) != m_dim[0] * m_dim[1])
-          throw std::runtime_error ("dimensions don't match");
-      }
-
-    `int` width () const { return m_dim[0]; }
-    `int` height () const { return m_dim[1]; }
-
-    const T& operator() (`int` x, `int` y) const { return m_data[x + m_dim[0]*y]; }
-    T& operator() (`int` x, `int` y) { return m_data[x + m_dim[0]*y]; }
-
-  private:
-    std::array<`int`,2> m_dim;
-    std::vector<T> m_data;
-};
-```
-
-.explain-topright[
-Note: we don't blindly replace every mention of `int` from the class!
-
-<br>We only replace it where it relates to its use as the pixel intensity
-]
-
-
----
-
-# Using class templates
-
-We can now declare instances of our class template for any desired type like this:
-```
-  Image<int> image (256, 256);
-```
-or from an existing vector of data (of matching type):
-```
-  std::vector<float> data;
-  ...
-
-  Image<float> image (512, 512, data);
-```
-
---
-
-The compiler will then substitute the desired type (`int` or `float`) instead
-of `T` in the class definition, and compile the result
-- as if we had manually substituted the type ourselves!
-
---
-
-You'll note that we have already been using class templates since the
-beginning!
-- `std::vector` is a class template
-
----
-
-# Where to define class templates
-
-As with template functions, the compiler will not produce any code when
-encountering a template class definition 
-- it can only check our definition for correctness
-
---
-
-The compiler will only generate code when the data type is known: at the point of use
-
---
-
-&rArr; the full class declaration and all method definitions must be available
-in the header! 
-- as before, all methods are implicitly marked `inline` to prevent the multiple
-  symbol problem when linking 
-
-
----
-
-# Exercises
-
-- Convert the `Image` class to a template class, where the template parameter
-  determines the type to use for the image intensities. Modify the rest of the
-  code to make use of it
-
-- Convert the `Dataset` class to a template class, where the template parameter
-  determines the type to use for the image intensities. Modify the rest of the
-  code to make use of it
-
----
-
-**In `image.h`:**
-```
-`template <typename T>`
-class Image {
-  public:
-    Image (int xdim, int ydim) :
-      m_xdim (xdim), m_ydim (ydim), m_data (xdim*ydim, 0) { }
-
-    Image (int xdim, int ydim, const std::vector<`T`>& data) :
-      m_xdim (xdim), m_ydim (ydim), m_data (data) {
-        if (static_cast<int> (m_data.size()) != m_xdim * m_ydim)
-          throw std::runtime_error ("dimensions don't match");
-      }
-
-    int width () const { return m_xdim; }
-    int height () const { return m_ydim; }
-
-    const `T`& operator() (int x, int y) const { return m_data[x + m_xdim*y]; }
-    `T`& operator() (int x, int y) { return m_data[x + m_xdim*y]; }
-
-  private:
-    int m_xdim, m_ydim;
-    std::vector<`T`> m_data;
-};
-```
-
----
-
-**Also in `image.h`:** 
-- note that the insertion operator must now also be a template
-
-```
-`template <class ValueType>`
-inline std::ostream& operator<< (std::ostream& out, const `Image<ValueType>`& im)
-```
-
-
-**In `load_pgm.h/cpp`:**
-
-```
-`Image<int>` load_pgm (const std::string& filename);
-```
-
-**In `dataset.h`:**
-```
-class Dataset
-{
-    ...
-    const `Image<int>`& operator[] (int n) const { return m_slices[n]; }
-    ...
-
-  private:
-    std::vector<`Image<int>`> m_slices;
-};
-```
-
----
-name: static_polymorphism
-
-# Polymorphism
-
-[Polymorphism](https://www.geeksforgeeks.org/cpp-polymorphism/) is one of the
-key feature of Object-Oriented Programming
-
-It refers to ability to define a single *interface* with multiple
-implementations
-- For example, the `std::vector` class has a well-defined interface, but
-  different implementations for different types
-
---
-
-C++ provides several mechanisms to implement *polymorphism*:
-
-- Compile-time polymorphim
-  - function overloading
-  - templates
-
---
-
-- Run-time polymorphism
-  - inheritance (to be covered later)
-
---
-
-Our template `Image` class is an example of *compile-time polymorphism*
-- and so were our overloaded `rescale()` functions
-- ... and so is our *templated* `rescale()` function
-
----
-
-# Exercises
-
-- Convert the `Image` class to a template class, where the template parameter
-  determines the type to use for the image intensities. Modify the rest of the
-  code to make use of it
-
-- Convert the `Dataset` class to a template class, where the template parameter
-  determines the type to use for the image intensities. Modify the rest of the
-  code to make use of it
-
+In the example above, the call to `std::min()` will also cause a template argument deduction/substitution failure, because the type returned by `v.size()` is (typically) an `unsigned int` (maybe an `unsigned long int` on 64-bit systems). But the size of the literal `10` is understood to be `int` &ndash; and that is enough to cause an error due to the mismatch in the types.
+
+> [!NOTE]
+> The 'fix' for the example above is to [cast]https://www.geeksforgeeks.org/cpp/type-conversion-in-c/() one of the variables to the same type as the other, which then allows the compiler to figure out what `T` is supposed to be. There are several ways to perform type casting:
+> - `(int) v.size()`: *[C-style casting: outdated, and not recommended]*
+> - `int (v.size())`: *[better, but still considered poor practice]*
+> - `static_cast<int> (v.size())`: *the modern C++ way to do this (very explicit)*
+>
+> This means the loop can be written as:
+> ```cpp
+> for (int n = 0; n < std::min (static_cast<int>(v.size()), 10); n++) {
+> ...
+> ```
+> Note this will only be safe if the size of the vector `v` is guaranteed to be small enough to be represented by an `int` (i.e. smaller than 2^31 ≈ 2 billion)!
+
+
+# Examples of template functions
+
+## Generic algorithms
+
+As we've already seen in the `compute_mean()` example, template functions can be used to implement *generic algorithms* that can then be used with any type that provides the expected interface. To illustrate, the following worked example computes the mean of any object that provides the interface we expect for a 2D array. 
+
+<br>
+
+> ▶️ Create a new project, and add an implementation of the 3×3 `Matrix` class that we had set up in [an earlier exercise]((5A)-Operator-overloading#const-and-non-const-variants). Make sure it implements *at least* the following methods:
+> - `operator() (int i, int j)`: return a reference to the element (i,j)
+> - `size (int axis)`: return the size of the matrix along the specified axis (`0` → *x*, `1` → *y*).
+>
+> Note that for convenience, you should also implement appropriate constructors, and overload the stream insertion operator so you can display the contents of the matrix on the terminal.
+> 
+> Write a `main()` function, and compile and run your program to double-check that everything works as expected.
+>
+> *[🔍 check your answer](../tree/6A_template_array_algo_matrix/examples/6A/array_algo/)*
+
+<br>
+
+> ▶️ Modify your project to add an implementation of the `Image` class that we had set up in [another earlier exercise]((5B)-Operator-overloading-2#creating-an-image-class). Make sure it also implements *at least* the following methods:
+> - `operator() (int i, int j)`: return a reference to the element (i,j)
+> - `size (int axis)`: return the size of the matrix along the specified axis (`0` → *x*, `1` → *y*).
+>
+> You do not need to overload all of the other operators for this exercise, but it's not a problem to include them. Again, for convenience, you should also implement appropriate constructors, and overload the stream insertion operator so you can display the contents of the image on the terminal.
+> 
+> Modify your `main()` function, and compile and run your program to double-check that everything works as expected.
+>
+> *[🔍 check your answer](../tree/6A_template_array_algo_image/examples/6A/array_algo/)  (or check the [diff](../commit/6A_template_array_algo_image))*
+
+<br>
+
+> ▶️ Modify your project to add a template method to compute the mean of an array, which accepts a single argument of a generic template type, and returns the computed mean as a `double`. It should rely on the expectation that objects passed to it will provide the following methods:
+> - `operator() (int i, int j)`: return a reference to the element (i,j)
+> - `size (int axis)`: return the size of the matrix along the specified axis (`0` → *x*, `1` → *y*).
+> 
+> Modify your `main()` function to display the mean of a `Matrix` and an `Image` using your template function. Compile and run your program to double-check that everything works as expected.
+>
+> *[🔍 check your answer](../tree/6A_template_array_algo_mean/examples/6A/array_algo/)  (or check the [diff](../commit/6A_template_array_algo_mean))*
+
+<br>
+
+> ▶️ Modify your project to add a template method to return the tranpose of an array. This should accept a single argument of a generic template type, and returns an object of the same type, consisting of the transpose of the array. In other words, given an input array `A`, the returned object `B` should have the width(`B`) = height(`A`) and height(`B`) = width(`A`), and the elements of `B` should be set to $B(j,i) = A(i,j)$.
+>
+> Note that you may need to add additional methods to your class(es) to allow this type of operation.
+> 
+> Modify your `main()` function to display the transpose of a `Matrix` and `Image` objects using your template function. Compile and run your program to double-check that everything works as expected.
+>
+> *[🔍 check your answer](../tree/6A_template_array_algo_transpose/examples/6A/array_algo/)  (or check the [diff](../commit/6A_template_array_algo_transpose))*
+
+<br>
+
+We can even pass *functions* as template arguments:
+
+<br>
+
+> ▶️ Modify your project to add a template function called `for_each()` to apply an operation to each element of an array, storing the results in place. The function should acccepts two arguments of different generic types, the first one for the array to be processed, and the second for the operation to be applied, which will be supplied in the form of a function. The template function should replace the value of each element with the value returned by the operation provided as the second argument.
+>
+> 
+> Modify your `main()` function to display the transpose of a `Matrix` and `Image` objects using your template function. Compile and run your program to double-check that everything works as expected.
+>
+> *[🔍 check your answer](../tree/6A_template_array_algo_transpose/examples/6A/array_algo/)  (or check the [diff](../commit/6A_template_array_algo_transpose))*
+
+<br>
+
+
+> [!NOTE]
+> This works as long as they can unambiguously specified (this makes it tricky to pass an overloaded or template function, as the compiler won't be able to infer which one it is supposed to use from the immediate context). 
