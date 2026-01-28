@@ -1373,7 +1373,7 @@ v.erase (v.begin()+2);   // <- 'v' now contains { 1, 2, 4, 5 }
 v.erase (v.begin(), v.begin()+2);   // <- 'v' now contains { 4, 5 }
 ```
 
-If we wish to remove all occurences of a specific value from the container, we can use the `std::erase(https://en.cppreference.com/w/cpp/container/vector/erase2)` STL function instead (this was introduced with C++20):
+If we wish to remove all occurences of a specific value from the container, we can use the [`std::erase`](https://en.cppreference.com/w/cpp/container/vector/erase2) STL function instead (this was introduced with C++20):
 ```cpp
 std::vector<int> v = { 1, 2, 3, 4, 5, 3, 4, 2, 3, 6 };
 int num_erased = std::erase (v, 3);   // <- 'v' now contains { 1, 2, 4, 5, 4, 2, 6 }
