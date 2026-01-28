@@ -1047,7 +1047,13 @@ if (mesg.starts_with ("prefix")) ...
 if (mesg.ends_with ("suffix")) ...
 ```
 
-To find the index of the first occurence of a given sub-string:
+> [!WARNING]
+> The `starts_with()` and `ends_with()` methods were introduced in the C++20 version of the standard. To use these, you will need to instruct the compiler to assume that version. This can be done by adding the `-std=c++20` option to the `g++` command, for example:
+> ```
+> $ g++ -std=c++20 main.cpp -o main
+> ```
+
+To find the index of the first occurrence of a given sub-string:
 ```cpp
 auto n = mesg.find ("World");
 // note: this returns the special value 'std::string::npos' if no match found
@@ -1063,7 +1069,7 @@ std::cout << "substring of size 3 starting from 7th character is: \"" << filenam
 
 > ▶️ Write a program to prompt the user for a filename, then read the filename from standard input into a `std::string`. Check whether the file ends with a `.txt` extension, and print out the filename with the `.txt` suffix removed (i.e. without the last 4 characters). 
 >
-> *[🔍 check your answer](../blob/2B_answers/examples/2B/string_length/main.cpp)*
+> *[🔍 check your answer](../blob/2B_answers/examples/2B/string_manipulation/main.cpp)*
 
 <br>
 
@@ -1114,6 +1120,13 @@ auto message = std::format ("The file \"{}\" contains a {}x{} table of data\n",
     filename, nrows, ncolumns);
 ```
 As you can see, the first argument consists of the *format string*, which can include placeholders in braces (`{}`), followed by the values that we wish to insert into each placeholder in order.
+
+> [!WARNING]
+> The `std::format()` function was introduced in the C++20 version of the standard (as is the case for the `starts_with()` and `ends_with()` methods mentioned above). To use it, you will need to instruct the compiler to assume that version. This can be done by adding the `-std=c++20` option to the `g++` command, for example:
+> ```
+> $ g++ -std=c++20 main.cpp -o main
+> ```
+
 
 If required, we can provide additional options to customise the formatting more precisely within each placeholder. For example:
 ```cpp
