@@ -673,7 +673,7 @@ These data structures are part of the Standard Template Library (STL).
 
 # STL Containers
 
-So far, we have worked mainly with basic data types (int, float, char, etc.) and C-style arrays. While these are fundamental, modern C++ provides a rich set of higher-level data structures designed to make programs safer, clearer, and easier to maintain.
+So far, we have worked mainly with basic data types (`int`, `float`, `char`, etc.) and C-style arrays. While these are fundamental, modern C++ provides a rich set of higher-level data structures designed to make programs safer, clearer, and easier to maintain.
 
 These data structures are available through the [Standard Template Library](https://www.geeksforgeeks.org/cpp/the-c-standard-template-library-stl/) (STL), which includes a set of containers that are extremely useful and very widely used. These include:
 
