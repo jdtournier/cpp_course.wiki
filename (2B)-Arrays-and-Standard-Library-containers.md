@@ -958,7 +958,7 @@ We can then declare a string called `mesg`:
 ```cpp
 std::string mesg;
 ```
-or declare a string called `mesg`, initialised with the content "hello":
+or declare a string called `mesg`, initialised with the content "some text":
 ```cpp
 std::string mesg = "some text";
 // or equivalently:
