@@ -946,7 +946,7 @@ This form of looping is not only cleaner, it is also more *expressive* (it's mor
 
 ## The `std::string` class
 
-So far, we have worked mainly with numeric data types and container. When dealing with textual data, however, C++ provides a dedicated and much safer container: `std::string`.
+So far, we have worked mainly with numeric data types and containers. When dealing with textual data, however, C++ provides a dedicated and much safer container: `std::string`.
 
 A `std::string` is effectively a specialisation of the `std::vector` that contains elements of type `char`, with added functionality specifically to handle text. As such, many features of the `std::vector` class also apply to `std::string`. It represents a sequence of characters whose size can change dynamically while the program is running. Unlike C-style strings (`char*`), `std::string` automatically manages memory and keeps track of its own length, making it far easier and safer to use.
 
