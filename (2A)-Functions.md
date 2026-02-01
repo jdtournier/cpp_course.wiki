@@ -74,7 +74,7 @@ value `1.1571`.
 
 > ▶️ Write a small C++ program to prompt the user for the value of $x$, then compute and display on the terminal the result of the expression:
 >
-> $$ r = \sqrt{ \frac{2\pi}{|x|} } \exp{\left( 2 \sin^2{(0.1 x)}\right) }$$
+> ![$$ r = \sqrt{ \frac{2\pi}{|x|} } \exp{\left( 2 \sin^2{(0.1 x)}\right) }$$](assets/eqn_2A.png)
 >
 > *[🔍 check your answer](../blob/2A_answers/examples/2A/using_functions/main.cpp)*
 
