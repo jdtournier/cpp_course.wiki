@@ -3,23 +3,13 @@ So far, we have been relying on the data types and structures provided to us by 
 
 # Enumerations (`enum` and `enum class`)
 
-Many projects require us to operate on *categorical* variables. For example, our `Student` class may have a `status` field:
-```cpp
-struct Student {
-  int ID;
-  std::string name;
-  float GPA;
-  std::array<int,3> dob;
-  int status;
-};
-```
-The status of the student could include *prospective*, *enrolled*, *interrupted*, *withdrawn*, or *completed*. We could simply introduce the *convention* within our code that each of these is represented by a different integer value for `status`: for example, `status=0` corresponds to *prospective*, `status=1` corresponds to *enrolled*, etc. However, this is very error prone:
+Many projects require us to operate on *categorical* variables. For example, we may need a variable to represent the student status, which  could include *prospective*, *enrolled*, *interrupted*, *withdrawn*, or *completed*. We could simply introduce the *convention* within our code that each of these is represented by a different integer value for `status`: for example, `status=0` corresponds to *prospective*, `status=1` corresponds to *enrolled*, etc. However, this is very error prone:
 - it is not obvious what the status is just by looking at the value (an integer is not easily interpretable, and requires intimate knowledge of what the codes mean)
 - there is no way to enforce that the values used are always valid (what if someone sets the `status` to the integer value `1012`, which has no corresponding interpretation?).
 
 Enumeration types are designed for this purpose. We can define a *type* that can only take on values from the specific set we provide. These values are represented by human-readable *names*, rather than "magic numbers". For example, this is how we would declare the student status:
 ```cpp
-enum Status {
+enum StudentStatus {
   Prospective, 
   Enrolled, 
   Interrupted, 
@@ -29,22 +19,15 @@ enum Status {
 ``` 
 which we can then use as the *type* for our `status` variable:
 ```cpp
-struct Student {
-  int ID = 0;
-  std::string name;
-  float GPA = 0.0;
-  std::array<int,3> dob = { 0, 0, 0 };
-  Status status = Prospective;
-};
+  StudentStatus status = Prospective;
 ```
-In the above, we've set the default status to `Prospective`. 
 
 Behind the scenes, these `enum` types are actually implemented as regular integers. However, by declaring them this way, we assign a meaningful interpretation to each value, making the code more readable. 
 
 However, this way of declaring enumerations was introduced to the C language back in 1989, and is now considered outdated and comparatively unsafe. Modern C++ introduces an improved version: the `enum class`. To use this, we only need to insert the `class` keyword (or equivalently, `struct`) after `enum`:
 
 ```cpp
-enum class Status {
+enum class StudentStatus {
   Prospective, 
   Enrolled, 
   Interrupted, 
@@ -54,17 +37,11 @@ enum class Status {
 ``` 
 which we can then use as before:
 ```cpp
-struct Student {
-  int ID = 0;
-  std::string name;
-  float GPA = 0.0;
-  std::array<int,3> dob = { 0, 0, 0 };
-  Status status = Status::Prospective;
-};
+  StudentStatus status = StudentStatus::Prospective;
 ```
-In the above, you'll note that we prefixed the value `Prospective` with the `Status` enum scope. This is because the value names for an `enum class` variables are now restricted to *scope* of that type (not the global scope as is the case with traditional `enum`). The advantage of this approach is that it reduces the risk of [name collisions]((3B)-Multi-file-projects#why-do-we-need-namespaces) (maybe even between different `enum` variables). For example, we may have a completely different `enum` in our codebase (maybe introduced by including an external library) that declares an `enum RequestStatus`, whose possible values include `Completed`: this would clash with our `enum`. This is no longer an issue when using an `enum class`.
+In the above, you'll note that we prefixed the value `Prospective` with the `StudentStatus` enum scope. This is because the value names for an `enum class` variables are now restricted to *scope* of that type (not the global scope as is the case with traditional `enum`). The advantage of this approach is that it reduces the risk of [name collisions]((3B)-Multi-file-projects#why-do-we-need-namespaces) (maybe even between different `enum` variables). For example, we may have a completely different `enum` in our codebase (maybe introduced by including an external library) that declares an `enum RequestStatus`, whose possible values include `Completed`: this would clash with our `enum`. This is no longer an issue when using an `enum class`.
 
-A further advantage of `enum class` is that it is more [type-safe](https://en.wikipedia.org/wiki/Type_safety). It is not possible to convert an `enum class` to its underlying integer, or compare its value to an integer (both of which are allowed using regular `enum`s). This ensures that the values in our variable can only be set using one of its specified values. It also ensures that we cannot compare two different `enum` variables of different types: for example, we cannot compare our student `Status` variable to a different variable of type `RequestStatus` if either of them is declared as an `enum class`, whereas this would be acceptable using regular `enum`s, even if it makes little sense from our program's point of view.
+A further advantage of `enum class` is that it is more [type-safe](https://en.wikipedia.org/wiki/Type_safety). It is not possible to convert an `enum class` to its underlying integer, or compare its value to an integer (both of which are allowed using regular `enum`s). This ensures that the values in our variable can only be set using one of its specified values. It also ensures that we cannot compare two different `enum` variables of different types: for example, we cannot compare our student `StudentStatus` variable to a different variable of type `RequestStatus` if either of them is declared as an `enum class`, whereas this would be acceptable using regular `enum`s, even if it makes little sense from our program's point of view.
 
 For these reasons, it is strongly recommended to use `enum class` in your own code. 
 
@@ -133,7 +110,7 @@ or:
 ```cpp
 using PatientList = std::vector<std::vector<float>>;
 ```
-While the syntax is sligtly different (note in particular the different order of declaration: the name of the alias now precedes what it represents), they have essentially the same effect. However, the `using` declaration is more flexible, particularly when dealing with templates (we will encounter them later on in the course), and is the recommended approach.
+While the syntax is slightly different (note in particular the different order of declaration: the name of the alias now precedes what it represents), they have essentially the same effect. However, the `using` declaration is more flexible, particularly when dealing with templates (we will encounter them later on in the course), and is the recommended approach.
 
 ## Why use type aliases?
 
