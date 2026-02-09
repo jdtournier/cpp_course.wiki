@@ -327,19 +327,29 @@ Bear in mind that the above example has deliberately been kept very simple to il
 
 <br>
 
-> ▶️ Example of default constructor
+> ▶️ In a previous exercise, we had set up a simple class to hold student records. Add a default constructor to this class.
+>
+> **[Click here to access the initial project files](../tree/main/examples/4B/student_class)**
+>
+> *[🔍 check your answer](../tree/4B_student_default_constructor/examples/4B/student_class) (or check the [diff](../commit/4B_student_default_constructor))*
 
 <br>
 
-> ▶️ Example of constructor with argument(s)
+> ▶️ Add a parameterised constructor to your `Student` class, allowing the name, date of birth, and ID to be specified. The GPA should be initialised to zero.
+>
+> *[🔍 check your answer](../tree/4B_student_parameterised_constructor/examples/4B/student_class) (or check the [diff](../commit/4B_student_parameterised_constructor))*
 
 <br>
 
-> ▶️ Example of constructor with default argument(s)
+> ▶️ Add an additional parameterised constructor to your `Student` class, which should allow the same attributes to be set as the existing one, but additionally allows the marks for the first module to be provided. These marks will be used to fill in the first entry in the module marks vector.
+>
+> *[🔍 check your answer](../tree/4B_student_parameterised_constructor2/examples/4B/student_class) (or check the [diff](../commit/4B_student_parameterised_constructor2))*
 
 <br>
 
-> ▶️ Example of constructor overloading
+> ▶️ The university also needs to keep track of their student's visa status, which can be one of: home, international, or visitor. Add an attribute to represent the student's visa status to your `Student` class, and provide a method to access this information. Modify your parameterised constructors to accept an additional argument to specify the student's visa status, which should default to 'home'. 
+>
+> *[🔍 check your answer](../tree/4B_student_constructor_with_default_argument/examples/4B/student_class) (or check the [diff](../commit/4B_student_constructor_with_default_argument))*
 
 <br>
 
@@ -433,7 +443,14 @@ This can be useful in situations where we do not want to allow objects of this t
 
 <br>
 
-> ▶️ Example with multiple constructors, including copy constructor, and assignment operator with logging calls in each of them. The get students to write simple statements in `main()` to see what gets called and in what order. 
+> ▶️ Create a new program, and declare a new class called `TestClass`. Your class should have two attributes: an `int` called `m_value` and a `std::string` called `m_label`. Add the following to your class:
+> - a default constructor to initialised these values, and additionally print to terminal that the object has been created (along with the values it was initialised with);
+> - a parameterised constructor to allow the user to provide these values, which will also print to terminal that the object has been created and the values it was set to;
+> - a copy constructor, which will also print to terminal that the object has been copied, and the values that it is now set to;
+>
+> In your program's `main()` function, add statements to create objects of your class, constructed using these different constructors, and verify that these calls all work as expected.
+>
+> *[🔍 check your answer](../blob/4B_test_class_constructors/examples/4B/test_class/main.cpp)*
 
 <br>
 
@@ -518,7 +535,9 @@ At this stage of your learning, you will rarely (if ever) need to write your own
 
 <br>
 
-> ▶️ Example of destructor to log class destruction
+> ▶️ Modify your earlier `TestClass` example by adding a destructor, which will also print to terminal that the object is being destroyed, and the values that it had been set to.
+>
+> *[🔍 check your answer](../blob/4B_test_class_destructor/examples/4B/test_class/main.cpp) (or check the [diff](../commit/4B_test_class_destructor))*
 
 <br>
 
