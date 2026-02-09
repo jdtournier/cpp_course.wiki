@@ -180,7 +180,7 @@ class MyClass {
     int   m_number = 0;
 };
 ```
-Unless otherwise specified, these are the values that these attributes will be initialised to when constructing an object of this type. If one or more constructor is also declared, it can override these default values in its initialiser list (the constructor's value takes precedence). On the other hand, if any of these members are not listed in the initialiser list, the default values specified in-class will be used. This can be useful to specify default values for some attributes that are common across multiple different constructors, avoiding the need to specify them in the initialised list for every constructor (thus avoiding code duplication and reducing scope for errors).
+Unless otherwise specified, these are the values that these attributes will be initialised to when constructing an object of this type. If one or more constructor is also declared, it can override these default values in its initialiser list (the constructor's value takes precedence). On the other hand, if any of these members are not listed in the initialiser list, the default values specified in-class will be used. This can be useful to specify default values for some attributes that are common across multiple different constructors, avoiding the need to specify them in the initialiser list for every constructor (thus avoiding code duplication and reducing scope for errors).
 
 ### The implicitly-declared default constructor
 
