@@ -869,9 +869,9 @@ All of these are examples of encapsulation: they aim to ensure the integrity of 
 
 ### How is this implemented in C++?
 
-Encapsulation can be achieved in C++ by protecting the internal *state* of objects. The most common way is to use classes, storing the *state* of the object as private or protected attributes, along with suitably designed public methods to interact with these attributes safely. These methods need to provide the abstraction (the public interface), but also to ensure the integrity of the data in the class.
+Encapsulation can be achieved in C++ by protecting the internal *state* of objects. The most common way is to use classes, storing the *state* of the object as private attributes, along with suitably designed public methods to interact with these attributes safely. These methods need to provide the abstraction (the public interface), but also to ensure the integrity of the data in the class.
 
-For example, consider our `Student` classi, which included the grade-point average as an attribute. However, the numerical value of the GPA depends on the individual scores obtained for each module and their relative weightings. It should not be possible to modify the GPA without making the corresponding changes to the module scores, or vice-versa, otherwise the information stored in the object will become inconsistent. This can be achieved by providing methods to modify the individual module scores and/or weightings, which are then responsible for updating the GPA as required, while only providing a method to *query* the GPA. 
+For example, consider our `Student` class, which included the grade-point average as an attribute. However, the numerical value of the GPA depends on the individual scores obtained for each module and their relative weightings. It should not be possible to modify the GPA without making the corresponding changes to the module scores, or vice-versa, otherwise the information stored in the object will become inconsistent. This can be achieved by providing methods to modify the individual module scores and/or weightings, which are then responsible for updating the GPA as required, while only providing a method to *query* the GPA. 
 
 
 ## Inheritance
