@@ -440,7 +440,7 @@ This can be useful in situations where we do not want to allow objects of this t
 > [!NOTE]
 > C++11 introduced the concept of [move semantics](https://www.geeksforgeeks.org/cpp/stdmove-in-utility-in-c-move-semantics-move-constructors-and-move-assignment-operators/), which allows for construction or assignment from another instance of the same class by *transferring ownership* of resources (memory, files, active connections, etc). This can significantly help with performance and memory usage by avoiding needless copies. 
 >
-> With the introduction of move semantics, classes were extended with additional [move constructors](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/) and a [move assignment operators](https://www.geeksforgeeks.org/cpp/move-assignment-operator-in-cpp-11/). 
+> With the introduction of move semantics, classes were extended with additional [move constructors](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/) and [move assignment operators](https://www.geeksforgeeks.org/cpp/move-assignment-operator-in-cpp-11/). 
 >
 > As mentioned previously, move semantics are an advanced topic and beyond the scope of this introductory course. We only mention them here to alert readers to their existence, in case they encounter references to them from other sources. 
 
