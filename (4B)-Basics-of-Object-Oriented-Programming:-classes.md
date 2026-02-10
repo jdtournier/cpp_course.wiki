@@ -455,7 +455,7 @@ This can be useful in situations where we do not want to allow objects of this t
 <br>
 
 > [!NOTE]
-> C++11 introduced the concept of [move semantics](https://www.geeksforgeeks.org/cpp/stdmove-in-utility-in-c-move-semantics-move-constructors-and-move-assignment-operators/), which allows for construction or assignment from another instance of the same class by *transferring ownership* of resources (memory, files, active connections, etc). This can significantly help with performance and memory usage by avoiding needless copies. 
+> C++11 introduced the concept of [move semantics](https://www.geeksforgeeks.org/cpp/stdmove-in-utility-in-c-move-semantics-move-constructors-and-move-assignment-operators/), which allows for construction or assignment from another instance of the same class by *transferring ownership* of resources (memory, files, active connections, etc). This can significantly help with performance and memory usage by avoiding needless deep copies. 
 >
 > With the introduction of move semantics, classes were extended with additional [move constructors](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/) and [move assignment operators](https://www.geeksforgeeks.org/cpp/move-assignment-operator-in-cpp-11/). 
 >
@@ -541,13 +541,33 @@ At this stage of your learning, you will rarely (if ever) need to write your own
 
 <br>
 
-> ▶️ Example of destructor to manage DB connection (or similar)
-
+> ▶️ One way to compute the value of *π* is to sample a square, and count how many samples fall within the circle as a proportion of the total number of samples. This provides an estimate of the ratio of the area of the unit circle (*π*) relative to the area of the square (4), allowing us to obtain an estimate of π as 4×(fraction in circle), as illustrated below.
+>
+> ![unit circle in a square](assets/circle_in_square.png)
+>
+> A program has been written to estimate the value of π using this procedure. It contains a function that iterates over a grid on the unit square, and computes the number of (x,y) samples that fall within the circle (x²+y²<1). The function takes a single argument, corresponding to the number of grid samples along each axis (so a value a 1000 means there will be a total of 1000×1000 samples), and returns a floating-point value corresponding to the estimated fraction. 
+>
+> **[Click here to access the initial project files](../tree/main/examples/4B/progress_meter)**
+>
+> You will notice that the program can take some time to iterate over all the samples for large grid sizes, and can therefore appear to have stalled. To ensure users don't think the program has crashed, it is helpful to provide a *progress meter*.
+>
+> Add a class to your project, called `ProgressBar`, whose purpose is to provide the current progress status to the user, as a percentage of the task. 
+> - It should have a single parameterised constructor, taking a text message to display while reporting the progress, and a maximum integer count, representing the total amount of work to be done in the task. 
+> - It should have a method called `inc()` whose job is to increment the amount of work done so far by one and update the progress report accordingly. This should compute the percentage completed so far (100 × current count divided by max count), and write an appropriately formatted update to `std::cerr`, which should look something like (assuming the text provided to the constructor was 'sampling unit circle'):
+>   ```
+>   [ 19%] sampling unit circle...
+>   ```
+>   To ensure updates don't keep flooding the terminal, the display should overwrite the previous message. This can be done by printing the *carriage return* special character (`\r`) as the first character (which brings the cursor to the start of the line), and not using a newline at the end to stay on the same line.
+> - It should have a destructor whose job is to print the final message, this time terminated with a newline character to ensure subsequent writes to the terminal start on the next line, as expected. This message could look something like:
+>   ```
+>   [done] sampling unit circle...
+>   ```
+>
+> Use your new `ProgressBar` class in the `fraction_in_circle()` function, constructing an instance of your `ProgressBar` with suitable parameters, and invoking its `inc()` method at suitable intervals in the iterations. Compile and test your program with larger values of the grid size to verify its operation.
+>
+> *[🔍 check your answer](../tree/4B_progress_meter/examples/4B/progress_meter/) (or check the [diff](../commit/4B_progress_meter))*
 <br>
 
-> ▶️ Example of destructor to flush buffer to file or finalise some operation in destructor
-
-<br>
 
 ## The copy assignment operator
 
@@ -621,7 +641,9 @@ class MyClass {
 
 <br>
 
-> ▶️ Example of copy assignment operator???
+> ▶️ Modify your earlier `TestClass` example by adding a copy assignment operator, which will also print to terminal that the object is being copied, reporting the values that it has now been set to.
+>
+> *[🔍 check your answer](../blob/4B_test_class_copy_assignment/examples/4B/test_class/main.cpp) (or check the [diff](../commit/4B_test_class_copy_assignment))*
 
 <br>
 
@@ -744,7 +766,9 @@ This is almost exactly the same as we saw for regular methods, though with some 
 
 <br>
 
-> ▶️ Example of declaring and defining special methods in separate files
+> ▶️ Modify your earlier Student class to define all constructors in the `student.cpp` file. 
+>
+> *[🔍 check your answer](../tree/4B_student_separate_definition/examples/4B/student_class/) (or check the [diff](../commit/4B_student_separate_definition))*
 
 <br>
 
@@ -822,15 +846,33 @@ In the example above, the `increment()` method returns the same instance it was 
 
 <br>
 
-> ▶️ Example of using `this->` to disambiguate between method arguments and data members that might have the same name. 
+> ▶️ The [Lorenz attractor](https://en.wikipedia.org/wiki/Lorenz_system) is a well-known system of 3 ordinary differential equations that exhibit chaotic behaviour. The path of a 3D point is driven by the following equations:
 >
-> Noting that this shouldn't be necessary if adhering to a naming convention where data members are clearly named differently (e.g. using the `m_` prefix as advocated on this course).
-
-<br>
-
-> ▶️ Example of returning `*this` to allow [method chaining](https://en.wikipedia.org/wiki/Method_chaining).
+> $$ \frac{dx}{dt} = \sigma (y-x) $$
+> $$ \frac{dy}{dt} = x (\rho-z)-y $$
+> $$ \frac{dz}{dt} = xy - \beta z $$
 >
-> Ideally include the `terminal_graphics` library in this example, given that this is precisely how it works.
+> where $\sigma$, $\rho$ and $\beta$ are parameters typically set to the values 10, 28 and 8/3 respectively.
+>
+> This can be simulated by using a predefined small time step $\delta t$, and computing the next position based on the computed velocities computed above:
+>
+> $$x_{n+1} = x_n + \delta t \times \frac{dx}{dt} $$
+> $$y_{n+1} = y_n + \delta t \times \frac{dy}{dt} $$
+> $$z_{n+1} = z_n + \delta t \times \frac{dz}{dt} $$
+>
+> Write a class to simulate the Lorenz Attractor. Your class should have private attributes to hold all the parameters ($\sigma$, $\rho$, $\beta$, $\delta t$ and the initial position), and methods to:
+> - set the initial {x,y,z} position
+> - set the 3 parameters $\sigma$, $\rho$ and $\beta$
+> - set the time interval $\delta t$
+> - run the simulation for the number of time steps specified as an argument, recording and returning the {x,y,z} positions at each time step in a suitable data structure.
+>
+> Your methods (other than the final simulate method) should return a reference to their object (using the `this` pointer), to allow these methods to be called on the output of another methods, thereby providing a [fluent interface](https://en.wikipedia.org/wiki/Fluent_interface).
+>
+> Make use of your class in your `main()` function, and plot the positions as a 2D plot as a projection in the x-z plane using the terminal graphics library. Your plot should look like this:
+> 
+> ![Lorenz attractor](assets/lorenz_attractor.png)
+>
+> *[🔍 check your answer](../blob/4B_lorenz_attractor/examples/4B/lorenz_attractor/main.cpp)*
 
 <br>
 
