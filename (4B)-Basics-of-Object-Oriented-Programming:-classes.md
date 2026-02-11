@@ -541,7 +541,7 @@ At this stage of your learning, you will rarely (if ever) need to write your own
 
 <br>
 
-> ▶️ One way to compute the value of *π* is to sample a square, and count how many samples fall within the circle as a proportion of the total number of samples. This provides an estimate of the ratio of the area of the unit circle (*π*) relative to the area of the square (4), allowing us to obtain an estimate of π as 4×(fraction in circle), as illustrated below.
+> ▶️ One way to compute the value of *π* is to sample a square, and count how many samples fall within the circle as a proportion of the total number of samples. This provides an estimate of the ratio of the area of the unit circle (*π*) relative to the area of the square (4), allowing us to obtain an estimate of π as 4×(fraction in circle).
 >
 > ![unit circle in a square](assets/circle_in_square.png)
 >
@@ -551,14 +551,14 @@ At this stage of your learning, you will rarely (if ever) need to write your own
 >
 > You will notice that the program can take some time to iterate over all the samples for large grid sizes, and can therefore appear to have stalled. To ensure users don't think the program has crashed, it is helpful to provide a *progress meter*.
 >
-> Add a class to your project, called `ProgressBar`, whose purpose is to provide the current progress status to the user, as a percentage of the task. 
-> - It should have a single parameterised constructor, taking a text message to display while reporting the progress, and a maximum integer count, representing the total amount of work to be done in the task. 
-> - It should have a method called `inc()` whose job is to increment the amount of work done so far by one and update the progress report accordingly. This should compute the percentage completed so far (100 × current count divided by max count), and write an appropriately formatted update to `std::cerr`, which should look something like (assuming the text provided to the constructor was 'sampling unit circle'):
+> Add a class to your project, called `ProgressBar`, whose purpose is to provide the current progress status to the user, as a percentage of the task. The idea is to specify how many 'items' of work need to be processed when initialising the progress meter, and progressively increment the count of completed 'items' during processing. During the incremental update, the task completion is computed as a percentage and displayed on the terminal.
+> - The class should have a single parameterised constructor, taking a text message to display while reporting the progress, and a maximum integer count, representing the total amount of work to be done in the task. 
+> - The class should have a method called `inc()` whose job is to increment the amount of work done so far by one and update the progress report accordingly. This should compute the percentage completed so far (100 × current count divided by max count), and write an appropriately formatted update to `std::cerr`, which should look something like (assuming the text provided to the constructor was 'sampling unit circle'):
 >   ```
 >   [ 19%] sampling unit circle...
 >   ```
 >   To ensure updates don't keep flooding the terminal, the display should overwrite the previous message. This can be done by printing the *carriage return* special character (`\r`) as the first character (which brings the cursor to the start of the line), and not using a newline at the end to stay on the same line.
-> - It should have a destructor whose job is to print the final message, this time terminated with a newline character to ensure subsequent writes to the terminal start on the next line, as expected. This message could look something like:
+> - The class should have a destructor whose job is to print the final message, this time terminated with a newline character to ensure subsequent writes to the terminal start on the next line, as expected. This message could look something like:
 >   ```
 >   [done] sampling unit circle...
 >   ```
@@ -566,6 +566,7 @@ At this stage of your learning, you will rarely (if ever) need to write your own
 > Use your new `ProgressBar` class in the `fraction_in_circle()` function, constructing an instance of your `ProgressBar` with suitable parameters, and invoking its `inc()` method at suitable intervals in the iterations. Compile and test your program with larger values of the grid size to verify its operation.
 >
 > *[🔍 check your answer](../tree/4B_progress_meter/examples/4B/progress_meter/) (or check the [diff](../commit/4B_progress_meter))*
+
 <br>
 
 
@@ -1082,12 +1083,78 @@ Example of inheritance include:
 
 We will see more example of inheritance when we cover this in later sessions.
 
-## Exercises
+## OOP design 
+
+Object-Oriented Design (OOD) is the process of planning and designing software by conceptualizing it as a group of interacting *objects*, each representing an instance of a *class*.
+
+These objects encapsulate both data and behaviour. In this context, the set of *data* held by an object can also be referred to collectively as the object's *state*, and is embodied in the object's *attributes* (aka *member variables*). Likewise, *behaviour* will also be referred to as the object's *interface*, and is typically embodied in the object's *methods* (aka *member functions*).
+
+The aim of Object-Oriented Design is to create a system with the following properties:
+- **Modularity**: Breaks down complex problems into manageable pieces.
+- **Reusability**: Promotes reuse of existing components.
+- **Scalability**: Makes it easier to extend and scale software.
+- **Maintainability**: Enhances code readability and maintainability.
+
+The OOP design process involves:
+- Understanding the project brief and figuring out all the requirements
+- mapping out *classes* that best represent the different components of the problem
+- working out the *relationships* between these different classes
+- writing out code that matches the design
+
+When mapping out the different classes and objects, we need to consider:
+- What is the purpose or responsibility of each class and/or object?
+  - Ideally, each class should have a single, well-defined responsibility (this is the [single responsibility principle](https://www.geeksforgeeks.org/system-design/single-responsibility-in-solid-design-principle/))
+- what data will each class need to encapsulate?
+- What methods or behaviours will each class provide?
+  - In other words, what *interface* or *abstraction* will it provide?
+- What are the relationships between the different classes?
+
+
+### Exercises
+
+For all the exercises below, your solutions should include:
+- a list of the different classes and/or objects in your design
+- the distinct role of each class or object
+- the relationships between your classes and/or objects
+- a list of the essential attributes and methods for each class
+
 
 <br> 
 
-**TODO**
+> ▶️ We need to design a program to read patient data from a local database, select patients based on user-specified criteria, and produce a PDF report suitable for viewing. 
+>
+> When designing the program, there are additional issues to consider:
+> - Due to strategic decisions outside our control, we may need to switch to a different types of databases in future.
+> - The format of the report may be a PDF for now, but we may wish to switch to HTML, Excel, or some other format in future.
+> - Initially, our program will allow simple queries to be run to select patients, based on current requirements - but these requirements are likely to grow over time. 
+>
+> Suggest a suitable OOP design that would be appropriate for this program. 
+> 
+> *[🔍 check your answer](../blob/4B_OOP_design/examples/4B/patient_database.md)*
 
-> ▶️ Multiple examples of program design: describe a simple problem, and ask students to list classes along with their main responsibility, their attributes and any special abstraction / encapsulation considerations, and also the relationship between classes.
+<br>
+
+> ▶️ We need to design software to process and display electroencephalogram (EEG) data. EEG data consist of 21 simultaneous recordings of the electrical activity measured using electrodes placed at standard layout on the scalp, with a sampling rate of 250 Hz. However, the number of electrodes can go up to 256 on high-density EEG systems, and the sampling rate go also be higher on high-end systems. 
+> 
+> Electrical activity is typically displayed as a *montage*, consisting of a standard arrangement of electrode pairs, which involves showing the potential difference between known pairs of electrodes. This is illustrated in the figure below. 
+>
+> ![EEG montage](assets/eeg_montage.png)<br>
+> [*Image from Westover et al., Neurocritical Care 33: 479–490 (2020)*](https://doi.org/10.1007/s12028-019-00911-4)
+>
+> There are many different types of these montages in common use, and our system needs to be able to handle any such scheme, which means computing the expected signal differences and displaying them accordingly. 
+> 
+> Our system also need to be able to process each signal using our standard noise reduction algorithm.
+> 
+> When designing the program, there are additional issues to consider:
+> - The data are being recorded directly from the EEG recording system, using the appropriate hardware interface, but it is likely that we may need to modify the software to handle other systems in the future.
+> - Our noise reduction algorithm may be modified or replaced in the future.
+> - Our system should be capable of handling all standard and any future montages.
+>
+> Suggest a suitable OOP design that would be appropriate for this program. 
+> 
+> *[🔍 check your answer](../blob/4B_OOP_design/examples/4B/eeg_montage.md)*
+
+
+
 
 <br>
