@@ -1134,7 +1134,7 @@ For all the exercises below, your solutions should include:
 
 <br>
 
-> ▶️ We need to design software to process and display electroencephalogram (EEG) data. EEG data consist of 21 simultaneous recordings of the electrical activity measured using electrodes placed at standard layout on the scalp, with a sampling rate of 250 Hz. However, the number of electrodes can go up to 256 on high-density EEG systems, and the sampling rate go also be higher on high-end systems. 
+> ▶️ We need to design software to process and display electroencephalogram (EEG) data. EEG data consist of 21 simultaneous recordings of the electrical activity measured using electrodes placed at standard layout on the scalp, with a sampling rate of 250 Hz. However, the number of electrodes can go up to 256 on high-density EEG systems, and the sampling rate can also be higher on high-end systems. 
 > 
 > Electrical activity is typically displayed as a *montage*, consisting of a standard arrangement of electrode pairs, which involves showing the potential difference between known pairs of electrodes. This is illustrated in the figure below. 
 >
