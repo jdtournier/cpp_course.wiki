@@ -1,3 +1,5 @@
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdtournier/cpp_course?quickstart=1)
+
 # File Input/Output (I/O)
 
 An essential aspect of any program is the ability to handle *data*, and data are typically stored in *files*. For our programs to become genuinely useful, we need to be able to load data from file and write data back to file. In C++, file input and output is done through [C++ streams](https://www.geeksforgeeks.org/cpp/file-handling-c-classes/).

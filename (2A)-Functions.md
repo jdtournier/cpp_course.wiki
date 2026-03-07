@@ -1,3 +1,5 @@
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdtournier/cpp_course?quickstart=1)
+
 # Introduction
 
 A function (sometimes also referred to as a *routine* or *procedure*) is a fundamental concept in programming and mathematics. It is essentially a named, self-contained block of code or a mathematical rule with well-defined *inputs* and *outputs* that performs a specific, defined task.

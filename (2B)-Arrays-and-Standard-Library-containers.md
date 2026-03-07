@@ -1,3 +1,5 @@
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdtournier/cpp_course?quickstart=1)
+
 To solve programming problems, it is rarely sufficient to use simple variables that can only hold a single value. Most of the time, a program of any complexity will need to store an *array*, *vector*, or *list* of numbers or other variables. In this session, we will introduce [C-style arrays](https://www.geeksforgeeks.org/cpp/cpp-arrays/) (even though their use is strongly discouraged in modern C++), which will also require an introduction to [pointers](https://www.codecademy.com/article/cpp-pointers). We will then introduce the modern alternatives: [`std::array`](https://www.geeksforgeeks.org/cpp/stdarray-in-cpp/), [`std::vector`](https://www.geeksforgeeks.org/cpp/vector-in-cpp-stl/), and [`std::string`](https://www.geeksforgeeks.org/cpp/stdstring-class-in-c/). 
 
 

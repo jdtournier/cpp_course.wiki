@@ -1,3 +1,5 @@
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdtournier/cpp_course?quickstart=1)
+
 In the previous section, we introduced the concept of *classes*. These are the defining feature of *Object-Oriented Programming* (OOP), and are a core part of many programming languages (C++, C#, Java, Python, Ruby, TypeScript, Kotlin, Swift, R, and even Matlab). They provide a *framework* that allows us to arrange our code into relatively independent, but interacting *objects* to represent the different components of our program.
 
 In this session, we will cover classes in more detail, and go over some fundamentals principles of Object-Oriented Programming.

@@ -1,3 +1,5 @@
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdtournier/cpp_course?quickstart=1)
+
 So far, we have been relying on the data types and structures provided to us by the C++ standard: `int`, `float`, `double`, `std::vector`, `std::string`, ... However, C++ encourages us to create our own data types to represent more complex data structures as required by the particular problem we are trying to solve. In this session, we will introduce the various ways we can define our own custom data types.
 
 

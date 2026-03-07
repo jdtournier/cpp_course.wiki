@@ -1,4 +1,4 @@
-*[🚀 Click here to access the development environment](Accessing-the-development-environment)*
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdtournier/cpp_course?quickstart=1)
 
 # 👋 Welcome to the C++ / OOP module!
 

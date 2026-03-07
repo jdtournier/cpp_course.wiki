@@ -1,3 +1,5 @@
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdtournier/cpp_course?quickstart=1)
+
 We've barely started with C++, and already our projects are getting quite large. For example, here is the code to load [our multi-row patient data file]((3A)-Working-with-files,-command-line-arguments,-and-error-handling#reading-data-line-by-line) and compute the mean for each patient, with a bit more error checking where relevant. 
 
 <details>

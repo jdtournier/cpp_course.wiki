@@ -1,3 +1,5 @@
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdtournier/cpp_course?quickstart=1)
+
 # What is C++?
 
 C++ is a widely-used general-purpose programming language, ranked second on the [TIOBE programming community index](https://www.tiobe.com/tiobe-index/) (after [Python](https://www.python.org/)). It is used for high-performance and/or resource-constrained software, and can be used for a wide range of applications: embedded systems, operating systems, desktop applications, telecoms infrastructure, ...
