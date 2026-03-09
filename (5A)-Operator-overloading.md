@@ -440,7 +440,7 @@ What this does is provide one version that will be used when the object that the
 > 
 > Use this class as the return value of the `load_data()` function. Compile and run your code to validate its operation. 
 > 
-> *[🔍 check your answer](../tree/5A_negation_operator/examples/5A/process_patient_data/) (or check the [diff](../commit/5A_subscript_operator))*
+> *[🔍 check your answer](../tree/5A_subscript_operator/examples/5A/process_patient_data/) (or check the [diff](../commit/5A_subscript_operator))*
 
 <br>
 
