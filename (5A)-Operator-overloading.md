@@ -692,7 +692,7 @@ input(0,2) = 0;
 
 <br>
 
-> ▶️ Create a new program to declare a vector of integer values, initialised to values computed as $n^2 \bmod 97$ (where $\bmod 97$ means remainder after division by 97) for $n = { 1,2, \cdots, 30 }$. 
+> ▶️ Create a new program to declare a vector of integer values, initialised to values computed as $`n^2 \bmod 97`$ (where $`\bmod 97`$ means remainder after division by 97) for $n = { 1,2, \cdots, 30 }$. 
 >
 > Overload the stream insertion operator for objects of type `std::vector<int>` so that it prints out the values in the vector as a space-separated list, all on the same line. Use this operator to print out the values in your vector to the terminal. At this point, your output should look like this:
 > ```
