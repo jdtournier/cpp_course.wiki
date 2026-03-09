@@ -1,10 +1,5 @@
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jdtournier/cpp_course?quickstart=1)
 
-# ⚠️ UNDER CONSTRUCTION ⚠️
-
----
-
----
 
 This section teaches the concept of generic programming, enabling the creation of functions and classes that operate on data of any type.
 
@@ -229,7 +224,7 @@ for (int n = 0; n < std::min (v.size(), 10); n++) {
 In the example above, the call to `std::min()` will also cause a template argument deduction/substitution failure, because the type returned by `v.size()` is (typically) an `unsigned int` (maybe an `unsigned long int` on 64-bit systems). But the size of the literal `10` is understood to be `int` &ndash; and that is enough to cause an error due to the mismatch in the types.
 
 > [!NOTE]
-> The 'fix' for the example above is to [cast]https://www.geeksforgeeks.org/cpp/type-conversion-in-c/() one of the variables to the same type as the other, which then allows the compiler to figure out what `T` is supposed to be. There are several ways to perform type casting:
+> The 'fix' for the example above is to [cast](https://www.geeksforgeeks.org/cpp/type-conversion-in-c/) one of the variables to the same type as the other, which then allows the compiler to figure out what `T` is supposed to be. There are several ways to perform type casting:
 > - `(int) v.size()`: *[C-style casting: outdated, and not recommended]*
 > - `int (v.size())`: *[better, but still considered poor practice]*
 > - `static_cast<int> (v.size())`: *the modern C++ way to do this (very explicit)*
@@ -274,7 +269,7 @@ As we've already seen in the `compute_mean()` example, template functions can be
 
 <br>
 
-> ▶️ Modify your project to add a template method to compute the mean of an array, which accepts a single argument of a generic template type, and returns the computed mean as a `double`. It should rely on the expectation that objects passed to it will provide the following methods:
+> ▶️ Modify your project to add a template method to compute the mean of a 2D array, which accepts a single argument of a generic template type, and returns the computed mean as a `double`. It should rely on the expectation that objects passed to it will provide the following methods:
 > - `operator() (int i, int j)`: return a reference to the element (i,j)
 > - `size (int axis)`: return the size of the matrix along the specified axis (`0` → *x*, `1` → *y*).
 > 
@@ -303,10 +298,151 @@ We can even pass *functions* as template arguments:
 > 
 > Modify your `main()` function to display the transpose of a `Matrix` and `Image` objects using your template function. Compile and run your program to double-check that everything works as expected.
 >
-> *[🔍 check your answer](../tree/6A_template_array_algo_transpose/examples/6A/array_algo/)  (or check the [diff](../commit/6A_template_array_algo_transpose))*
+> *[🔍 check your answer](../tree/6A_template_array_algo_foreach/examples/6A/array_algo/)  (or check the [diff](../commit/6A_template_array_algo_foreach))*
 
 <br>
 
 
 > [!NOTE]
 > This works as long as they can unambiguously specified (this makes it tricky to pass an overloaded or template function, as the compiler won't be able to infer which one it is supposed to use from the immediate context). 
+
+
+# Non-type template parameters
+
+While template parameters are often used to represent a *type* (e.g. `double` or `int`), it is also possible to use *non-type* parameters, which commonly represent a fixed constant that is provided by the code at the point of use, and known at compile time. 
+
+For example, we may wish to approximate the natural logarithm of $x$ using its Taylor expansion, up to some fixed number of terms $N$:
+
+$$ \ln (1+x) \approx \sum_{n=1}^N (-1)^{(n+1)} \frac{x^n}{n} = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots $$
+
+If $N$ is known at compile time, then we can write a template function to compute this value up to that number of terms:
+
+```cpp
+template <int N> double ln_1px (double x) 
+{
+  double val = 0.0;
+  for (int n = 1; n <= N; n++)
+    val += std::pow (-1.0, n+1) * std::pow (x, n) / n;
+  return val;
+}
+```
+which we can then use in our code like this:
+```cpp
+double x = 3.23;
+...
+double ln_x = ln_1px<10> (x);
+```
+Note that in this case, we need to provide the value of `N` explicitly at the point of the call, since there is no other way for the compiler to deduce its value otherwise.
+
+You may be wondering why we may bother to do this. There are many reasons to use non-type template arguments, and we'll see further examples in the next sessions. But in this particular case, providing the number of terms `N` as a compile-time constant provides opportunities for the compiler to perform more aggressive optimisations, and hopefully produce more performant code. 
+
+<br>
+
+> ▶️ Write a small C++ program to compute the sine and cosine of a number provided as the first (and only) command-line argument. The computation should be done using the Taylor expansions shown below, and should be implemented as *template functions*, with the number of terms in the series provided as a *non-type template argument*, and the return type provided as a *type template argument*. 
+>
+> $$ \sin(x) = \sum_{n=0}^{N} \frac{(-1)^n}{(2n+1)!} x^{2n+1} $$
+>
+> $$ \cos(x) = \sum_{n=0}^{N} \frac{(-1)^n}{(2n)!} x^{2n} $$
+>
+> Both of these series require the computation of the factorial function, which should be implemented as an *inline function*.
+> 
+> *[🔍 check your answer](../blob/6A_template_sincos/examples/6A/sin_cos/sin_cos.cpp)*
+
+<br>
+
+
+# Template class methods
+
+> [!NOTE]
+> You will rarely need to declare template methods, and certainly won't be required to do so on this course. This section is included for completeness, for the motivated reader.
+
+Member functions of a class can also be made into template functions, in much the same way. While this is less widely used, it can nonetheless be useful in certain situations. 
+
+For example, consider the `Vector3D` class from [a previous session](((5B)-Operator-overloading-2)). At its simplest, this class looks like this:
+```cpp
+class Vector3D {
+  public:
+    Vector3D() : m_data({ 0.0, 0.0, 0.0 }) { }
+
+    double& operator[] (int n) { return m_data[n]; }
+    const double& operator[] (int n) const { return m_data[n]; }
+
+  private:
+    std::array<double,3> m_data;
+};
+```
+We can also declare a method to add an array of 3 values to the current vector:
+```cpp
+class Vector3D {
+  public:
+    Vector3D() : m_data({ 0.0, 0.0, 0.0 }) { }
+
+    double& operator[] (int n) { return m_data[n]; }
+    const double& operator[] (int n) const { return m_data[n]; }
+
+    void add (const std::array<double,3>& values) {
+      m_data[0] += values[0];
+      m_data[1] += values[1];
+      m_data[2] += values[2];
+    }
+
+  private:
+    std::array<double,3> m_data;
+};
+```
+which we could then use as follows:
+```cpp
+Vector3D vec;
+...
+std::array<double,3> vals = { 0.1, 0.2, -0.3 };
+...
+vec.add (vals);
+```
+
+But what if we were provided with an array of `int`, or an array of `float`? Because the type doesn't match the type for the argument to the `add()` method, the compiler won't allow us to simply write:
+```cpp
+Vector3D vec;
+...
+std::array<int,3> vals = { 1, 2, -3 };
+...
+vec.add (vals);    // <- error: no function add() for argument of type std::array<int,3>
+```
+We could write additional function overloads for every type we wish to accept, but that will lead to a potentially massive amount of code duplication! Instead, we can declare this function as a template:
+```cpp
+class Vector3D {
+  public:
+    Vector3D() : m_data({ 0.0, 0.0, 0.0 }) { }
+
+    double& operator[] (int n) { return m_data[n]; }
+    const double& operator[] (int n) const { return m_data[n]; }
+
+    template <typename X> void add (const std::array<X,3>& values) {
+      m_data[0] += values[0];
+      m_data[1] += values[1];
+      m_data[2] += values[2];
+    }
+
+  private:
+    std::array<double,3> m_data;
+};
+```
+In the above, all we have done is insert `template <typename X>` in front of the member function declaration, and used `X` as the type in the `std::array` argument. We can now add a `std::array` of *any* (numeric) type to our `Vector3D`!
+
+
+
+
+# Summary
+
+- Template programming provides a way to write *generic* code, where some aspects of the code can be specified at the point of use, rather than when the function is declared.
+- Template *functions* are functions where the *type* of one or more variables (typically, function arguments) is provided by the code making use of the function (at the point where the function is invoked), rather than in the original definition of the function. 
+  - This allows us to write a single generic function that can be used for multiple different data types, rather than having to duplicate that functionality for each data type.
+  - The generic type is specified within the `template <>` declaration prefix, and given a name at this point; this name will be replaced with the name of the required data type when the function is invoked.
+- The compiler must be able to *deduce* the specific type(s) to be used for the function at the point where it is called; this is typically done by looking at the type of the arguments provided.
+- It is possible to declare multiple argument types if necessary, or have multiple arguments with the same generic type.
+- It is important to remember that the template function is not compiled when declared: the compiler cannot generate the code until it knows what types to generate it for. The compiler can only perform basic syntax checks at this point.
+- For this reason, the full definition of template functions must (normally) be available to the code where the function is to be used (so that the compiler can at that point emit the corresponding code).
+  - This means that the full definition of template functions must be available within the header (if declared within a header) &ndash; not in the matching `.cpp` file. 
+  - This also implies that template functions are implicitly declared `inline` (in the modern C++ sense).
+- In addition to template *type* parameters, it is also possible to declare template *non-type* parameters.
+  - These typically reflect some compile-time constant that the user of the function is allowed to set themselves (rather than having been hard-coded into the function itself).
+- Class member functions can also be declared as templates if necessary
