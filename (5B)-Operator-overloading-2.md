@@ -146,7 +146,7 @@ The remaining relational operators (`<`, `<=`, `>`, `>=`) can be overloaded in e
 > [!NOTE]
 > The way the comparisons above are implemented is for *illustrative purposes only*. There is no unambiguous way to compare vectors like this. We might consider a vector to be greater than another if its length is greater, or we could use [lexicographic ordering](https://www.pythonmorsels.com/lexicographical-ordering/). There is no single, universally agreed definition of what less-than means when comparing two vectors, or comparing a vector to a number. 
 >
-> This is an example of how operators can be abused to perform operations that are not aligned with other peoples understanding of the meaning of that operator. In practice, an implementation of a 3D vector class would most likely *not* provide operator overloads for these comparisons.
+> This is an example of how operators can be abused to perform operations that are not aligned with other people's understanding of the meaning of that operator. In practice, an implementation of a 3D vector class would most likely *not* provide operator overloads for these comparisons.
 
 <br>
 
