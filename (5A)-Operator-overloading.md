@@ -150,9 +150,8 @@ The ability to define your own operators brings distinct benefits:
 #### More expressive code
 
 Imagine we need to update an existing matrix by adding to it the product of two other matrices of the same size. To illustrate, we have matrices $M$, $A$ & $B$, all already allocated to the same size and initialised with their intended contents. We need to perform this operation:
-$$
-M(i,j) = M(i,j) + A(i,j) * B(i,j)
-$$
+
+$$ M(i,j) = M(i,j) + A(i,j) * B(i,j) $$
 
 If we have the right functions and methods available in our `Matrix` class, we could write this as:
 ```cpp
