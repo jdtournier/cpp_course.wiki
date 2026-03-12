@@ -32,6 +32,10 @@ Thankfully, C++ allows [generic programming](https://en.wikipedia.org/wiki/Gener
 You have in fact already been using template functions throughout this course. This includes [STL algorithms]((2B)-Arrays-and-Standard-Library-containers#introducing-stl-algorithms), such as `std::min()`, `std::max()`, `std::format()`, `std::sort()`, `std::distance()`, etc., as well as other libraries like the [terminal_graphics library](https://github.com/jdtournier/terminal_graphics): `termvix::figure().plot()`, `termviz::imshow()`. 
 
 
+> [!IMPORTANT]
+> The concept of **polymorphism** is a central pillar of Object-Oriented Programming, and was [introduced in an earlier session]((4B)-Basics-of-Object-Oriented-Programming:-classes#polymorphism). It refers to the ability of defining a common interface for different objects. With template functions, we can write a single function to perform conceptually identical operations on objects of different types. This provides a way to accomplish *static* or *compile-time* polymorphism.
+
+
 ## Declaring a template function
 
 Let's illustrate the concept by declaring our `compute_mean()` function as a template:
@@ -62,6 +66,10 @@ std::cout << "mean of vi = " << compute_mean (vi) << "\n";
 std::cout << "mean of vf = " << compute_mean (vf) << "\n";
 std::cout << "mean of vd = " << compute_mean (vd) << "\n";
 ```
+> [!NOTE]
+> The template declaration `template <typename X>` is used to declare that in the declaration that follows, `X` is to be interpreted as the name of a generic type. However, the keyword `class` can be used instead of `typename`. In other words, the declaration could also be written as `template <class X>`, which is interpreted by the compiler as entirely equivalent (in this context).
+>
+> There are no strict rules regarding which of these you should use: they are both technically equivalent. However, many developers will follow the convention to use `template <typename X>` for simple data types (e.g. `int`, `double`, `std::string`), and reserve the use of `template <class X>` as a hint to signal that `X` is expected to be a more complex user-defined class rather than a primitive type.
 
 ## How does this work?
 
@@ -427,7 +435,6 @@ class Vector3D {
 };
 ```
 In the above, all we have done is insert `template <typename X>` in front of the member function declaration, and used `X` as the type in the `std::array` argument. We can now add a `std::array` of *any* (numeric) type to our `Vector3D`!
-
 
 
 
