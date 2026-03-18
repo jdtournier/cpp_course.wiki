@@ -387,7 +387,7 @@ prog.cpp:17:24: error: no match for call to ‘(std::__cxx11::basic_string<char>
    17 |       if (m_f(x1) < m_f(x2))
       |                     ~~~^~~~
 ```
-Which makes sense, given that a `std::string` is not a function that we can optimise!
+Which makes sense, given that a `std::string` is not a function that we can optimise! In particular, the `std::string` class does not provide the function call operator that the `GoldenSectionSearch` template class expects, which is what the compiler is complaining about in its error message.
 
 
 ## Defining template methods separately
