@@ -394,11 +394,11 @@ Which makes sense, given that a `std::string` is not a function that we can opti
 
 Methods of template classes should always be fully defined in the header for that class, since the C++ code necessary for the compiler to generate the machine code must be available at the point of use, when the specific types involved are known. This means in practice, method definitions can just as easily be defined within the class, at the point of declaration &ndash; which is what we have been doing so far. 
 
-In some cases, it may be desirable to separate the definition of methods from their in-class declaration. For example, we may wish to keep the class declaration as simple as possible, and move the definition of large complex functions somewhere else. A more compact class declaration makes it easier for other to understand how to use the class, and the opaque details can be provided later in the file.
+In some cases, it may be desirable to separate the definition of methods from their in-class declaration. For example, we may wish to keep the class declaration as simple as possible, and move the definition of large complex functions somewhere else. A more compact class declaration makes it easier for other to understand how to use the class, and the opaque details can be provided later in the same file.
 
 Defining a template class method outside the class is done in a similar way to regular class methods: the name of the method is prefixed by the name of the class, along with the scope resolution operator (`::`). However, we still need to include the template declaration prefix, *and* specify the template types in the class name (since the template arguments are very much part of the specific realisation of that class). 
 
-To illustrate, consider the `GoldenSectionSearch` class above. We move its declaration (and full definition) to a separate header file to allow it re-use across projects. We can call this file `golden_section_search.h`, for example. For clarity, we only *declare* the methods within the class itself. In the second half of the header, we provide the full *definitions* for all the methods. This is what this might look like:
+To illustrate, consider the `GoldenSectionSearch` class above. We move its declaration (and full definition) to a separate header file to allow its re-use across projects. We can call this file `golden_section_search.h`, for example. For clarity, we only *declare* the methods within the class itself. In the second half of the *same* header file, we provide the full *definitions* for all the methods. This is what this might look like:
 ```cpp
 #pragma once
 
