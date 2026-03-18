@@ -148,7 +148,7 @@ Instead, we can declare the dimensionality of our `Vector` class as *non-type* t
 ```cpp
 template <typename X, int D> class Vector {
   public:
-    Vector() : m_data({ 0.0, 0.0, 0.0 }) { }
+    Vector() : m_data({ }) { }
 
     X& operator[] (int n) { return m_data[n]; }
     const X& operator[] (int n) const { return m_data[n]; }
@@ -157,7 +157,7 @@ template <typename X, int D> class Vector {
     std::array<X,D> m_data;
 };
 ```
-Note that the only changes we made to the above code is the addition of `int D` within the template argument specifier, and using `D` as the size argument for the `std::array`. 
+Note that the only changes we made to the above code is the addition of `int D` within the template argument specifier, using `D` as the size argument for the `std::array`, and initialising the array with an empty initialiser list (which zero-initialises all members, regardless of the size of the array).
 
 We can then use our `Vector` class to set up a 2D vector as follows:
 ```cpp
