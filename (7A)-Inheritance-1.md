@@ -368,7 +368,7 @@ Likewise, when the derived class goes out of scope or is otherwise destroyed, it
 
 
 
-# Function hiding
+# static binding & function hiding
 
 As we saw earlier, the base class can provide methods, and the derived class can also provide its own methods. If the base class methods are public, and the derived class uses public inheritance, then the base class's public methods will also be available as public methods in the derived class: they will become part of the derives class's public interface. 
 
@@ -416,6 +416,8 @@ class HeartRateMonitor : public GenericDevice {
 ```
 
 In the above example, the `initialise()` method is defined both in the `GenericDevice` base class, *and* in the `HeartRateMonitor` derived class. This is allowed in C++, and allows the derived class to *hide* the base class's version. When the method is invoked on an object of type `GenericDevice`, the base class's version of the `initialise()` method is used. But when the method is invoked on an object of type `HeartRateMonitor`, the derived class's version is used instead. 
+
+This is also referred to as *static binding*: the version of the method that is invoked is statically (at compile-time) determined by the *type* of the variable used to refer to the object. 
 
 > [!NOTE]
 > Declaring a method of the same name will hide the base class version even if the number and/or types of arguments differ!
